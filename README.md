@@ -12,6 +12,8 @@
 </p>
 
 <p align="center">
+  <a href="https://ai-governance-hub-italia.netlify.app/">🌐 Sito</a> ·
+  <a href="https://ai-governance-hub-demo-it.netlify.app/">🧪 Demo con dati finti</a> ·
   <a href="website/manuale/AI-Governance-Hub-Manuale.pdf">📘 Manuale illustrato</a> ·
   <a href="docs/installazione.md">🚀 Installazione</a> ·
   <a href="#che-cosa-fa-oggi">✨ Che cosa fa</a> ·
