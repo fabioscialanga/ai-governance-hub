@@ -1,0 +1,282 @@
+/*
+ * Schemi riusabili per rendere chiara ogni schermata (blocco 1, Wizard; poi tutta la piattaforma):
+ * .sh  — intestazione «stato + chi agisce + azione principale» (components/StatusHeader)
+ * .why — riga apribile «Perché conta» (components/WhyItMatters)
+ * .nsl — riga «che cosa fare / chi / che cosa succede dopo» (components/NextStepLine)
+ */
+
+/* ---------- Intestazione di stato ---------- */
+
+.sh {
+  position: relative;
+  padding: 22px 26px 20px;
+  border-radius: var(--radius-hero);
+  background: var(--grad-hero);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sh--warn {
+  background: linear-gradient(135deg, #FFF6EA 0%, #F4F1FA 100%);
+}
+.sh--done {
+  background: linear-gradient(135deg, #DDF5EE 0%, #E2EEFC 100%);
+}
+.sh__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  align-items: center;
+}
+.sh__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sh__badge {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--c-teal-strong);
+  background: rgba(255, 255, 255, 0.8);
+}
+.sh__badge--specific {
+  background: #6B4FB0;
+  color: #FFFFFF;
+}
+.sh__badge--warn {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+}
+.sh__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+}
+.sh__status {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--c-text);
+  max-width: 72ch;
+}
+.sh__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.sh__actor {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: var(--fs-md, 15px);
+  color: var(--c-text-2);
+}
+.sh__actor-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-border-strong);
+}
+.sh__actor--you {
+  color: var(--c-teal-strong);
+}
+.sh__actor--you .sh__actor-dot {
+  background: var(--c-teal);
+  box-shadow: 0 0 0 4px rgba(10, 122, 110, 0.18);
+}
+.sh__actor--other .sh__actor-dot {
+  background: var(--c-blue);
+}
+.sh__meanwhile {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+.sh__steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sh__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+.sh__step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--c-border-strong);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+}
+.sh__step--current {
+  background: #FFFFFF;
+  color: var(--c-text);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--c-blue);
+}
+.sh__step--current .sh__step-n {
+  background: var(--grad-brand);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.sh__step--done .sh__step-n {
+  background: var(--c-teal);
+  border-color: var(--c-teal);
+  color: #FFFFFF;
+}
+@media (max-width: 600px) {
+  .sh {
+    padding: 18px 16px;
+  }
+  .sh__steps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sh__act .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- «Perché conta» ---------- */
+
+.why {
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+.why__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--c-blue-strong);
+  font-weight: 600;
+  list-style: none;
+}
+.why__summary::-webkit-details-marker {
+  display: none;
+}
+.why__summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+  transition: transform 0.15s ease;
+}
+.why[open] > .why__summary::before {
+  transform: rotate(90deg);
+}
+.why__body {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--c-border-control);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.why__body p {
+  margin: 0;
+}
+.why__law {
+  color: var(--c-text-muted);
+}
+
+/* ---------- Che cosa fare / chi / dopo ---------- */
+
+.nsl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--grad-soft);
+  border-left: 4px solid var(--c-teal);
+}
+.nsl__list {
+  margin: 0;
+  flex: 1 1 420px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.nsl__item dt {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-teal-strong);
+}
+.nsl__item dd {
+  margin: 2px 0 0;
+}
+@media (max-width: 700px) {
+  .nsl__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Riga d'elenco con azione propria (blocco 4: moduli) ---------- */
+/* il verbo del pulsante, visibile sulla riga: chi guarda sa che cosa succede al clic */
+.inc-row__go {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-teal-strong);
+}
+/* riga «perché tu no / chi decide» al posto di un pulsante che il server rifiuterebbe */
+.who-decides {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--c-surface-muted);
+  border-left: 3px solid var(--c-blue);
+  font-size: var(--fs-sm);
+}
+
+/* «Perché conta» dentro una riga: si apre accanto al titolo dell'obbligo */
+.why--inline {
+  display: inline-block;
+  margin: 0 0 0 6px;
+  vertical-align: baseline;
+}
+.why--inline > .why__summary {
+  font-size: 0.85em;
+}
+.why--inline[open] {
+  display: block;
+  margin: 4px 0 0;
+}
+
+/* M19: il percorso in testa (es. «Incidenti / Supporto Clienti») sul telefono si tocca senza mirare */
+@media (max-width: 720px) {
+  .sh nav[aria-label='Percorso'] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

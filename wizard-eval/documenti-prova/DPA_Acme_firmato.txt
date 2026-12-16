@@ -1,0 +1,9 @@
+=== pagina 1 ===
+Accordo sul trattamento dei dati (art. 28 GDPR) tra Logistica Esempio S.p.A. (titolare) e Acme Recruiting S.r.l. (responsabile) — documento di prova inventato
+Oggetto: trattamento dei CV dei candidati per il servizio di preselezione.
+Data di firma: 15 ottobre 2026. Durata: pari al contratto principale.
+=== pagina 2 ===
+Obblighi del responsabile: tratta i dati solo su istruzione documentata del titolare; garantisce la riservatezza delle persone autorizzate; adotta le misure di sicurezza dell'art. 32; assiste il titolare nell'esercizio dei diritti degli interessati e nella valutazione d'impatto; cancella o restituisce i dati al termine; mette a disposizione le informazioni per gli audit.
+=== pagina 3 ===
+Sub-responsabili autorizzati: hosting presso DataCenter Francoforte GmbH (Germania); assistenza presso HelpDesk Milano S.r.l. (Italia).
+Il responsabile non trasferisce dati fuori dallo Spazio economico europeo.

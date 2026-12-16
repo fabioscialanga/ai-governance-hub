@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<!--
+  AI Governance Hub — sito di presentazione, aspetto «viola» (tavole p103–p111 del mockup). Statico, senza build.
+  Configurazione in UN solo punto: SITE_CONFIG in cima a js/site.js (APP_URL, REPO_URL, CONTACT_URL).
+  Senza configurazione, o senza JavaScript, il sito non mostra collegamenti che non portano da nessuna parte:
+  - l'invito principale «Guarda il Wizard» (data-watch-link) porta alla dimostrazione qui in pagina;
+    con APP_URL diventa «Prova il Wizard» (data-app-wizard-link) e porta all'app;
+  - niente raccolta di e-mail (non c'è un server né un'informativa);
+  - il collegamento al codice (data-repo-link) e il contatto (data-contact-link) sono nascosti.
+  Lingue: l'inglese è una pagina a parte, en/index.html (stessi CSS e JS); i pochi testi scritti in js/site.js stanno
+  in un dizionario { it, en } scelto da <html lang>. Il selettore IT/EN salva la scelta (localStorage 'agh.site.lang').
+  Il vecchio aspetto verde-blu è conservato in classico/ (non indicizzato).
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <!-- Chi ha scelto l'inglese con il selettore torna alla pagina inglese (mai in base alla lingua del browser; ?lang=it lo evita) -->
+  <script>try{if(localStorage.getItem('agh.site.lang')==='en'&&!/[?&]lang=it(&|$)/.test(location.search))location.replace('en/index.html'+location.hash)}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Versioni per lingua. Quando il sito ha il suo indirizzo pubblico, scrivere qui gli indirizzi completi (https://…). -->
+  <link rel="alternate" hreflang="it" href="index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <title>AI Governance Hub · Chi decide come si usa l’AI in azienda?</title>
+  <meta name="description" content="AI Governance Hub aiuta un’organizzazione a governare i propri impieghi di intelligenza artificiale: il Wizard AI Act, il registro con la mappa del rischio, incidenti, fornitori, competenze. Le decisioni restano alle persone.">
+  <meta name="theme-color" content="#6229CF">
+  <!-- Anteprima per LinkedIn e simili. Chi legge l'anteprima NON esegue JavaScript, quindi l'indirizzo va scritto qui:
+       quando il sito ha il suo indirizzo pubblico, sostituire «img/og-it.jpg» con l'indirizzo completo
+       (es. https://<indirizzo-del-sito>/img/og-it.jpg) in og:image e twitter:image. Immagine 1200×630. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:site_name" content="AI Governance Hub">
+  <meta property="og:title" content="AI Governance Hub · Chi decide come si usa l’AI in azienda?">
+  <meta property="og:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale in un’organizzazione: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
+  <meta property="og:image" content="img/og-it.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Governance Hub: chi decide come si usa l’AI in azienda? Accanto, Leo e Sofi attorno alla mappa del rischio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Governance Hub · Chi decide come si usa l’AI in azienda?">
+  <meta name="twitter:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
+  <meta name="twitter:image" content="img/og-it.jpg">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- Icone: tratto unico su griglia 24×24 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9 12 3.5ZM18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inizio" aria-label="AI Governance Hub, torna all’inizio">
+        <img src="assets/logo.svg" width="30" height="30" alt="">
+        <span class="brand__name">AI Governance Hub</span>
+      </a>
+      <nav class="topnav" aria-label="Sezioni del sito">
+        <ul id="topnav-list">
+          <li><a href="#wizard">Il Wizard</a></li>
+          <li><a href="#presidi">Funzionalità</a></li>
+          <li><a href="#ruoli">Ruoli</a></li>
+          <li><a href="#fiducia">Fiducia</a></li>
+          <li><a href="#oggi">Roadmap</a></li>
+          <li><a href="#prova">Open source</a></li>
+        </ul>
+      </nav>
+      <div class="topbar__actions">
+        <nav class="langswitch" aria-label="Lingua · Language">
+          <a href="index.html?lang=it" lang="it" hreflang="it" aria-label="Italiano" aria-current="true" data-lang="it">IT</a><span aria-hidden="true">/</span><a href="en/index.html" lang="en" hreflang="en" aria-label="English" data-lang="en">EN</a>
+        </nav>
+        <button type="button" class="navbtn" aria-expanded="false" aria-controls="topnav-list" id="nav-toggle">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only" id="nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" tabindex="-1">
+
+    <!-- ===================== APERTURA (tavole p103, p111) ===================== -->
+    <section class="hero" id="inizio" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="chip"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Open source in arrivo</p>
+          <h1 id="hero-title" class="hero__title">Chi decide come si&nbsp;usa l’AI <span class="hero__accent">in azienda?</span></h1>
+          <p class="hero__lead">Mappa gli usi dell’AI, valuta i rischi e assegna a ogni progetto un responsabile. Si comincia raccontando un’idea al Wizard AI Act.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#wizard" data-watch-link>Guarda il Wizard</a>
+            <a class="btn btn--primary" href="#wizard" data-app-wizard-link hidden>Prova il Wizard <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--light" href="#mappa">Esplora la mappa</a>
+          </div>
+          <p class="hero__note"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proposte, non verdetti: decidono le persone, conferma Compliance.</p>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="stage" id="stage">
+            <img class="stage__img" src="img/leo-sofi.webp" width="720" height="572" fetchpriority="high"
+                 alt="Leo e Sofi, i due personaggi della piattaforma, attorno a una mappa del rischio con sette progetti numerati.">
+            <div class="stage__tokens" aria-hidden="true">
+              <span class="tok" data-code="01" style="--x:49.7%;--y:65.6%">01</span>
+              <span class="tok" data-code="02" style="--x:31.1%;--y:65%">02</span>
+              <span class="tok" data-code="03" style="--x:40.3%;--y:54.6%">03</span>
+              <span class="tok" data-code="04" style="--x:40.7%;--y:76.4%">04</span>
+              <span class="tok" data-code="05" style="--x:67.4%;--y:64.6%">05</span>
+              <span class="tok" data-code="06" style="--x:59.7%;--y:54.3%">06</span>
+              <span class="tok" data-code="07" style="--x:61.4%;--y:76%">07</span>
+            </div>
+            <div class="stage__card" id="stage-card" aria-hidden="true">
+              <span class="stage__meta" id="stage-meta">01 · Da valutare</span>
+              <span class="stage__name" id="stage-name">Selezione dei candidati</span>
+            </div>
+            <button type="button" class="stage__pause" id="stage-pause" aria-pressed="false" aria-label="Ferma l’animazione">
+              <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO ===================== -->
+    <section class="video" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">In un minuto</p>
+          <h2 id="video-title" class="section-title">Guarda come funziona in 1&nbsp;minuto.</h2>
+          <p class="section-lead">Premi il pulsante di avvio: un caso dimostrativo con Leo e Sofi, dalla mappa dei rischi alla decisione registrata.</p>
+        </div>
+        <figure class="video__frame">
+          <div class="video__player video__player--yt" data-yt="5YjmrTRVrjQ" data-yt-title="Video: AI Governance Hub in un minuto">
+            <a class="video__start" href="https://youtu.be/5YjmrTRVrjQ" aria-describedby="video-desc">
+              <img src="img/video-poster-it.webp" alt="" width="1920" height="1080" loading="lazy">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="sr-only">Avvia il video: AI Governance Hub in un minuto</span>
+            </a>
+          </div>
+          <p class="video__note">Il video è su YouTube: parte solo quando premi il pulsante.</p>
+          <figcaption class="video__caption" id="video-desc">
+            <strong>Un minuto per capire.</strong> Dalle decisioni sparse tra e-mail e fogli di calcolo a un posto solo, dove ogni progetto ha un responsabile e ogni scelta resta scritta.
+            <span class="sr-only">Descrizione del video (1 minuto e 4 secondi, con audio): decisioni sparse tra e-mail, chat e fogli di calcolo; la mappa dei rischi, dove ogni progetto ha un responsabile; un caso inventato di selezione dei CV, in cui Sofi nota che le verifiche fatte dalle persone sono troppo rapide e la responsabile registra la sua valutazione con il motivo; infine un nuovo progetto che parte dal Wizard. Le frasi principali compaiono anche come testo sullo schermo; non ci sono ancora i sottotitoli.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== IL PROBLEMA ===================== -->
+    <section class="problem" id="problema" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title" class="eyebrow">Il problema, in tre righe</h2>
+        <ol class="problem__lines">
+          <li><span class="num" aria-hidden="true">01</span><p>L’intelligenza artificiale entra da molte porte: un fornitore, una sperimentazione in un reparto, una funzione nuova in un programma che si usava già.</p></li>
+          <li><span class="num" aria-hidden="true">02</span><p>Il regolamento europeo sull’AI chiede di sapere <em>che cosa</em> si usa, <em>per chi</em> e <em>con quale rischio</em>, e di poterlo dimostrare.</p></li>
+          <li><span class="num" aria-hidden="true">03</span><p>Le risposte, spesso, stanno in fogli sparsi, e-mail e nella memoria di qualcuno. <strong>Qui stanno in un posto solo, e ognuno sa che cosa fare.</strong></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== WIZARD (tavola p104) ===================== -->
+    <section class="wizard" id="wizard" aria-labelledby="wizard-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>Wizard AI Act · il pezzo forte</p>
+          <h2 id="wizard-title" class="section-title">Dal primo racconto alla decisione.</h2>
+          <p class="section-lead">Niente moduli di trenta pagine, niente gergo. Chi ha un’idea di progetto la racconta con parole sue, risponde a poche domande brevi e riceve una proposta di inquadramento rispetto al regolamento europeo, con i motivi e i pochi documenti che servono adesso. <strong>Prova qui sotto i tre passi.</strong></p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="steps" role="tablist" aria-label="I tre passi del Wizard">
+            <button type="button" role="tab" class="steps__tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1 · Racconta il progetto</button>
+            <button type="button" role="tab" class="steps__tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2 · Rispondi alle domande</button>
+            <button type="button" role="tab" class="steps__tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">3 · Valuta la proposta</button>
+          </div>
+
+          <!-- Passo 1 -->
+          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+            <div class="panel__main">
+              <h3 class="panel__title">Leo racconta il progetto</h3>
+              <p class="panel__hint">Con parole sue, anche a voce: che cosa vorrebbe fare, per chi, e chi fornisce il programma. Due o tre frasi bastano.</p>
+              <blockquote class="story">«Ci servirebbe un aiuto per leggere i CV che arrivano dal sito: un programma di un fornitore ci dice quali sono più adatti per il magazzino. Decidiamo sempre noi. Partiremmo a marzo.»</blockquote>
+              <div class="panel__nav"><button type="button" class="btn btn--primary" data-go="2">Avanti</button></div>
+            </div>
+            <aside class="panel__side" aria-label="Quello che Sofi ha capito">
+              <h4 class="side__title">Sofi riassume <span>correggi ogni riga</span></h4>
+              <ul class="side__list">
+                <li>Legge i CV e indica i più adatti</li>
+                <li>Lo usa l’ufficio del personale</li>
+                <li>È un prodotto di un fornitore</li>
+                <li>Dati: CV <span class="tag tag--warn">da confermare</span></li>
+                <li>Partenza: marzo</li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Passo 2 -->
+          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+            <div class="panel__main">
+              <p class="panel__kicker">Una verifica che facciamo per tutti i progetti</p>
+              <h3 class="panel__title">Il risultato riguarda persone che si possono riconoscere, anche se lo pensi come pratiche, domande o chiamate? Chi sono?</h3>
+              <ul class="options">
+                <li class="opt is-picked"><span class="opt__box" aria-hidden="true"></span>Persone che si candidano a un lavoro <span class="tag tag--hint">suggerita dal racconto · scelta da te</span></li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Dipendenti</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Clienti o cittadini</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Nessuna persona</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Non lo so <span class="opt__note">resta da chiarire, non vale «no»</span></li>
+              </ul>
+              <p class="panel__hint">Le risposte sulle persone le scegli tu. Poi una domanda alla volta: che cosa produce su di loro? <em>Un punteggio o una classifica.</em></p>
+              <div class="panel__nav">
+                <button type="button" class="btn btn--light" data-go="1"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Indietro</button>
+                <button type="button" class="btn btn--primary" data-go="3">Avanti</button>
+              </div>
+            </div>
+            <aside class="panel__side" aria-label="Quello che Sofi ha capito">
+              <h4 class="side__title">Sofi riassume</h4>
+              <ul class="side__list">
+                <li>Legge i CV e indica i più adatti</li>
+                <li>Lo usa l’ufficio del personale</li>
+                <li>È un prodotto di un fornitore</li>
+                <li>Riguarda chi si candida <span class="tag tag--ok">confermato da te</span></li>
+                <li>Produce un punteggio <span class="tag tag--ok">confermato da te</span></li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Passo 3 -->
+          <div class="panel panel--proposal" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+            <div class="panel__main">
+              <p class="panel__kicker">Proposta del Wizard · non è una decisione: la conferma Compliance</p>
+              <h3 class="panel__title">Trattarlo come uso <strong>ad alto rischio</strong>, con voi come utilizzatori del programma di un fornitore.</h3>
+              <div class="pblock">
+                <h4>Perché</h4>
+                <p>Hai indicato che il programma dà <q>un punteggio</q> a <q>persone che si candidano</q> e serve a decidere chi chiamare a colloquio. Vale anche se decide una persona.</p>
+              </div>
+              <div class="pblock pblock--warn">
+                <h4>Ancora da chiarire</h4>
+                <p>Se i dati escono dall’Europa: lo chiediamo ad Acquisti, non è una domanda per te.</p>
+              </div>
+            </div>
+            <aside class="panel__side" aria-label="Che cosa serve adesso">
+              <h4 class="side__title">Che cosa serve adesso</h4>
+              <ul class="docs">
+                <li><span>Scheda del progetto<small>Bozza pronta: rileggila</small></span><b class="who who--you">tocca a te</b></li>
+                <li><span>Valutazione d’impatto sulla protezione dei dati<small>Le parti descrittive sono già scritte</small></span><b class="who who--you">tu con il DPO</b></li>
+                <li><span>Nota di inquadramento<small>Bozza pronta</small></span><b class="who">Compliance</b></li>
+              </ul>
+              <div class="panel__nav">
+                <button type="button" class="btn btn--light" data-go="2"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Indietro</button>
+                <button type="button" class="btn btn--primary" id="send-btn">Manda a Compliance</button>
+              </div>
+              <p class="done" id="done" role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Fatto. Ora decide Compliance.</strong> Il progetto è nel registro; la risposta la trovi nell’app, tra le tue attività.</span></p>
+            </aside>
+          </div>
+        </div>
+        <p class="note">Demo con dati di esempio, ricostruita in pagina. Nell’app le domande cambiano in base alle risposte. L’assistente propone, le regole calcolano e le persone decidono. Il percorso funziona anche senza assistente.</p>
+
+        <h3 class="subhead">Chi fa che cosa, senza ambiguità</h3>
+        <div class="cards cards--3">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h4>L’assistente propone</h4>
+            <p>Legge il racconto e propone che cosa ha capito, citando le tue frasi. Prepara bozze marcate come bozze. Non decide, non dà giudizi finali, non scrive nel registro.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h4>Le regole calcolano</h4>
+            <p>Scelgono la prossima domanda e ricavano inquadramento, documenti e scadenze dalle tue risposte, non dalle parole del racconto. Sono versionate: si sa sempre con quali regole è uscito un esito.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h4>Le persone decidono</h4>
+            <p>Tu rispondi e correggi. Compliance legge il racconto ed esamina la proposta prima di confermarla, con una scheda d’esame di poche domande precise. Senza quella lettura, la conferma non passa.</p>
+          </article>
+        </div>
+        <ul class="facts">
+          <li>«Non lo so» non vale «no»: resta da chiarire, e il Wizard propone a chi chiederlo.</li>
+          <li>Se due risposte non tornano, il Wizard chiede di nuovo, con garbo.</li>
+          <li>Senza l’assistente il Wizard continua in forma guidata, con le stesse schede, e lo dice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== MAPPA (tavola p105) ===================== -->
+    <section class="map tint" id="mappa" aria-labelledby="map-title">
+      <div class="wrap map__grid">
+        <div class="map__copy">
+          <p class="eyebrow">La mappa di Sofi</p>
+          <h2 id="map-title" class="section-title">Dove serve il tuo intervento?</h2>
+          <p class="section-lead">Scegli un numero. Più è vicino al centro, maggiore è il rischio stimato dall’organizzazione. È una valutazione interna, distinta dalla classificazione AI Act.</p>
+          <div class="mapcard" id="mapcard" aria-live="polite">
+            <span class="mapcard__meta" id="mapcard-meta">01 · Da valutare</span>
+            <h3 class="mapcard__name" id="mapcard-name">Selezione dei candidati</h3>
+            <p class="mapcard__row" id="mapcard-owner">Responsabile · Risorse umane</p>
+            <p class="mapcard__row mapcard__row--muted" id="mapcard-risk">Rischio interno · Alto</p>
+            <p class="mapcard__next" id="mapcard-next">Che cosa fare: decidere sull’inquadramento proposto dal Wizard.</p>
+          </div>
+          <p class="note">Dati di esempio. Nell’app la mappa mostra l’intero portafoglio.</p>
+        </div>
+        <div class="rings" role="group" aria-label="Mappa del rischio di esempio: sette progetti">
+          <div class="rings__disc rings__disc--3" aria-hidden="true"></div>
+          <div class="rings__disc rings__disc--2" aria-hidden="true"></div>
+          <div class="rings__disc rings__disc--1" aria-hidden="true"></div>
+          <button type="button" class="node" data-node="0" style="--x:50%;--y:50%" aria-pressed="true">01</button>
+          <button type="button" class="node" data-node="1" style="--x:30%;--y:30%" aria-pressed="false">02</button>
+          <button type="button" class="node" data-node="2" style="--x:50%;--y:10%" aria-pressed="false">03</button>
+          <button type="button" class="node" data-node="3" style="--x:74%;--y:59%" aria-pressed="false">04</button>
+          <button type="button" class="node" data-node="4" style="--x:82%;--y:26%" aria-pressed="false">05</button>
+          <button type="button" class="node" data-node="5" style="--x:28%;--y:83%" aria-pressed="false">06</button>
+          <button type="button" class="node" data-node="6" style="--x:57%;--y:78%" aria-pressed="false">07</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRESÌDI (tavola p106) ===================== -->
+    <section class="presidi" id="presidi" aria-labelledby="presidi-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">I presìdi</p>
+          <h2 id="presidi-title" class="section-title">Un registro comune, compiti precisi.</h2>
+          <p class="section-lead">Si attiva solo quello che serve, quando serve. Ogni presidio è utile da solo, e quando due sono attivi insieme si collegano. Spegnerne uno non fa sparire gli obblighi: restano visibili.</p>
+        </div>
+        <div class="cards cards--3">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h3>Impieghi AI</h3>
+            <p>Ogni progetto ha la sua scheda: chi ne risponde, che cosa fa, per chi, con quale rischio. La mappa ad anelli mostra il portafoglio intero, con in evidenza ciò che aspetta una decisione.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h3>Le mie attività</h3>
+            <p>Ognuno apre la piattaforma e vede che cosa deve fare, entro quando e <strong>perché</strong>. Niente caccia al tesoro tra le schermate.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h3>Incidenti e azioni</h3>
+            <p>Segnalazione in pochi campi, gravità con tre domande, comunicazioni dovute con il conto alla rovescia. Le azioni correttive finiscono in un registro unico, e le verifica un’altra persona.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">04</span>
+            <h3>Fornitori</h3>
+            <p>Contratti con le loro scadenze, livelli di servizio misurati anche da voi, contestazioni con il termine, rinnovi preparati per tempo.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">05</span>
+            <h3>Persone e competenze</h3>
+            <p>Qualificazioni con una prova, una scadenza e il riesame quando qualcosa cambia. Con meno di 5 persone il dato non si mostra, per riservatezza: non vuol dire zero.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">06</span>
+            <h3>Controlli e prove</h3>
+            <p>Dal requisito al controllo, alla prova, alla decisione: risali dalla decisione ai documenti e ai controlli che la motivano.</p>
+          </article>
+        </div>
+        <div class="band">
+          <h3>Presidi attivabili, uno alla volta</h3>
+          <p>Il CAIO decide che cosa accendere. Chi è in una piccola organizzazione parte leggero; chi è in una grande aggiunge presidi quando è pronto. Gli obblighi sono gli stessi: cambia il lavoro, non il presidio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RUOLI (tavola p107) ===================== -->
+    <section class="roles tint" id="ruoli" aria-labelledby="roles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Per ogni ruolo</p>
+          <h2 id="roles-title" class="section-title">Cosa trovi quando accedi?</h2>
+          <p class="section-lead">Ogni schermata dice subito che cosa fare, con il motivo scritto accanto. Scegli un ruolo per vedere da dove parte.</p>
+        </div>
+        <div class="roles__ui">
+          <div class="roles__tabs" role="tablist" aria-label="Ruoli" aria-orientation="vertical">
+            <button type="button" role="tab" id="rt-caio" aria-controls="rp-caio" aria-selected="true">CAIO</button>
+            <button type="button" role="tab" id="rt-comp" aria-controls="rp-comp" aria-selected="false" tabindex="-1">Compliance</button>
+            <button type="button" role="tab" id="rt-owner" aria-controls="rp-owner" aria-selected="false" tabindex="-1">Responsabile del sistema</button>
+            <button type="button" role="tab" id="rt-sec" aria-controls="rp-sec" aria-selected="false" tabindex="-1">Sicurezza</button>
+            <button type="button" role="tab" id="rt-proc" aria-controls="rp-proc" aria-selected="false" tabindex="-1">Acquisti</button>
+            <button type="button" role="tab" id="rt-hr" aria-controls="rp-hr" aria-selected="false" tabindex="-1">Risorse umane</button>
+            <button type="button" role="tab" id="rt-aud" aria-controls="rp-aud" aria-selected="false" tabindex="-1">Auditor</button>
+          </div>
+          <div class="roles__panels">
+            <div class="rpanel" role="tabpanel" id="rp-caio" aria-labelledby="rt-caio" tabindex="0">
+              <p class="rpanel__role">CAIO</p>
+              <p class="rpanel__intro">Vede l’intero portafoglio sulla mappa, decide gli inquadramenti confermati da Compliance, sceglie i presidi da attivare.</p>
+              <ul class="tasks">
+                <li><strong>Decidi sull’inquadramento di «Selezione dei candidati»</strong><span>Perché: Compliance ha confermato la proposta, manca la tua approvazione</span></li>
+                <li><strong>Assegna un responsabile a «Sintesi delle riunioni»</strong><span>Perché: il progetto l’ha inviato chi non ne risponde</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-comp" aria-labelledby="rt-comp" tabindex="0">
+              <p class="rpanel__role">Compliance</p>
+              <p class="rpanel__intro">Esamina le proposte del Wizard: legge il racconto, risponde alla scheda d’esame, conferma o corregge. Nulla è definitivo prima.</p>
+              <ul class="tasks">
+                <li><strong>Esamina la proposta su «Selezione dei candidati»</strong><span>Perché: l’esito riguarda persone. Leggi il racconto, poi le domande della scheda d’esame</span></li>
+                <li><strong>Rivedi la nota di inquadramento</strong><span>Perché: la bozza è pronta, manca la tua revisione</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-owner" aria-labelledby="rt-owner" tabindex="0">
+              <p class="rpanel__role">Responsabile del sistema</p>
+              <p class="rpanel__intro">Avvia i progetti dal Wizard, tiene aggiornata la scheda, prepara solo i documenti che toccano a lui.</p>
+              <ul class="tasks">
+                <li><strong>Rileggi la scheda del progetto</strong><span>Perché: la bozza l’ha preparata il Wizard dal tuo racconto</span></li>
+                <li><strong>Avvia la valutazione d’impatto con il DPO</strong><span>Perché: va chiusa prima della partenza</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-sec" aria-labelledby="rt-sec" tabindex="0">
+              <p class="rpanel__role">Sicurezza</p>
+              <p class="rpanel__intro">Segue gli incidenti: gravità, contenimento, comunicazioni dovute. Verifica le azioni correttive eseguite da altri.</p>
+              <ul class="tasks">
+                <li><strong>Classifica la segnalazione su «Assistente per i clienti»</strong><span>Perché: tre domande, da una persona diversa dal responsabile del sistema</span></li>
+                <li><strong>Verifica l’azione correttiva</strong><span>Perché: l’ha eseguita un collega, e chi esegue non verifica</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-proc" aria-labelledby="rt-proc" tabindex="0">
+              <p class="rpanel__role">Acquisti</p>
+              <p class="rpanel__intro">Tiene in ordine fornitori e contratti: livelli di servizio, contestazioni, rinnovi.</p>
+              <ul class="tasks">
+                <li><strong>Contesta il livello di servizio del mese</strong><span>Perché: la nostra misura è sotto soglia e il termine si avvicina</span></li>
+                <li><strong>Prepara il rinnovo del contratto</strong><span>Perché: la disdetta va data con anticipo</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-hr" aria-labelledby="rt-hr" tabindex="0">
+              <p class="rpanel__role">Risorse umane</p>
+              <p class="rpanel__intro">Cura persone e competenze: chi deve essere qualificato, con quale prova, fino a quando.</p>
+              <ul class="tasks">
+                <li><strong>Riesamina una qualificazione</strong><span>Perché: è cambiato il sistema su cui la persona lavora</span></li>
+                <li><strong>Registra la prova pratica di un sorvegliante</strong><span>Perché: un attestato di sola frequenza non basta</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-aud" aria-labelledby="rt-aud" tabindex="0">
+              <p class="rpanel__role">Auditor</p>
+              <p class="rpanel__intro">Legge la storia completa dell’organizzazione e il campione degli esami del Wizard, senza poterli modificare.</p>
+              <ul class="tasks">
+                <li><strong>Controlla il campione degli esami</strong><span>Perché: verifichi che le conferme siano state date dopo aver letto il racconto</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="note">Esempi illustrativi di attività.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FIDUCIA (tavola p108) ===================== -->
+    <section class="trust" id="fiducia" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--gold">Fiducia</p>
+          <h2 id="trust-title" class="section-title">Chi ha deciso, quando e perché.</h2>
+          <p class="section-lead">Le regole del gioco le fa rispettare il sistema, non la buona volontà.</p>
+        </div>
+        <div class="cards cards--3">
+          <article class="card card--dark">
+            <span class="card__num">01</span>
+            <h3>Compiti separati</h3>
+            <p>Chi esegue un’azione correttiva non può verificarla. Chi risponde di un sistema non ne classifica gli incidenti. Se accendi la doppia conferma, le nomine di governo valgono solo con la conferma di una seconda persona. Non è una raccomandazione: la piattaforma lo impedisce.</p>
+          </article>
+          <article class="card card--dark">
+            <span class="card__num">02</span>
+            <h3>Storia delle decisioni</h3>
+            <p>Ogni decisione resta nella storia dell’organizzazione, con chi l’ha presa, quando e su quali basi. Le nuove voci si aggiungono alle precedenti, senza sostituirle.</p>
+          </article>
+          <article class="card card--dark">
+            <span class="card__num">03</span>
+            <h3>Dati separati</h3>
+            <p>I dati di ogni organizzazione stanno separati da quelli delle altre. Ognuno vede solo i propri.</p>
+          </article>
+        </div>
+        <p class="trust__note"><strong>L’assistente propone, non decide:</strong> non approva, non scrive nel registro, non segue istruzioni trovate nei documenti. E la piattaforma non promette la conformità: aiuta a governarla e a documentarla.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ROADMAP (tavola p109) ===================== -->
+    <!-- I nomi tra virgolette sono quelli del menu dell'applicazione (frontend/src/routes.ts). -->
+    <section class="roadmap" id="oggi" aria-labelledby="today-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="today-title" class="section-title">Cosa puoi provare oggi.</h2>
+          <p class="section-lead">Apri una voce per vedere che cosa c’è già, che cosa sta per arrivare e che cosa è solo in programma.</p>
+        </div>
+        <details class="acc" open>
+          <summary>Disponibile con dati di esempio</summary>
+          <div class="acc__body">
+            <p class="acc__lead">Funzioni che ci sono già e si provano con i dati di esempio. Tra virgolette, il nome della voce nel menu.</p>
+            <div class="star">
+              <span class="tag tag--star"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>Il pezzo forte</span>
+              <h3>Wizard AI Act <span class="menu-name">«Nuovo progetto»</span></h3>
+              <p>Racconti un’idea con parole tue, rispondi a poche domande brevi e ricevi una proposta di inquadramento rispetto al regolamento europeo, con i motivi e i documenti che servono adesso. La conferma Compliance. <a href="#wizard">Guarda come funziona</a></p>
+            </div>
+            <ul class="feat">
+              <li><h3>«Impieghi AI»</h3><p>Il registro: una scheda per ogni progetto e la mappa del rischio.</p></li>
+              <li><h3>«Le mie attività»</h3><p>Che cosa fare, entro quando e perché.</p></li>
+              <li><h3>«Incidenti» e «Azioni»</h3><p>Segnalazione, gravità, scadenze delle comunicazioni; ogni azione la verifica un’altra persona.</p></li>
+              <li><h3>«Controlli e prove»</h3><p>Dal requisito al controllo, alla prova, alla decisione; con la «Documentazione».</p></li>
+              <li><h3>«Sorveglianza umana»</h3><p>I punti in cui una persona deve guardare davvero il risultato.</p></li>
+              <li><h3>«Verifiche indipendenti»</h3><p>Piano, incarichi e rilievi, con il controllo dell’indipendenza di chi verifica.</p></li>
+              <li><h3>«Fornitori»</h3><p>Contratti, livelli di servizio misurati anche da voi, contestazioni, rinnovi.</p></li>
+              <li><h3>«Persone e competenze»</h3><p>Qualificazioni con una prova e una scadenza.</p></li>
+              <li><h3>«Registro non alterabile»</h3><p>Ogni voce ha un’impronta; ogni notte si ricontrolla che nessuna sia cambiata.</p></li>
+              <li><h3>«Relazione al vertice»</h3><p>Una relazione ricavata dai registri, che chiude con le decisioni chieste al vertice.</p></li>
+              <li><h3>«Usi non autorizzati»</h3><p>Segnalare e gestire gli strumenti di intelligenza artificiale usati senza autorizzazione, anche in forma anonima.</p></li>
+              <li><h3>Persone e ruoli</h3><p>In «Utenti e accessi»: l’amministratore crea le persone e assegna i ruoli, con effetto immediato. La doppia conferma, cioè la conferma di una seconda persona, è un’opzione per organizzazione: parte spenta e si può accendere.</p></li>
+              <li><h3>«Iniziative e valore», «Confronto», «Cultura e adesione»</h3><p>Costi e benefici, confronto e cultura dell’AI: ci sono già, in forma essenziale.</p></li>
+              <li><h3>«Configurazione»</h3><p>La posta in uscita e l’assistente del Wizard si impostano dalla piattaforma, senza toccare file. È per chi amministra ed è facoltativa.</p></li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc" id="in-arrivo">
+          <summary>In arrivo</summary>
+          <div class="acc__body">
+            <p class="acc__lead">Queste funzioni non ci sono ancora. Le date le daremo quando saranno certe.</p>
+            <ul class="chips">
+              <li>Impronta ambientale</li>
+              <li>Un assistente a cui fare domande libere</li>
+              <li>Accesso aziendale unico (SSO)</li>
+              <li>Cambio dell’e-mail da parte della persona</li>
+              <li>Testi del server anche in inglese</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>In programma</summary>
+          <div class="acc__body">
+            <p class="acc__lead">Queste funzioni non ci sono ancora. Le date le daremo quando saranno certe.</p>
+            <ul class="chips">
+              <li>Collegamenti con altri sistemi e automazioni</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== OPEN SOURCE / PROVALA (tavola p110) ===================== -->
+    <section class="final" id="prova" aria-labelledby="final-title">
+      <div class="wrap">
+        <div class="final__card">
+          <p class="final__kicker"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Open source</p>
+          <h2 id="final-title" class="final__title">Il codice e le decisioni, alla luce del sole.</h2>
+          <p class="final__lead" data-repo-missing>Il rilascio open source è in preparazione: il codice sarà pubblicato a breve, con le istruzioni per provarla sul tuo computer con i dati di esempio. Il collegamento comparirà qui appena sarà online. Intanto puoi esplorare il Wizard con Leo e Sofi.</p>
+          <p class="final__lead" data-repo-ready hidden>Provala sul tuo computer: il modo più rapido usa solo i dati di esempio, senza database. Le istruzioni sono nel README del codice, alla voce «Provarla in locale».</p>
+          <div class="final__actions">
+            <a class="btn btn--white" href="#prova" data-repo-link hidden>Apri le istruzioni <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--white" href="#wizard" data-watch-link>Guarda la demo</a>
+            <a class="btn btn--outline" href="#wizard" data-app-wizard-link hidden>Prova il Wizard</a>
+            <a class="btn btn--outline" href="#prova" data-contact-link hidden>Scrivici</a>
+            <!-- Manuale illustrato: PDF da scaricare e versione da leggere online -->
+            <a class="btn btn--white" href="manuale/AI-Governance-Hub-Manuale.pdf" download>Scarica il manuale (PDF)</a>
+            <a class="btn btn--outline" href="manuale/index.html">Leggi il manuale online</a>
+          </div>
+          <p class="final__honest" id="onesta"><strong>A che punto è:</strong> progetto aperto, in sviluppo. La sicurezza è controllata a ogni versione con prove interne documentate; una verifica esterna indipendente non è ancora stata fatta. Prima di usarla con dati reali fai la tua verifica di sicurezza, la tua configurazione e una valutazione legale. I testi di legge sono informativi.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo.svg" width="28" height="28" alt="" loading="lazy">
+        <span>AI Governance Hub</span>
+      </div>
+      <p class="footer__claim">La piattaforma aiuta a governare e a documentare l’uso dell’intelligenza artificiale. Le decisioni restano alle persone.</p>
+      <nav aria-label="Piè di pagina">
+        <ul class="footer__links">
+          <li><a href="#video">Il video</a></li>
+          <li><a href="#wizard">Il Wizard</a></li>
+          <li><a href="#presidi">Funzionalità</a></li>
+          <li><a href="#fiducia">Fiducia</a></li>
+          <li><a href="#oggi">Roadmap</a></li>
+          <li><a href="manuale/index.html">Il manuale</a></li>
+          <li data-repo-link hidden><a href="#prova">Il codice</a></li>
+          <li data-contact-link hidden><a href="#prova">Scrivici</a></li>
+          <li data-app-wizard-link hidden><a href="#wizard">Prova il Wizard</a></li>
+          <li><a href="en/index.html" lang="en" hreflang="en" data-lang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

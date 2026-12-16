@@ -1,0 +1,2515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-governance-hub.local/schemas/wizard/profilo.schema.json",
+  "title": "Profilo dei fatti raccolti dal Wizard",
+  "description": "Fatti raccolti dal Wizard per un progetto (applicativo) e i suoi impieghi. Ogni fatto ha valore a tre stati (vero/falso/null = ignoto), fonte e citazione. Vedi docs/analisi/08-wizard/02-profilo-e-regole.md. Versione 0.1 del 1/12/2026.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "tenantId",
+    "sessionId",
+    "status",
+    "application",
+    "tenantFacts",
+    "impieghi",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "profileId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Dal server, mai dal client né dal modello."
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "enum": [
+        "collecting",
+        "awaiting_user_confirmation",
+        "ready_to_submit",
+        "submitted",
+        "stopped_prohibited",
+        "closed_not_ai",
+        "abandoned"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "assisted",
+        "guided"
+      ],
+      "description": "assisted = con modello linguistico; guided = solo passi guidati deterministici."
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "facts"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Nome dell'applicativo: etichetta di raggruppamento, non unità del registro."
+        },
+        "vendorName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "modelName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "modelVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100
+        },
+        "hosting": {
+          "enum": [
+            "saas_vendor",
+            "private_cloud",
+            "on_premise",
+            "hybrid",
+            null
+          ]
+        },
+        "dataLocation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "system.usesExternalProcessor": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.thirdCountryTransfer": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.logsUnderTenantControl": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tenantFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant.isPublicBody": {
+          "description": "In tassonomia · tipo boolean",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.providesPublicServices": {
+          "description": "In tassonomia · tipo boolean",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.employeeCountBand": {
+          "description": "In tassonomia · tipo enum · valori: lt_10, 10_49, 50_249, gte_250",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "lt_10",
+                    "10_49",
+                    "50_249",
+                    "gte_250",
+                    null
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.sector": {
+          "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: banking, finance, insurance, public, health, education, other",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "banking",
+                    "finance",
+                    "insurance",
+                    "public",
+                    "health",
+                    "education",
+                    "other",
+                    null
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.isNis2Entity": {
+          "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.providesIntellectualServices": {
+          "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "tenant.dpoDesignated": {
+          "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+          "allOf": [
+            {
+              "$ref": "#/$defs/factRecord"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "description": "Letti dalle impostazioni del tenant (source = tenant_settings). Il Wizard non li scrive."
+    },
+    "impieghi": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/impiego"
+      }
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/signal"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "impiego": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "impiegoId",
+        "title",
+        "purpose",
+        "facts"
+      ],
+      "properties": {
+        "impiegoId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id della bozza di impiego nella sessione."
+        },
+        "systemId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid",
+          "description": "Id di ai_system (impiego) dopo l'invio; null prima."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Finalità prevista, con parole dell'utente."
+        },
+        "process": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        },
+        "userGroups": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "affectedPersons": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "dataCategories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "isPersonal"
+            ],
+            "properties": {
+              "category": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "isPersonal": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "isSpecial": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "flow": {
+                "enum": [
+                  "input",
+                  "training",
+                  "output",
+                  "log",
+                  null
+                ]
+              },
+              "quote": {
+                "$ref": "#/$defs/quote"
+              }
+            }
+          }
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "usecase.infersOutputs": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.rulesOnlyHumanDefined": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.vendorDeclaresAi": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.meetsAiDefinition": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.d": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.e": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.f": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.g": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.h": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.ba": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art5.bb": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIProductOrSafetyComponent": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIThirdPartyAssessment": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.1a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.1b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.1c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.2": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.3a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.3b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.3c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.3d": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.4a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.4b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.5a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.5b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.5c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.5d": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.6a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.6b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.6c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.6d": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.6e": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.7a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.7b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.7c": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.7d": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.8a": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.annexIII.8b": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.art63Condition": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: a, b, c, d, none",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "a",
+                        "b",
+                        "c",
+                        "d",
+                        "none",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.profiling": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.developedBy": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: tenant, commissioned, vendor_product, vendor_product_customised",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "tenant",
+                        "commissioned",
+                        "vendor_product",
+                        "vendor_product_customised",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.underTenantName": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.offeredToThirdParties": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.substantialModification": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.retrainedOnOwnData": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.purposeDiffersFromVendor": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.importsFromOutsideEu": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.distributesThirdPartySystem": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.isGpaiModelProvider": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.publicServiceContext": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.interactsWithNaturalPersons": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.generatesSyntheticContent": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.generatesDeepfake": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.publishesTextPublicInterest": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.emotionRecognitionOrBiometricCategorisation": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.affectsNaturalPersons": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.solelyAutomatedDecisionLegalEffects": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.personalData": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.specialCategories": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.criminalData": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.largeScale": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.systematicMonitoringPublicArea": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.dpiaScreeningHighRisk": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.deployerControlsInputData": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.dataProcessedOnBehalfOf": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: self, clients, joint",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "self",
+                        "clients",
+                        "joint",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.usedInWorkplace": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.enablesRemoteMonitoringOfWorkers": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.decidesOnEmployment": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.affectsWorkOrganisation": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.consumerCreditScoring": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.stage": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: idea, pilot, in_use",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "idea",
+                        "pilot",
+                        "in_use",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.realUsersOrExternalEffects": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.plannedGoLive": {
+              "description": "Nuovo (proposto dal Wizard) · tipo date",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date"
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.costBand": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enum · valori: under_threshold, over_threshold",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "under_threshold",
+                        "over_threshold",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.nonStandardIntegration": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.vendorAlreadyAssessed": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.vendorTrainsOnTenantData": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "usecase.outputsPublishedWithoutHumanReview": {
+              "description": "Nuovo (proposto dal Wizard) · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "system.aiActRoles": {
+              "description": "In tassonomia · tipo enumArray · valori: provider, deployer, importer, distributor, authorised_representative",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "provider",
+                          "deployer",
+                          "importer",
+                          "distributor",
+                          "authorised_representative"
+                        ]
+                      },
+                      "uniqueItems": true
+                    }
+                  }
+                }
+              ]
+            },
+            "system.gdprRole": {
+              "description": "In tassonomia · tipo enum · valori: controller, joint_controller, processor, none",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "controller",
+                        "joint_controller",
+                        "processor",
+                        "none",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "classification.aiActCategory": {
+              "description": "In tassonomia · tipo enum · valori: prohibited, high_risk, annex_iii_not_high_risk, transparency_only, minimal, out_of_scope",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "prohibited",
+                        "high_risk",
+                        "annex_iii_not_high_risk",
+                        "transparency_only",
+                        "minimal",
+                        "out_of_scope",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "classification.highRiskRoute": {
+              "description": "In tassonomia · tipo enum · valori: annex_i, annex_iii",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "annex_i",
+                        "annex_iii",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "classification.annexIIIPoint": {
+              "description": "In tassonomia · tipo enum · valori: 1a, 1b, 1c, 2, 3a, 3b, 3c, 3d, 4a, 4b, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d, 8a, 8b",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "1a",
+                        "1b",
+                        "1c",
+                        "2",
+                        "3a",
+                        "3b",
+                        "3c",
+                        "3d",
+                        "4a",
+                        "4b",
+                        "5a",
+                        "5b",
+                        "5c",
+                        "5d",
+                        "6a",
+                        "6b",
+                        "6c",
+                        "6d",
+                        "6e",
+                        "7a",
+                        "7b",
+                        "7c",
+                        "7d",
+                        "8a",
+                        "8b",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "classification.annexIIIPoints": {
+              "description": "Nuovo (proposto dal Wizard) · tipo enumArray · valori: 1a, 1b, 1c, 2, 3a, 3b, 3c, 3d, 4a, 4b, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d, 6e, 7a, 7b, 7c, 7d, 8a, 8b",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "1a",
+                          "1b",
+                          "1c",
+                          "2",
+                          "3a",
+                          "3b",
+                          "3c",
+                          "3d",
+                          "4a",
+                          "4b",
+                          "5a",
+                          "5b",
+                          "5c",
+                          "5d",
+                          "6a",
+                          "6b",
+                          "6c",
+                          "6d",
+                          "6e",
+                          "7a",
+                          "7b",
+                          "7c",
+                          "7d",
+                          "8a",
+                          "8b"
+                        ]
+                      },
+                      "uniqueItems": true
+                    }
+                  }
+                }
+              ]
+            },
+            "classification.art25RoleShift": {
+              "description": "In tassonomia · tipo boolean",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/factRecord"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openQuestion"
+          }
+        },
+        "lastEvaluationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      }
+    },
+    "factRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "status",
+        "source",
+        "recordedAt",
+        "recordedBy"
+      ],
+      "properties": {
+        "value": true,
+        "status": {
+          "enum": [
+            "known",
+            "unknown",
+            "conflicting",
+            "pending_confirmation"
+          ],
+          "description": "Per il motore vale come valore solo known; tutti gli altri valgono ignoto."
+        },
+        "source": {
+          "enum": [
+            "user_statement",
+            "document",
+            "model_inference",
+            "tenant_settings",
+            "derived"
+          ]
+        },
+        "quote": {
+          "$ref": "#/$defs/quote"
+        },
+        "askedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^Q-[A-Z0-9]+-[A-Z0-9]+$",
+          "description": "Id della domanda della banca (01-conversazione.md §4)."
+        },
+        "derivedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id della regola (R-…) per i fatti derivati."
+        },
+        "confirmedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "confirmedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordedBy": {
+          "type": "string",
+          "description": "uuid utente oppure \"wizard\" oppure \"rules\"."
+        },
+        "supersedes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id del record sostituito (le correzioni non cancellano)."
+        },
+        "owner": {
+          "enum": [
+            "system_owner",
+            "compliance",
+            "security",
+            "procurement",
+            "hr",
+            "caio",
+            "dpo",
+            "vendor",
+            null
+          ],
+          "description": "Per i fatti ignoti: chi può chiarirli."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "enum": [
+                  "user_statement",
+                  "document",
+                  "model_inference"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "quote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              },
+              "source": {
+                "const": "model_inference"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "confirmedBy",
+              "confirmedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "derived"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "derivedBy"
+            ]
+          }
+        }
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "origin"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Testo esatto della fonte; il server verifica che compaia nella fonte."
+        },
+        "origin": {
+          "enum": [
+            "conversation",
+            "document"
+          ]
+        },
+        "messageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "documentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "documentVersionNo": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100,
+          "description": "Pagina o sezione."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "conversation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "messageId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "document"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "documentId",
+              "documentVersionNo"
+            ]
+          }
+        }
+      ]
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "raisedAt"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "minimisation",
+            "contradiction",
+            "possible_prohibited_practice",
+            "possibly_not_ai",
+            "multiple_use_cases",
+            "instructions_in_document",
+            "out_of_scope_request",
+            "personal_data_in_chat"
+          ]
+        },
+        "impiegoId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "factKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quote"
+          }
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "raisedBy": {
+          "enum": [
+            "model",
+            "rules",
+            "ingestion_scanner"
+          ]
+        },
+        "raisedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "openQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionId",
+        "factKeys",
+        "decisive"
+      ],
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "pattern": "^Q-[A-Z0-9]+-[A-Z0-9]+$"
+        },
+        "factKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "decisive": {
+          "type": "boolean",
+          "description": "Cambiare la risposta cambia categoria, ruolo, percorso rapido o almeno un requisito (02 §6.2)."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "owner": {
+          "enum": [
+            "user",
+            "system_owner",
+            "compliance",
+            "security",
+            "procurement",
+            "hr",
+            "caio",
+            "dpo",
+            "vendor"
+          ]
+        },
+        "taskId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid",
+          "description": "Attività di chiarimento creata, se la domanda è stata passata a qualcun altro."
+        }
+      }
+    }
+  }
+}

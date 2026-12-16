@@ -1,0 +1,166 @@
+/* Nuovo aspetto «viola» (M21): Wizard — quattro passi e pannello con Leo e Sofi (tavole p38–p47). */
+
+.wz-v-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.wz-v-steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 12px);
+  background: #fff;
+  color: #4B4870;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(25, 24, 49, 0.05);
+}
+.wz-v-steps li.is-done {
+  background: var(--v-confirm, #E0F7F0);
+  color: var(--v-confirm-text, #0B6247);
+}
+.wz-v-steps li.is-current {
+  background: var(--v-action, #6229CF);
+  color: #fff;
+  font-weight: 700;
+}
+.wz-v-steps__n {
+  font-weight: 700;
+}
+
+/* Riquadri del Wizard: bianchi, angoli ampi, senza bordo */
+[data-theme='viola'] .wz-top,
+[data-theme='viola'] .wz-hero {
+  background: var(--v-select);
+}
+[data-theme='viola'] .wz-top::before,
+[data-theme='viola'] .wz-top::after,
+[data-theme='viola'] .wz-hero::before,
+[data-theme='viola'] .wz-hero::after {
+  display: none;
+}
+[data-theme='viola'] .wz-panel,
+[data-theme='viola'] .wz-hero__form {
+  border: 0;
+  border-radius: var(--radius-2xl);
+}
+[data-theme='viola'] .wz-hero__title .grad-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--v-action);
+}
+[data-theme='viola'] .wz-hero__title {
+  font-family: var(--font-body);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+}
+
+/* Sessione da riprendere: una volta sola, compatta, sotto i passi (tavola p42) */
+.wz-v-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 26px;
+  border-radius: var(--radius-2xl, 20px);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.wz-v-resume__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.wz-v-resume__eyebrow {
+  margin: 0;
+  color: var(--v-action-strong, #4A1CA6);
+  font-weight: 700;
+}
+.wz-v-resume__title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--v-text, #191831);
+}
+.wz-v-resume__sub {
+  margin: 0;
+  color: #3C3A5C;
+}
+.wz-v-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min, 44px);
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--v-action-strong, #4A1CA6);
+}
+
+/* Pannello laterale */
+.wz-v-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 22px 24px 24px;
+  border-radius: var(--radius-2xl, 20px);
+  background: var(--v-select, #EFE9FF);
+}
+.wz-v-tip { position: relative; }
+.wz-v-tip--closed { padding: 10px 16px; }
+.wz-v-tip__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #3C3A5C;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.wz-v-tip__close:hover { background: rgba(98, 41, 207, 0.08); }
+.wz-v-tip__voice { margin: 0; font-size: 16px; color: var(--v-text, #191831); }
+.wz-v-tip__art {
+  width: 100%;
+  max-width: 280px;
+  align-self: center;
+}
+.wz-v-tip__title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--v-text, #191831);
+}
+.wz-v-tip__text {
+  margin: 0;
+  color: #3C3A5C;
+  font-size: 16px;
+}
+[data-theme='viola'] .wz-aside {
+  max-height: none;
+}
+
+/* Telefono: niente passi in fila, il pannello resta ripiegato come oggi */
+@media (max-width: 799px) {
+  .wz-v-steps {
+    display: none;
+  }
+  .wz-v-resume {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+}
+@media (max-width: 1079px) {
+  .wz-v-steps {
+    gap: 8px;
+  }
+}

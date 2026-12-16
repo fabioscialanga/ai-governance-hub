@@ -1,0 +1,352 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  padding: 18px 20px;
+}
+.filters .field {
+  flex: 1 1 160px;
+}
+.filters__q {
+  flex: 2 1 240px !important;
+}
+.filters__reset {
+  flex: none;
+}
+
+.registry {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.registry__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+/* Sul telefono la tabella diventa una scheda per riga: nome in alto, poi le voci con la loro etichetta */
+@media (max-width: 699px) {
+  .table--stack {
+    min-width: 0;
+  }
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack th,
+  .table--stack td {
+    display: block;
+  }
+  .table--stack tr {
+    padding: 12px 0;
+    border-top: 1px solid var(--c-border);
+  }
+  .table--stack tbody th,
+  .table--stack td {
+    border-top: none;
+    padding: 4px 0;
+  }
+  .table--stack tbody th a {
+    display: inline-block;
+    min-height: 32px;
+    font-size: 1.05em;
+  }
+  .table--stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--c-text-muted);
+    font-size: var(--fs-xs);
+  }
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 12px 12px;
+  border-top: 1px solid var(--c-border);
+  vertical-align: middle;
+}
+.table thead th {
+  border-top: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.table tbody th {
+  font-weight: 600;
+}
+.table tbody tr:hover {
+  background: var(--c-surface-muted);
+}
+.table__code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.form-row .field {
+  flex: 1 1 200px;
+}
+
+.proof {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.proof--missing {
+  color: var(--c-warn-text);
+}
+.proof--missing::before {
+  content: '! ';
+}
+.proof--ok {
+  color: var(--c-teal-strong);
+}
+.proof--ok::before {
+  content: '✓ ';
+}
+
+/* ---------- Presidi ---------- */
+.modules {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.module {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--c-border-strong);
+}
+.module--on {
+  border-left-color: var(--c-teal);
+}
+.module__main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.module__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.module__purpose {
+  margin: 4px 0;
+  color: var(--c-text-2);
+}
+.facts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.question {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.question legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.question__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+.question__options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.question__hint {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  margin-top: 4px;
+}
+.question--open {
+  border-color: var(--c-warn-strong);
+  background: var(--c-warn-bg);
+}
+
+.proof--ask {
+  color: var(--c-blue-strong);
+}
+.proof--ask::before {
+  content: '? ';
+}
+.obl-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.explainer {
+  background: var(--c-surface);
+}
+
+/* Blocco 2: altri filtri ripiegati, «che cosa aspetta te», cella «che cosa manca» cliccabile */
+.filters__more {
+  flex: 1 1 100%;
+}
+.filters__more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-blue-strong);
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.filters__more-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+.reg-you {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--c-teal);
+  background: var(--grad-soft);
+}
+.reg-you--calm {
+  border-left-color: var(--c-border-strong);
+  background: var(--c-surface);
+}
+/* UX-18: «Attività in sospeso» richiudibile; il titolo con il conteggio resta visibile */
+.reg-you__fold > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.reg-you__fold > summary::-webkit-details-marker {
+  display: none;
+}
+.reg-you__fold > summary::before {
+  content: "\25BE";
+  color: var(--muted, #5b6472);
+  transition: transform 0.15s;
+}
+.reg-you__fold:not([open]) > summary::before {
+  transform: rotate(-90deg);
+}
+.reg-you__fold > summary .card__title {
+  margin: 0;
+}
+.reg-you__fold > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reg-you__fold > summary::before {
+    transition: none;
+  }
+}
+.reg-you__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reg-you__list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  /* ogni attività è una riga a sé: fondo bianco, bordo, spazio intorno */
+  padding: 10px 14px;
+  background: var(--c-surface, #fff);
+  border: 1px solid var(--c-border, #e3e1ee);
+  border-radius: 12px;
+}
+.reg-you__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.reg-you__what {
+  font-weight: 600;
+}
+.reg-you__when {
+  font-size: 0.875rem;
+  color: var(--muted, #5b6472);
+}
+.reg-you__when--late {
+  color: var(--c-danger, #b42318);
+  font-weight: 600;
+}
+/* il punto di separazione serve a chi legge il testo di fila, non a chi vede due righe */
+.reg-you__sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+.reg-you__proposed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--c-border-strong, #cfcbe2);
+}
+.obl-cell__link {
+  display: inline-flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+.obl-cell__link:hover .proof,
+.obl-cell__link:focus-visible .proof {
+  text-decoration: underline;
+}
+.filters__more > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+}
+.filters__more[open] > summary::before {
+  transform: rotate(90deg);
+}

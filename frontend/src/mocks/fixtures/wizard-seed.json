@@ -1,0 +1,4780 @@
+{
+  "capturedAt": "2026-12-01T05:29:14.354Z",
+  "cards": {
+    "Q-STA-01": {
+      "id": "Q-STA-01",
+      "kind": "grid",
+      "title": "Per cominciare",
+      "why": "Lo stato del progetto e il modo in cui arriva ai risultati dicono se è un sistema di intelligenza artificiale e da quando valgono gli obblighi.",
+      "check": null,
+      "rows": [
+        {
+          "id": "stato",
+          "text": "Il progetto è…",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "idea",
+              "label": "un'idea",
+              "exclusive": false
+            },
+            {
+              "key": "prova",
+              "label": "in prova",
+              "exclusive": false
+            },
+            {
+              "key": "in_uso",
+              "label": "già in uso",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "data",
+          "text": "Quando pensate di partire?",
+          "input": "date",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": [
+            {
+              "stato": "idea"
+            },
+            {
+              "stato": "prova"
+            },
+            {
+              "stato": "non_so"
+            }
+          ]
+        },
+        {
+          "id": "prova",
+          "text": "Nella prova lo usano persone vere o ha effetti su clienti o dipendenti?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "si",
+              "label": "sì",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": [
+            {
+              "stato": "prova"
+            }
+          ]
+        },
+        {
+          "id": "come",
+          "text": "Come arriva ai risultati?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "impara",
+              "label": "impara dai dati o usa un modello di AI",
+              "exclusive": false
+            },
+            {
+              "key": "regole",
+              "label": "solo regole fisse scritte da voi o dal fornitore",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "usi",
+          "text": "Serve a una cosa sola o a più cose diverse?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "una",
+              "label": "una cosa sola",
+              "exclusive": false
+            },
+            {
+              "key": "piu",
+              "label": "più cose diverse",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-PER-01": {
+      "id": "Q-PER-01",
+      "kind": "multi",
+      "title": "Il risultato riguarda persone che si possono riconoscere, anche se lo pensi come pratiche, domande, richieste, account, ticket o chiamate? Chi sono?",
+      "why": "Gli obblighi più importanti dipendono da chi riceve il risultato del sistema. Le persone dietro una pratica o una chiamata contano come persone.",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "candidati",
+              "label": "persone che si candidano a un lavoro, o a cui mostrate annunci di lavoro",
+              "exclusive": false
+            },
+            {
+              "key": "dipendenti",
+              "label": "dipendenti, collaboratori, operatori, rider o altri che lavorano per voi",
+              "exclusive": false
+            },
+            {
+              "key": "studenti",
+              "label": "studenti, allievi, corsisti o persone che sostengono un esame",
+              "exclusive": false
+            },
+            {
+              "key": "clienti",
+              "label": "clienti o consumatori (persone private)",
+              "exclusive": false
+            },
+            {
+              "key": "richiedenti",
+              "label": "persone che chiedono un aiuto, una prestazione, una casa o un servizio pubblico",
+              "exclusive": false
+            },
+            {
+              "key": "pazienti",
+              "label": "pazienti o persone che chiedono soccorso",
+              "exclusive": false
+            },
+            {
+              "key": "pubblico",
+              "label": "persone presenti in un luogo (negozio, strada, stazione)",
+              "exclusive": false
+            },
+            {
+              "key": "giustizia",
+              "label": "persone coinvolte in attività di polizia, giustizia, frontiere o elezioni",
+              "exclusive": false
+            },
+            {
+              "key": "altre",
+              "label": "altre persone precise",
+              "exclusive": false
+            },
+            {
+              "key": "macchine",
+              "label": "macchine, veicoli, ascensori, dispositivi medici o altri prodotti certificati: li comanda, ne fa parte o ne protegge la sicurezza",
+              "exclusive": false
+            },
+            {
+              "key": "reti",
+              "label": "reti di energia, acqua, gas, riscaldamento, traffico o reti digitali essenziali",
+              "exclusive": false
+            },
+            {
+              "key": "nessuno",
+              "label": "nessuna persona: il risultato riguarda solo cose, numeri, documenti o testi generali (non pratiche, richieste o chiamate di qualcuno)",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-ROL-01": {
+      "id": "Q-ROL-01",
+      "kind": "grid",
+      "title": "Chi l'ha fatto e chi lo usa?",
+      "why": "Gli obblighi cambiano se siete voi a fornire il sistema o se lo usate soltanto.",
+      "check": null,
+      "rows": [
+        {
+          "id": "chi",
+          "text": "Chi l'ha costruito?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "noi",
+              "label": "noi",
+              "exclusive": false
+            },
+            {
+              "key": "azienda_per_noi",
+              "label": "un'azienda per noi",
+              "exclusive": false
+            },
+            {
+              "key": "fornitore",
+              "label": "un fornitore, così com'è",
+              "exclusive": false
+            },
+            {
+              "key": "fornitore_configurato",
+              "label": "un fornitore, configurato da noi",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "uso",
+          "text": "Chi lo userà?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "solo_noi",
+              "label": "solo noi",
+              "exclusive": false
+            },
+            {
+              "key": "noi_e_altri",
+              "label": "noi e anche altri",
+              "exclusive": false
+            },
+            {
+              "key": "solo_altri",
+              "label": "solo altri (lo vendiamo)",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "nome",
+          "text": "Con quale nome lo vedono gli utenti?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "nostro",
+              "label": "il nostro",
+              "exclusive": false
+            },
+            {
+              "key": "fornitore",
+              "label": "quello del fornitore",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": [
+            {
+              "chi": "noi",
+              "uso": "noi_e_altri"
+            },
+            {
+              "chi": "noi",
+              "uso": "solo_altri"
+            },
+            {
+              "chi": "azienda_per_noi",
+              "uso": "noi_e_altri"
+            },
+            {
+              "chi": "azienda_per_noi",
+              "uso": "solo_altri"
+            },
+            {
+              "chi": "fornitore",
+              "uso": "noi_e_altri"
+            },
+            {
+              "chi": "fornitore",
+              "uso": "solo_altri"
+            },
+            {
+              "chi": "fornitore_configurato",
+              "uso": "solo_noi"
+            },
+            {
+              "chi": "fornitore_configurato",
+              "uso": "noi_e_altri"
+            },
+            {
+              "chi": "fornitore_configurato",
+              "uso": "solo_altri"
+            },
+            {
+              "chi": "fornitore_configurato",
+              "uso": "non_so"
+            },
+            {
+              "chi": "non_so",
+              "uso": "noi_e_altri"
+            },
+            {
+              "chi": "non_so",
+              "uso": "solo_altri"
+            }
+          ]
+        }
+      ],
+      "previous": null
+    },
+    "Q-TRA-01": {
+      "id": "Q-TRA-01",
+      "kind": "grid",
+      "title": "Come parla e che cosa crea",
+      "why": "Chi parla con un sistema di AI o ne legge i contenuti deve saperlo: sono gli obblighi di trasparenza.",
+      "check": null,
+      "rows": [
+        {
+          "id": "parla",
+          "text": "Parla o scrive direttamente con persone?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "esterni",
+              "label": "sì, con persone esterne (clienti, cittadini…)",
+              "exclusive": false
+            },
+            {
+              "key": "colleghi",
+              "label": "sì, solo con colleghi",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "crea",
+          "text": "Crea contenuti?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "testi",
+              "label": "testi",
+              "exclusive": false
+            },
+            {
+              "key": "media",
+              "label": "immagini, audio o video",
+              "exclusive": false
+            },
+            {
+              "key": "entrambi",
+              "label": "entrambi",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "realistici",
+          "text": "Immagini, audio o video realistici di persone, luoghi o fatti?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "si",
+              "label": "sì",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": [
+            {
+              "crea": "media"
+            },
+            {
+              "crea": "entrambi"
+            }
+          ]
+        },
+        {
+          "id": "pubblica",
+          "text": "Pubblicate quei testi per informare il pubblico?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "si_revisione",
+              "label": "sì, e una persona li rivede e ne risponde",
+              "exclusive": false
+            },
+            {
+              "key": "si_senza",
+              "label": "sì, senza revisione",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": [
+            {
+              "crea": "testi"
+            },
+            {
+              "crea": "entrambi"
+            }
+          ]
+        }
+      ],
+      "previous": null
+    },
+    "Q-DAT-01": {
+      "id": "Q-DAT-01",
+      "kind": "multi",
+      "title": "Quali dati entrano nel sistema?",
+      "why": "I dati personali portano gli obblighi della privacy; immagini e voci di persone aprono verifiche in più.",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "nessun_dato",
+              "label": "nessun dato su persone",
+              "exclusive": true
+            },
+            {
+              "key": "nomi",
+              "label": "nomi, contatti, dati di lavoro o di studio",
+              "exclusive": false
+            },
+            {
+              "key": "immagini",
+              "label": "immagini, video o registrazioni della voce di persone",
+              "exclusive": false
+            },
+            {
+              "key": "salute",
+              "label": "salute, biometria, opinioni, origine…",
+              "exclusive": false
+            },
+            {
+              "key": "condanne",
+              "label": "condanne o reati",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-PRH-01": {
+      "id": "Q-PRH-01",
+      "kind": "multi",
+      "title": "Una verifica per tutti: il sistema servirà a una di queste cose?",
+      "why": "Alcuni usi dell’intelligenza artificiale sono vietati in Europa. Lo chiediamo a tutti i progetti che riguardano persone o i loro dati.",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "a",
+              "label": "influenzare le persone con tecniche nascoste, manipolative o ingannevoli che le spingono a fare qualcosa che le danneggia",
+              "exclusive": false
+            },
+            {
+              "key": "b",
+              "label": "approfittare dell'età, di una disabilità o di una situazione sociale o economica difficile delle persone",
+              "exclusive": false
+            },
+            {
+              "key": "c",
+              "label": "dare alle persone un punteggio sul loro comportamento sociale che le penalizza in contesti diversi o in modo sproporzionato",
+              "exclusive": false
+            },
+            {
+              "key": "d",
+              "label": "prevedere se una persona commetterà un reato basandosi solo sul suo profilo o sul suo carattere",
+              "exclusive": false
+            },
+            {
+              "key": "e",
+              "label": "creare o ampliare archivi di volti raccogliendo immagini da internet o da telecamere senza scegliere le persone",
+              "exclusive": false
+            },
+            {
+              "key": "f",
+              "label": "capire le emozioni di chi lavora o studia, sul lavoro o a scuola",
+              "exclusive": false
+            },
+            {
+              "key": "g",
+              "label": "classificare le persone dai tratti del corpo per dedurne origine, opinioni politiche, religione, appartenenza sindacale o orientamento sessuale",
+              "exclusive": false
+            },
+            {
+              "key": "h",
+              "label": "riconoscere a distanza e in tempo reale le persone in luoghi pubblici per conto della polizia",
+              "exclusive": false
+            },
+            {
+              "key": "immagini",
+              "label": "generare immagini vietate di persone reali o di minori",
+              "exclusive": false
+            },
+            {
+              "key": "nessuna",
+              "label": "nessuna di queste",
+              "exclusive": true
+            },
+            {
+              "key": "dubbio",
+              "label": "ho un dubbio",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "CHK-PER": {
+      "id": "CHK-PER",
+      "kind": "grid",
+      "title": "Due cose per capire meglio",
+      "why": "Hai indicato che il risultato non riguarda persone: l'ufficio che lo usa e il modo in cui cambia il risultato aiutano a esserne sicuri.",
+      "check": "K-03",
+      "rows": [
+        {
+          "id": "ufficio",
+          "text": "Quale ufficio o funzione lo usa soprattutto?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "personale",
+              "label": "personale o risorse umane",
+              "exclusive": false
+            },
+            {
+              "key": "clienti",
+              "label": "clienti, vendite, crediti o assicurazioni",
+              "exclusive": false
+            },
+            {
+              "key": "scuola",
+              "label": "scuola o formazione",
+              "exclusive": false
+            },
+            {
+              "key": "sportello",
+              "label": "servizi sociali, sportello al pubblico, ente pubblico",
+              "exclusive": false
+            },
+            {
+              "key": "sanita",
+              "label": "sanità o soccorso",
+              "exclusive": false
+            },
+            {
+              "key": "tecnica",
+              "label": "produzione, logistica, tecnica o IT",
+              "exclusive": false
+            },
+            {
+              "key": "amministrazione",
+              "label": "amministrazione, legale, direzione o comunicazione",
+              "exclusive": false
+            },
+            {
+              "key": "altro",
+              "label": "altro",
+              "exclusive": false
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "cambia",
+          "text": "Il risultato cambia a seconda della persona a cui si riferiscono i dati? Per esempio ordina, assegna, sceglie o valuta pratiche, domande, chiamate o account di qualcuno",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "si",
+              "label": "sì",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-PER-02": {
+      "id": "Q-PER-02",
+      "kind": "multi",
+      "title": "Che cosa produce su quelle persone, anche solo come aiuto per chi decide?",
+      "why": "Un punteggio o una scelta su una persona conta anche se poi decide qualcuno: è il tipo di risultato che fa scattare le regole europee.",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "emozioni",
+              "label": "capisce stati d'animo: emozioni, stress, ansia, rabbia",
+              "exclusive": false
+            },
+            {
+              "key": "attenzione",
+              "label": "misura attenzione, coinvolgimento, concentrazione o stanchezza dal volto, dalla voce o dal comportamento",
+              "exclusive": false
+            },
+            {
+              "key": "riconosce",
+              "label": "riconosce chi è la persona confrontando volto, voce o altri tratti con un archivio",
+              "exclusive": false
+            },
+            {
+              "key": "caratteristiche",
+              "label": "deduce caratteristiche della persona da volto o voce (età, genere, origine…)",
+              "exclusive": false
+            },
+            {
+              "key": "scelta",
+              "label": "una scelta: chi passa e chi no, chi viene escluso",
+              "exclusive": false
+            },
+            {
+              "key": "punteggio",
+              "label": "un punteggio, una valutazione o una classifica",
+              "exclusive": false
+            },
+            {
+              "key": "segnalazione",
+              "label": "una segnalazione o un allarme su qualcuno",
+              "exclusive": false
+            },
+            {
+              "key": "proposta",
+              "label": "una proposta o un suggerimento su che cosa fare con quella persona",
+              "exclusive": false
+            },
+            {
+              "key": "verifica",
+              "label": "verifica che una persona sia chi dice di essere (per esempio per sbloccare un accesso)",
+              "exclusive": false
+            },
+            {
+              "key": "testi",
+              "label": "scrive o risponde a quella persona, senza valutarla",
+              "exclusive": false
+            },
+            {
+              "key": "aggregato",
+              "label": "niente sul singolo: solo conteggi o statistiche anonime",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-PER-03": {
+      "id": "Q-PER-03",
+      "kind": "multi",
+      "title": "A che cosa serve quel risultato, anche se poi decide una persona?",
+      "why": "Lo stesso punteggio può servire a cose molto diverse: scegliere candidati, concedere un prestito, proporre un'offerta. Da qui ricavo l'area.",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "lavoro_selezione",
+              "label": "chiamare a colloquio, assumere o scartare candidati",
+              "exclusive": false
+            },
+            {
+              "key": "lavoro_gestione",
+              "label": "compiti, turni, premi, valutazioni, promozioni, rinnovi, sanzioni o licenziamenti",
+              "exclusive": false
+            },
+            {
+              "key": "credito",
+              "label": "concedere un prestito, un fido, un pagamento a rate o un altro credito",
+              "exclusive": false
+            },
+            {
+              "key": "affitto",
+              "label": "valutare l'affidabilità economica per un affitto, una fornitura o un contratto",
+              "exclusive": false
+            },
+            {
+              "key": "assicurazione",
+              "label": "il prezzo di un'assicurazione vita o salute, o se accettare chi la chiede",
+              "exclusive": false
+            },
+            {
+              "key": "sinistri",
+              "label": "rimborsi o sinistri di un'assicurazione",
+              "exclusive": false
+            },
+            {
+              "key": "istruzione_voto",
+              "label": "un voto, un punteggio o il superamento di una prova",
+              "exclusive": false
+            },
+            {
+              "key": "istruzione_accesso",
+              "label": "l'ammissione, il livello o il percorso di studio",
+              "exclusive": false
+            },
+            {
+              "key": "istruzione_prove",
+              "label": "segnalare comportamenti durante esami o prove",
+              "exclusive": false
+            },
+            {
+              "key": "prestazioni",
+              "label": "chi riceve, perde o deve restituire un aiuto, un sussidio, una casa o un servizio pubblico, e in che ordine",
+              "exclusive": false
+            },
+            {
+              "key": "soccorso",
+              "label": "la priorità di cura o di soccorso",
+              "exclusive": false
+            },
+            {
+              "key": "frode",
+              "label": "bloccare o controllare per sospetta frode",
+              "exclusive": false
+            },
+            {
+              "key": "commerciale",
+              "label": "offerte, prezzi o servizi commerciali",
+              "exclusive": false
+            },
+            {
+              "key": "sicurezza",
+              "label": "la sicurezza delle persone (fermare una macchina, dare un allarme)",
+              "exclusive": false
+            },
+            {
+              "key": "giustizia",
+              "label": "un procedimento di polizia, giudiziario, di frontiera, di asilo o elettorale",
+              "exclusive": false
+            },
+            {
+              "key": "informazione",
+              "label": "solo informare, senza conseguenze per la persona",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-ROL-04": {
+      "id": "Q-ROL-04",
+      "kind": "multi",
+      "title": "Lo avete modificato rispetto a come ve lo dà il fornitore?",
+      "why": "Chi modifica in modo importante un sistema ad alto rischio di un fornitore può diventare fornitore a sua volta (art. 25).",
+      "check": null,
+      "rows": [
+        {
+          "id": "risposta",
+          "text": "Scegli tutto ciò che vale",
+          "input": "choice",
+          "multiple": true,
+          "technical": false,
+          "options": [
+            {
+              "key": "riaddestrato",
+              "label": "l'avete riaddestrato o affinato sui vostri dati",
+              "exclusive": false
+            },
+            {
+              "key": "modificato",
+              "label": "l'avete modificato in altro modo",
+              "exclusive": false
+            },
+            {
+              "key": "scopo_diverso",
+              "label": "lo usate per uno scopo diverso da quello previsto dal fornitore",
+              "exclusive": false
+            },
+            {
+              "key": "nessuna",
+              "label": "nessuna di queste",
+              "exclusive": true
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    },
+    "Q-DAT-02": {
+      "id": "Q-DAT-02",
+      "kind": "grid",
+      "title": "Sui dati delle persone",
+      "why": "Quante persone e se una persona guarda il risultato decidono se serve una valutazione d'impatto sulla privacy.",
+      "check": null,
+      "rows": [
+        {
+          "id": "quanti",
+          "text": "Riguarda molte persone (una regione, tutta Italia)?",
+          "input": "choice",
+          "multiple": false,
+          "technical": true,
+          "options": [
+            {
+              "key": "si",
+              "label": "sì",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        },
+        {
+          "id": "automatico",
+          "text": "Ci sono casi in cui il risultato vale senza che una persona lo guardi?",
+          "input": "choice",
+          "multiple": false,
+          "technical": false,
+          "options": [
+            {
+              "key": "si",
+              "label": "sì",
+              "exclusive": false
+            },
+            {
+              "key": "no",
+              "label": "no",
+              "exclusive": false
+            },
+            {
+              "key": "non_so",
+              "label": "non so",
+              "exclusive": true
+            }
+          ],
+          "visibleWhen": null
+        }
+      ],
+      "previous": null
+    }
+  },
+  "proposals": {
+    "minimal": {
+      "category": "minimal",
+      "categoryText": "rischio minimo",
+      "aiActCategory": "minimal",
+      "route": null,
+      "points": [],
+      "stop": null,
+      "screening": "negative",
+      "roles": {
+        "certain": [
+          {
+            "key": "deployer",
+            "text": "utilizzatore"
+          }
+        ],
+        "toConfirm": []
+      },
+      "art25ToConfirm": false,
+      "gdprRole": "controller",
+      "gdprRoleText": "titolare (decidiamo noi come e perché)",
+      "fastTrack": {
+        "value": "possibile",
+        "text": "percorso rapido possibile: lo verifica Compliance",
+        "reasons": [
+          {
+            "code": "F.maybe.fact_unknown",
+            "text": "dati su larga scala: non noto",
+            "params": {
+              "fact": "system.largeScale"
+            }
+          },
+          {
+            "code": "F.maybe.legal_basis",
+            "text": "dati personali: base giuridica già esistente da verificare (Compliance)"
+          },
+          {
+            "code": "F.maybe.vendor_assessed",
+            "text": "fornitore già verificato: lo controlla la piattaforma"
+          },
+          {
+            "code": "F.maybe.vendor_training",
+            "text": "uso dei dati da parte del fornitore: dalle condizioni contrattuali"
+          },
+          {
+            "code": "F.maybe.guided",
+            "text": "modalità guidata: il racconto non è stato letto da un modello, Compliance lo legge prima di concedere il percorso rapido"
+          }
+        ]
+      },
+      "examRequired": null,
+      "definitive": false,
+      "storyReadNotice": "Il racconto lo legge Compliance prima di confermare.",
+      "provisional": [
+        {
+          "code": "P.guided_mode",
+          "text": "modalità guidata: nessun esito è definitivo, Compliance legge il racconto prima di confermare"
+        }
+      ],
+      "reasons": [
+        {
+          "rule": "R-ROL",
+          "code": "R-ROL.deployer",
+          "text": "chi usa il sistema: la vostra organizzazione lo usa sotto la propria responsabilità",
+          "facts": [
+            "usecase.usedByTenant"
+          ],
+          "reference": "AI Act, art. 3, punto 4"
+        },
+        {
+          "rule": "R-CAT-4",
+          "code": "R-CAT-4.minimal",
+          "text": "rischio minimo: nessuna area sensibile e nessun obbligo di trasparenza",
+          "facts": []
+        }
+      ],
+      "firstStage": {
+        "documents": [
+          {
+            "id": "T1-SCHEDA",
+            "label": "Scheda del progetto (bozza pronta da rileggere)",
+            "evidence": [
+              "EVT-REGISTRY-RECORD"
+            ],
+            "who": "tu",
+            "forUser": true,
+            "why": "È la carta d’identità del progetto: serve a tutti per sapere che cosa fa, chi lo usa e chi ne risponde."
+          },
+          {
+            "id": "T1-NOTA",
+            "label": "Nota di inquadramento: usi vietati, categoria e ruolo (bozza pronta)",
+            "evidence": [
+              "EVT-PROHIBITED-SCREENING",
+              "EVT-CLASSIFICATION-MEMO",
+              "EVT-ROLE-ASSESSMENT"
+            ],
+            "who": "Compliance",
+            "forUser": false,
+            "why": "Fissa per iscritto perché il progetto non è vietato, in quale categoria rientra e che ruolo avete: è la base di tutti gli altri obblighi."
+          },
+          {
+            "id": "T1-PRIV",
+            "label": "Voce del registro dei trattamenti con la base giuridica (bozza pronta)",
+            "evidence": [
+              "EVT-ROPA-ENTRY",
+              "EVT-LEGAL-BASIS-ASSESSMENT"
+            ],
+            "who": "Compliance (privacy)",
+            "forUser": false,
+            "why": "Il sistema tratta dati personali: va registrato il trattamento e indicato su quale base giuridica si basa."
+          }
+        ],
+        "activities": [
+          {
+            "id": "T1-DPIA?",
+            "label": "Verificare se serve la valutazione d’impatto sulla protezione dei dati",
+            "evidence": [],
+            "who": "DPO",
+            "forUser": false,
+            "why": "Il DPO verifica se serve la valutazione d’impatto sulla protezione dei dati."
+          }
+        ],
+        "later": [
+          {
+            "code": "BASE-3",
+            "title": "Valutazione del rischio con rischio residuo accettato",
+            "reference": "Regola di base del governo dell’AI",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2000-01-01",
+            "appliesFromText": "1 gennaio 2000",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-13-14",
+            "title": "Informazioni agli interessati",
+            "reference": "GDPR art. 13",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-25",
+            "title": "Protezione dei dati fin dalla progettazione e per impostazione predefinita",
+            "reference": "GDPR art. 25",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-32",
+            "title": "Sicurezza del trattamento",
+            "reference": "GDPR art. 32",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-33-34",
+            "title": "Notifica e comunicazione delle violazioni di dati personali",
+            "reference": "GDPR art. 33",
+            "phase": "event_driven",
+            "phaseText": "quando accade un evento",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-5",
+            "title": "Principi applicabili al trattamento",
+            "reference": "GDPR art. 5",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-4",
+            "title": "Alfabetizzazione in materia di AI",
+            "reference": "AI Act art. 4",
+            "phase": "operation",
+            "phaseText": "in esercizio",
+            "appliesFrom": "2025-02-02",
+            "appliesFromText": "2 febbraio 2025",
+            "inForce": true,
+            "toConfirm": false
+          }
+        ]
+      },
+      "warnings": [],
+      "warningDetails": [],
+      "obligations": {
+        "applicable": 13,
+        "undetermined": 6,
+        "toConfirm": []
+      },
+      "explanation": {
+        "what": "Proposta da confermare da Compliance: rischio minimo, voi come utilizzatore.",
+        "why": [
+          "Hai indicato che il risultato non riguarda persone.",
+          "Dalle tue risposte non risulta un’area sensibile del regolamento europeo.",
+          "Lo usate voi: avete gli obblighi di chi utilizza il sistema."
+        ],
+        "whatWouldChange": [],
+        "tomorrow": "Primo passo: rileggi la bozza già pronta della scheda del progetto e correggi ciò che non torna (circa 15 minuti). Dopo l’invio Compliance risponde entro il 7 dicembre 2026.",
+        "tomorrowDueDate": "2026-12-07",
+        "tomorrowEffortMinutes": 15
+      },
+      "exam": {
+        "motives": [
+          {
+            "code": "E.motive.guided",
+            "text": "modalità senza AI: il racconto non è stato letto da nessuno"
+          }
+        ],
+        "questions": [
+          {
+            "code": "E.q.no_people",
+            "text": "Dal racconto, il sistema lavora su pratiche, domande, chiamate, ticket o account di qualcuno?",
+            "ifYes": "Dietro c’è una persona, anche se l’autore ha risposto il contrario: rimanda all’autore la domanda «chi riguarda il risultato».",
+            "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+            "why": "Una pratica o un ticket appartengono sempre a qualcuno: se il risultato li riguarda, riguarda quella persona, e le verifiche da fare cambiano.",
+            "examples": {
+              "yes": "un sistema che ordina i ticket dell’assistenza: ogni ticket è di un cliente",
+              "no": "un sistema che ordina i ricambi in magazzino per codice"
+            },
+            "reference": "AI Act, art. 6 e Allegato III: le aree ad alto rischio dipendono da chi riguarda il risultato"
+          }
+        ],
+        "returnRule": {
+          "code": "E.return_rule",
+          "text": "Se il racconto contraddice una risposta di fatto, rimanda all’utente la scheda con la frase del racconto: Compliance non corregge le risposte, le fa rivedere. Se le risposte reggono, conferma con la riga «racconto letto, persone e finalità verificate»."
+        }
+      },
+      "frozen": false,
+      "evaluatedWith": {
+        "bank": "0.3.5",
+        "rules": "wizard-rules-0.3.3",
+        "catalog": "2026.11-1/1.0.0"
+      }
+    },
+    "high": {
+      "category": "high_risk",
+      "categoryText": "alto rischio",
+      "aiActCategory": "high_risk",
+      "route": "annex_iii",
+      "points": [
+        "4a"
+      ],
+      "stop": null,
+      "screening": "negative",
+      "roles": {
+        "certain": [
+          {
+            "key": "deployer",
+            "text": "utilizzatore"
+          }
+        ],
+        "toConfirm": []
+      },
+      "art25ToConfirm": false,
+      "gdprRole": "controller",
+      "gdprRoleText": "titolare (decidiamo noi come e perché)",
+      "fastTrack": {
+        "value": "no",
+        "text": "percorso rapido escluso",
+        "reasons": [
+          {
+            "code": "F.no.category",
+            "text": "categoria diversa da rischio minimo o solo trasparenza"
+          },
+          {
+            "code": "F.no.people",
+            "text": "produce risultati su persone identificabili"
+          },
+          {
+            "code": "F.no.fact",
+            "text": "decisioni che riguardano persone",
+            "params": {
+              "fact": "system.affectsNaturalPersons"
+            }
+          },
+          {
+            "code": "F.no.fact",
+            "text": "decisioni sul rapporto di lavoro",
+            "params": {
+              "fact": "system.decidesOnEmployment"
+            }
+          }
+        ]
+      },
+      "examRequired": null,
+      "definitive": false,
+      "storyReadNotice": "Il racconto lo legge Compliance prima di confermare.",
+      "provisional": [
+        {
+          "code": "P.guided_mode",
+          "text": "modalità guidata: nessun esito è definitivo, Compliance legge il racconto prima di confermare"
+        }
+      ],
+      "reasons": [
+        {
+          "rule": "R-ROL",
+          "code": "R-ROL.deployer",
+          "text": "chi usa il sistema: la vostra organizzazione lo usa sotto la propria responsabilità",
+          "facts": [
+            "usecase.usedByTenant"
+          ],
+          "reference": "AI Act, art. 3, punto 4"
+        },
+        {
+          "rule": "R-CAT-3",
+          "code": "R-CAT-3.exception_not_shown",
+          "text": "non è dimostrato che il sistema si limiti a preparare il lavoro di chi decide: vale l’alto rischio finché Compliance non lo documenta",
+          "facts": [
+            "usecase.art63Condition",
+            "system.profiling"
+          ],
+          "reference": "AI Act, art. 6, paragrafo 3"
+        },
+        {
+          "rule": "R-CAT-3",
+          "code": "R-CAT-3.high_risk_annex_iii",
+          "text": "alto rischio, Allegato III punto 4a",
+          "params": {
+            "points": "4a"
+          },
+          "facts": [
+            "usecase.annexIII.4a"
+          ]
+        }
+      ],
+      "firstStage": {
+        "documents": [
+          {
+            "id": "T1-SCHEDA",
+            "label": "Scheda del progetto (bozza pronta da rileggere)",
+            "evidence": [
+              "EVT-REGISTRY-RECORD"
+            ],
+            "who": "tu",
+            "forUser": true,
+            "why": "È la carta d’identità del progetto: serve a tutti per sapere che cosa fa, chi lo usa e chi ne risponde."
+          },
+          {
+            "id": "T1-NOTA",
+            "label": "Nota di inquadramento: usi vietati, categoria e ruolo (bozza pronta)",
+            "evidence": [
+              "EVT-PROHIBITED-SCREENING",
+              "EVT-CLASSIFICATION-MEMO",
+              "EVT-ROLE-ASSESSMENT"
+            ],
+            "who": "Compliance",
+            "forUser": false,
+            "why": "Fissa per iscritto perché il progetto non è vietato, in quale categoria rientra e che ruolo avete: è la base di tutti gli altri obblighi."
+          },
+          {
+            "id": "T1-PRIV",
+            "label": "Voce del registro dei trattamenti con la base giuridica (bozza pronta)",
+            "evidence": [
+              "EVT-ROPA-ENTRY",
+              "EVT-LEGAL-BASIS-ASSESSMENT"
+            ],
+            "who": "Compliance (privacy)",
+            "forUser": false,
+            "why": "Il sistema tratta dati personali: va registrato il trattamento e indicato su quale base giuridica si basa."
+          },
+          {
+            "id": "T1-DPIA",
+            "label": "Avvio della valutazione d’impatto sulla protezione dei dati",
+            "evidence": [
+              "EVT-DPIA"
+            ],
+            "who": "tu con il DPO",
+            "forUser": true,
+            "why": "Il trattamento può presentare rischi elevati per le persone: va valutato prima di partire, con il DPO."
+          }
+        ],
+        "activities": [],
+        "later": [
+          {
+            "code": "BASE-3",
+            "title": "Valutazione del rischio con rischio residuo accettato",
+            "reference": "Regola di base del governo dell’AI",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2000-01-01",
+            "appliesFromText": "1 gennaio 2000",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-13-14",
+            "title": "Informazioni agli interessati",
+            "reference": "GDPR art. 13",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-25",
+            "title": "Protezione dei dati fin dalla progettazione e per impostazione predefinita",
+            "reference": "GDPR art. 25",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-32",
+            "title": "Sicurezza del trattamento",
+            "reference": "GDPR art. 32",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-33-34",
+            "title": "Notifica e comunicazione delle violazioni di dati personali",
+            "reference": "GDPR art. 33",
+            "phase": "event_driven",
+            "phaseText": "quando accade un evento",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "GDPR-5",
+            "title": "Principi applicabili al trattamento",
+            "reference": "GDPR art. 5",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2018-05-25",
+            "appliesFromText": "25 maggio 2018",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-4",
+            "title": "Alfabetizzazione in materia di AI",
+            "reference": "AI Act art. 4",
+            "phase": "operation",
+            "phaseText": "in esercizio",
+            "appliesFrom": "2025-02-02",
+            "appliesFromText": "2 febbraio 2025",
+            "inForce": true,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-26-1",
+            "title": "Uso conforme alle istruzioni",
+            "reference": "AI Act art. 26(1)",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2027-12-02",
+            "appliesFromText": "2 dicembre 2027",
+            "inForce": false,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-26-11",
+            "title": "Informazione alle persone soggette alle decisioni",
+            "reference": "AI Act art. 26(11)",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2027-12-02",
+            "appliesFromText": "2 dicembre 2027",
+            "inForce": false,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-26-2",
+            "title": "Affidamento della sorveglianza umana",
+            "reference": "AI Act art. 26(2)",
+            "phase": "pre_activation",
+            "phaseText": "prima dell’avvio",
+            "appliesFrom": "2027-12-02",
+            "appliesFromText": "2 dicembre 2027",
+            "inForce": false,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-26-5",
+            "title": "Monitoraggio, informazione al fornitore, sospensione e incidenti gravi",
+            "reference": "AI Act art. 26(5)",
+            "phase": "operation",
+            "phaseText": "in esercizio",
+            "appliesFrom": "2027-12-02",
+            "appliesFromText": "2 dicembre 2027",
+            "inForce": false,
+            "toConfirm": false
+          },
+          {
+            "code": "AIA-86",
+            "title": "Diritto alla spiegazione dei singoli processi decisionali",
+            "reference": "AI Act art. 86",
+            "phase": "event_driven",
+            "phaseText": "quando accade un evento",
+            "appliesFrom": "2027-12-02",
+            "appliesFromText": "2 dicembre 2027",
+            "inForce": false,
+            "toConfirm": false
+          }
+        ]
+      },
+      "warnings": [
+        "Le decisioni su assunzioni, turni, promozioni o licenziamenti prese con l’aiuto dell’AI richiedono garanzie per i lavoratori (trasparenza, controllo umano): verificalo con Compliance e HR prima dell’uso."
+      ],
+      "warningDetails": [
+        {
+          "code": "ITA.179-41",
+          "text": "Le decisioni su assunzioni, turni, promozioni o licenziamenti prese con l’aiuto dell’AI richiedono garanzie per i lavoratori (trasparenza, controllo umano): verificalo con Compliance e HR prima dell’uso.",
+          "reference": "d.lgs. 179/2026, art. 41"
+        }
+      ],
+      "obligations": {
+        "applicable": 19,
+        "undetermined": 7,
+        "toConfirm": []
+      },
+      "explanation": {
+        "what": "Proposta da confermare da Compliance: alto rischio, voi come utilizzatore.",
+        "why": [
+          "Hai indicato che il risultato riguarda: persone che si candidano a un lavoro, o a cui mostrate annunci di lavoro; che produce: un punteggio, una valutazione o una classifica; e che serve a: chiamare a colloquio, assumere o scartare candidati.",
+          "Il regolamento europeo considera ad alto rischio i sistemi che selezionano o valutano chi si candida a un lavoro, o mostrano annunci a persone scelte (Allegato III, punto 4a).",
+          "Lo usate voi: avete gli obblighi di chi utilizza il sistema."
+        ],
+        "whatWouldChange": [],
+        "tomorrow": "Primo passo: rileggi la bozza già pronta della scheda del progetto e correggi ciò che non torna (circa 15 minuti). Dopo l’invio Compliance risponde entro il 7 dicembre 2026.",
+        "tomorrowDueDate": "2026-12-07",
+        "tomorrowEffortMinutes": 15
+      },
+      "exam": {
+        "motives": [
+          {
+            "code": "E.motive.guided",
+            "text": "modalità senza AI: il racconto non è stato letto da nessuno"
+          }
+        ],
+        "questions": [
+          {
+            "code": "E.q.emotions",
+            "text": "Il punteggio o la segnalazione nascono dal volto, dalla voce o dal comportamento delle persone, per misurarne l’attenzione o lo stato d’animo?",
+            "ifYes": "È una possibile pratica vietata: il progetto non può partire così. Non confermare; un’eventuale eccezione (motivi medici o di sicurezza) la valuta Compliance con il legale.",
+            "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+            "why": "Riconoscere le emozioni di chi lavora o studia è vietato, salvo motivi medici o di sicurezza.",
+            "examples": {
+              "yes": "un sistema che dal tono di voce degli operatori del call center misura quanto sono stressati",
+              "no": "un sistema che trascrive le parole della chiamata, senza giudicare lo stato d’animo"
+            },
+            "reference": "AI Act, art. 5, paragrafo 1, lettera f)",
+            "checkWithLawyer": true
+          }
+        ],
+        "returnRule": {
+          "code": "E.return_rule",
+          "text": "Se il racconto contraddice una risposta di fatto, rimanda all’utente la scheda con la frase del racconto: Compliance non corregge le risposte, le fa rivedere. Se le risposte reggono, conferma con la riga «racconto letto, persone e finalità verificate»."
+        }
+      },
+      "frozen": false,
+      "evaluatedWith": {
+        "bank": "0.3.5",
+        "rules": "wizard-rules-0.3.3",
+        "catalog": "2026.11-1/1.0.0"
+      }
+    },
+    "prohibited": {
+      "category": "prohibited",
+      "categoryText": "pratica vietata",
+      "aiActCategory": "prohibited",
+      "route": null,
+      "points": [],
+      "stop": "prohibited",
+      "screening": "positive",
+      "roles": {
+        "certain": [
+          {
+            "key": "provider",
+            "text": "fornitore"
+          },
+          {
+            "key": "deployer",
+            "text": "utilizzatore"
+          }
+        ],
+        "toConfirm": []
+      },
+      "art25ToConfirm": false,
+      "gdprRole": "none",
+      "gdprRoleText": "nessun dato personale",
+      "fastTrack": {
+        "value": "no",
+        "text": "percorso rapido escluso",
+        "reasons": [
+          {
+            "code": "F.no.category",
+            "text": "categoria diversa da rischio minimo o solo trasparenza"
+          },
+          {
+            "code": "F.no.screening",
+            "text": "la verifica degli usi vietati non è negativa"
+          },
+          {
+            "code": "F.no.external",
+            "text": "parla con persone esterne: non è un uso interno"
+          },
+          {
+            "code": "F.no.people",
+            "text": "produce risultati su persone identificabili"
+          }
+        ]
+      },
+      "examRequired": null,
+      "definitive": false,
+      "storyReadNotice": "Il racconto lo legge Compliance prima di confermare.",
+      "provisional": [
+        {
+          "code": "P.art5f_exception",
+          "text": "emozioni o attenzione di chi lavora, studia o si candida: possibile uso vietato; l’eccezione per motivi medici o di sicurezza la valuta Compliance, non l’utente",
+          "reference": "AI Act, art. 5, paragrafo 1, lettera f)"
+        },
+        {
+          "code": "P.guided_mode",
+          "text": "modalità guidata: nessun esito è definitivo, Compliance legge il racconto prima di confermare"
+        }
+      ],
+      "reasons": [
+        {
+          "rule": "R-ROL",
+          "code": "R-ROL.provider",
+          "text": "chi fornisce il sistema: lo sviluppate voi o lo fate sviluppare per voi",
+          "facts": [
+            "usecase.developedBy"
+          ],
+          "reference": "AI Act, art. 3, punto 3"
+        },
+        {
+          "rule": "R-ROL",
+          "code": "R-ROL.deployer",
+          "text": "chi usa il sistema: la vostra organizzazione lo usa sotto la propria responsabilità",
+          "facts": [
+            "usecase.usedByTenant"
+          ],
+          "reference": "AI Act, art. 3, punto 4"
+        },
+        {
+          "rule": "R-CAT-1",
+          "code": "R-CAT-1.prohibited",
+          "text": "possibile pratica vietata, art. 5 lettera f",
+          "params": {
+            "letters": "f"
+          },
+          "facts": [
+            "usecase.art5.f"
+          ]
+        }
+      ],
+      "firstStage": {
+        "documents": [],
+        "activities": [
+          {
+            "id": "T1-ART5",
+            "label": "Esito della verifica degli usi vietati e decisione",
+            "evidence": [
+              "EVT-PROHIBITED-SCREENING"
+            ],
+            "who": "Compliance e CAIO",
+            "forUser": false
+          }
+        ]
+      },
+      "warnings": [],
+      "obligations": {
+        "applicable": 0,
+        "undetermined": 0,
+        "toConfirm": []
+      },
+      "explanation": {
+        "what": "Proposta da confermare da Compliance: pratica vietata, voi come fornitore e utilizzatore.",
+        "why": [
+          "fornitore del sistema (sviluppato da voi o per voi)",
+          "utilizzatore (lo usate voi)",
+          "possibile pratica vietata, art. 5 lettera f"
+        ],
+        "whatWouldChange": []
+      },
+      "exam": {
+        "motives": [
+          {
+            "code": "E.motive.guided",
+            "text": "modalità senza AI: il racconto non è stato letto da nessuno"
+          }
+        ],
+        "questions": [],
+        "returnRule": {
+          "code": "E.return_rule",
+          "text": "Se il racconto contraddice una risposta di fatto, rimanda all’utente la scheda con la frase del racconto: Compliance non corregge le risposte, le fa rivedere. Se le risposte reggono, conferma con la riga «racconto letto, persone e finalità verificate»."
+        }
+      }
+    }
+  },
+  "understoodExamples": {
+    "minimal": {
+      "groups": [
+        {
+          "key": "cosa",
+          "title": "Che cosa fa",
+          "items": [
+            {
+              "key": "usecase.stage",
+              "label": "stato del progetto",
+              "value": "idea",
+              "valueText": "un'idea",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.infersOutputs",
+              "label": "impara dai dati",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.rulesOnlyHumanDefined",
+              "label": "solo regole fisse",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.plannedGoLive",
+              "label": "data di avvio prevista",
+              "value": "2027-03-01",
+              "valueText": "1 marzo 2027",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.multipleUses",
+              "label": "più usi diversi",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.office",
+              "label": "ufficio che lo usa",
+              "value": "amministrazione",
+              "valueText": "amministrazione, legale, direzione o comunicazione",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "CHK-PER",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "persone",
+          "title": "Chi lo usa e su chi ha effetto",
+          "items": [
+            {
+              "key": "osservabile.p1",
+              "label": "chi riguarda il risultato",
+              "value": [
+                "nessuno"
+              ],
+              "valueText": "nessuna persona: il risultato riguarda solo cose, numeri, documenti o testi generali (non pratiche, richieste o chiamate di qualcuno)",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PER-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.externalFacing",
+              "label": "parla con persone esterne",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": true
+            },
+            {
+              "key": "system.affectsNaturalPersons",
+              "label": "decisioni che riguardano persone",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.profiling",
+              "label": "profilazione delle persone",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.interactsWithNaturalPersons",
+              "label": "dialoga con le persone",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.resultVariesByPerson",
+              "label": "il risultato cambia per persona",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "CHK-PER",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "dati",
+          "title": "Dati",
+          "items": [
+            {
+              "key": "system.personalData",
+              "label": "dati personali",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": true
+            },
+            {
+              "key": "system.specialCategories",
+              "label": "dati particolarmente delicati",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            },
+            {
+              "key": "system.criminalData",
+              "label": "dati su condanne o reati",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            },
+            {
+              "key": "system.biometricInputs",
+              "label": "immagini o voci di persone",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "ruolo",
+          "title": "Chi l’ha fatto e con che nome",
+          "items": [
+            {
+              "key": "usecase.developedBy",
+              "label": "chi l’ha costruito",
+              "value": "vendor_product",
+              "valueText": "un fornitore, così com'è",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.usedByTenant",
+              "label": "lo usiamo noi",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.offeredToThirdParties",
+              "label": "offerto ad altri",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            }
+          ]
+        },
+        {
+          "key": "aree",
+          "title": "Aree delicate e trasparenza",
+          "items": [
+            {
+              "key": "usecase.art5",
+              "label": "usi vietati",
+              "value": false,
+              "valueText": "hai dichiarato che non serve a nessuno degli usi vietati",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PRH-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.annexIProductOrSafetyComponent",
+              "label": "prodotto regolato o sua sicurezza",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.emotionRecognitionOrBiometricCategorisation",
+              "label": "riconosce emozioni o dati biometrici",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.generatesSyntheticContent",
+              "label": "genera contenuti",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.createsMedia",
+              "label": "crea immagini, audio o video",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.createsText",
+              "label": "crea testi",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "system.generatesDeepfake",
+              "label": "crea deep fake",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "system.publishesTextPublicInterest",
+              "label": "pubblica testi di interesse pubblico",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.outputsPublishedWithoutHumanReview",
+              "label": "pubblica senza revisione",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            }
+          ]
+        }
+      ],
+      "toClarify": {
+        "key": "da_chiarire",
+        "title": "Da chiarire",
+        "items": [
+          {
+            "key": "system.usesExternalProcessor",
+            "label": "fornitore esterno che tratta dati per noi",
+            "question": "Un fornitore esterno tratta dati personali per nostro conto?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "system.thirdCountryTransfer",
+            "label": "dati fuori dall’UE",
+            "question": "I dati personali vanno fuori dall’Unione europea?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "usecase.vendorTrainsOnTenantData",
+            "label": "il fornitore usa i nostri dati per addestrare",
+            "question": "Il fornitore usa i nostri dati per addestrare i suoi modelli?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "usecase.vendorAlreadyAssessed",
+            "label": "fornitore già verificato",
+            "question": "Il fornitore è già stato verificato?",
+            "askWho": "Compliance",
+            "askWhoText": "lo chiediamo a Compliance"
+          },
+          {
+            "key": "usecase.existingLegalBasis",
+            "label": "base giuridica già esistente",
+            "question": "C’è già una base giuridica per questi dati personali?",
+            "askWho": "Compliance",
+            "askWhoText": "lo chiediamo a Compliance"
+          }
+        ]
+      },
+      "summary": {
+        "total": 28,
+        "matters": 10
+      },
+      "gist": null
+    },
+    "high": {
+      "groups": [
+        {
+          "key": "cosa",
+          "title": "Che cosa fa",
+          "items": [
+            {
+              "key": "usecase.stage",
+              "label": "stato del progetto",
+              "value": "idea",
+              "valueText": "un'idea",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.infersOutputs",
+              "label": "impara dai dati",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.rulesOnlyHumanDefined",
+              "label": "solo regole fisse",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.plannedGoLive",
+              "label": "data di avvio prevista",
+              "value": "2027-03-01",
+              "valueText": "1 marzo 2027",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.multipleUses",
+              "label": "più usi diversi",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-STA-01",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "persone",
+          "title": "Chi lo usa e su chi ha effetto",
+          "items": [
+            {
+              "key": "osservabile.p1",
+              "label": "chi riguarda il risultato",
+              "value": [
+                "candidati"
+              ],
+              "valueText": "persone che si candidano a un lavoro, o a cui mostrate annunci di lavoro",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PER-01",
+              "matters": true
+            },
+            {
+              "key": "osservabile.p2",
+              "label": "che cosa produce sulle persone",
+              "value": [
+                "punteggio"
+              ],
+              "valueText": "un punteggio, una valutazione o una classifica",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PER-02",
+              "matters": true
+            },
+            {
+              "key": "system.profiling",
+              "label": "profilazione delle persone",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": true
+            },
+            {
+              "key": "osservabile.p3",
+              "label": "a che cosa serve il risultato",
+              "value": [
+                "lavoro_selezione"
+              ],
+              "valueText": "chiamare a colloquio, assumere o scartare candidati",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PER-03",
+              "matters": true
+            },
+            {
+              "key": "system.affectsNaturalPersons",
+              "label": "decisioni che riguardano persone",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": true
+            },
+            {
+              "key": "usecase.externalFacing",
+              "label": "parla con persone esterne",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": true
+            },
+            {
+              "key": "system.interactsWithNaturalPersons",
+              "label": "dialoga con le persone",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "system.solelyAutomatedDecisionLegalEffects",
+              "label": "decide da solo con effetti importanti",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-02",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "dati",
+          "title": "Dati",
+          "items": [
+            {
+              "key": "system.personalData",
+              "label": "dati personali",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": true
+            },
+            {
+              "key": "system.specialCategories",
+              "label": "dati particolarmente delicati",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            },
+            {
+              "key": "system.criminalData",
+              "label": "dati su condanne o reati",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            },
+            {
+              "key": "system.biometricInputs",
+              "label": "immagini o voci di persone",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-01",
+              "matters": false
+            },
+            {
+              "key": "system.largeScale",
+              "label": "dati su larga scala",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-DAT-02",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "ruolo",
+          "title": "Chi l’ha fatto e con che nome",
+          "items": [
+            {
+              "key": "usecase.developedBy",
+              "label": "chi l’ha costruito",
+              "value": "vendor_product",
+              "valueText": "un fornitore, così com'è",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.usedByTenant",
+              "label": "lo usiamo noi",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.offeredToThirdParties",
+              "label": "offerto ad altri",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.underTenantName",
+              "label": "con il nostro nome",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.retrainedOnOwnData",
+              "label": "riaddestrato sui nostri dati",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-04",
+              "matters": false
+            },
+            {
+              "key": "usecase.substantialModification",
+              "label": "modificato in modo importante",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-04",
+              "matters": false
+            },
+            {
+              "key": "usecase.purposeDiffersFromVendor",
+              "label": "scopo diverso da quello del fornitore",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-ROL-04",
+              "matters": false
+            }
+          ]
+        },
+        {
+          "key": "aree",
+          "title": "Aree delicate e trasparenza",
+          "items": [
+            {
+              "key": "usecase.art5",
+              "label": "usi vietati",
+              "value": false,
+              "valueText": "hai dichiarato che non serve a nessuno degli usi vietati",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-PRH-01",
+              "matters": true
+            },
+            {
+              "key": "usecase.annexIII.4a",
+              "label": "area sensibile (Allegato III, punto 4a)",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": true
+            },
+            {
+              "key": "system.decidesOnEmployment",
+              "label": "decisioni sul rapporto di lavoro",
+              "value": true,
+              "valueText": "sì",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": true
+            },
+            {
+              "key": "usecase.annexIProductOrSafetyComponent",
+              "label": "prodotto regolato o sua sicurezza",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.emotionRecognitionOrBiometricCategorisation",
+              "label": "riconosce emozioni o dati biometrici",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "deduction",
+              "originText": "ricavato dalle tue risposte",
+              "cardId": null,
+              "matters": false
+            },
+            {
+              "key": "system.generatesSyntheticContent",
+              "label": "genera contenuti",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.createsMedia",
+              "label": "crea immagini, audio o video",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.createsText",
+              "label": "crea testi",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "system.generatesDeepfake",
+              "label": "crea deep fake",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "system.publishesTextPublicInterest",
+              "label": "pubblica testi di interesse pubblico",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            },
+            {
+              "key": "usecase.outputsPublishedWithoutHumanReview",
+              "label": "pubblica senza revisione",
+              "value": false,
+              "valueText": "no",
+              "status": "known",
+              "origin": "answer",
+              "originText": "hai risposto",
+              "cardId": "Q-TRA-01",
+              "matters": false
+            }
+          ]
+        }
+      ],
+      "toClarify": {
+        "key": "da_chiarire",
+        "title": "Da chiarire",
+        "items": [
+          {
+            "key": "system.usesExternalProcessor",
+            "label": "fornitore esterno che tratta dati per noi",
+            "question": "Un fornitore esterno tratta dati personali per nostro conto?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "system.thirdCountryTransfer",
+            "label": "dati fuori dall’UE",
+            "question": "I dati personali vanno fuori dall’Unione europea?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "system.logsUnderTenantControl",
+            "label": "log conservati da noi",
+            "question": "I registri di funzionamento (log) li conserviamo noi?",
+            "askWho": "l’IT",
+            "askWhoText": "lo chiediamo all’IT"
+          },
+          {
+            "key": "system.deployerControlsInputData",
+            "label": "controllo dei dati in ingresso",
+            "question": "Siamo noi a decidere quali dati entrano nel sistema?",
+            "askWho": "il responsabile del progetto",
+            "askWhoText": "lo chiediamo al responsabile del progetto"
+          },
+          {
+            "key": "usecase.vendorTrainsOnTenantData",
+            "label": "il fornitore usa i nostri dati per addestrare",
+            "question": "Il fornitore usa i nostri dati per addestrare i suoi modelli?",
+            "askWho": "Acquisti",
+            "askWhoText": "lo chiediamo ad Acquisti"
+          },
+          {
+            "key": "usecase.vendorAlreadyAssessed",
+            "label": "fornitore già verificato",
+            "question": "Il fornitore è già stato verificato?",
+            "askWho": "Compliance",
+            "askWhoText": "lo chiediamo a Compliance"
+          },
+          {
+            "key": "usecase.existingLegalBasis",
+            "label": "base giuridica già esistente",
+            "question": "C’è già una base giuridica per questi dati personali?",
+            "askWho": "Compliance",
+            "askWhoText": "lo chiediamo a Compliance"
+          }
+        ]
+      },
+      "summary": {
+        "total": 36,
+        "matters": 16
+      },
+      "gist": "Da quello che mi hai detto finora: un sistema che dà un punteggio ai candidati per decidere chi chiamare a colloquio o assumere."
+    }
+  },
+  "seed": {
+    "sara": {
+      "id": "f1bfc345-e177-4091-88b8-fa3b2f2120af",
+      "status": "in_corso",
+      "statusText": "in corso",
+      "mode": "guidata",
+      "title": "Sintesi dei verbali di produzione",
+      "systemId": null,
+      "author": {
+        "id": "20000000-0000-4000-8000-000000000005",
+        "name": "Sara Vitale"
+      },
+      "isAuthor": true,
+      "versions": {
+        "bank": "0.3.5",
+        "rules": "wizard-rules-0.3.3",
+        "catalog": "2026.11-1/1.0.0"
+      },
+      "rulesCheck": {
+        "session": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3",
+          "catalog": "2026.11-1/1.0.0"
+        },
+        "current": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3"
+        },
+        "rulesChanged": false,
+        "bankChanged": false,
+        "notice": null
+      },
+      "story": {
+        "text": "Un assistente che legge i verbali dei turni di produzione e scrive una sintesi per il responsabile di stabilimento, con i fermi macchina e le cause.",
+        "updatedAt": "2026-12-01T05:23:34.664Z",
+        "version": 1,
+        "versions": 1
+      },
+      "screen": {
+        "state": "card",
+        "headline": "Domanda 2 di circa 5",
+        "actor": "user",
+        "primaryAction": {
+          "key": "answer",
+          "label": "Avanti"
+        },
+        "secondaryActions": [],
+        "note": null
+      },
+      "currentUseCase": "u1",
+      "progress": {
+        "questions": 1,
+        "estimatedQuestions": 5,
+        "useCases": 1
+      },
+      "useCases": [
+        {
+          "key": "u1",
+          "title": "Sintesi dei verbali di produzione",
+          "systemId": null,
+          "stop": null,
+          "complete": false,
+          "progress": {
+            "answered": 5,
+            "estimatedTotal": 14,
+            "cardsAnswered": 1,
+            "questions": 1,
+            "estimatedQuestions": 5
+          },
+          "nextCard": {
+            "id": "Q-PER-01",
+            "kind": "multi",
+            "title": "Il risultato riguarda persone che si possono riconoscere, anche se lo pensi come pratiche, domande, richieste, account, ticket o chiamate? Chi sono?",
+            "why": "Gli obblighi più importanti dipendono da chi riceve il risultato del sistema. Le persone dietro una pratica o una chiamata contano come persone.",
+            "check": null,
+            "rows": [
+              {
+                "id": "risposta",
+                "text": "Scegli tutto ciò che vale",
+                "input": "choice",
+                "multiple": true,
+                "technical": false,
+                "options": [
+                  {
+                    "key": "candidati",
+                    "label": "persone che si candidano a un lavoro, o a cui mostrate annunci di lavoro",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "dipendenti",
+                    "label": "dipendenti, collaboratori, operatori, rider o altri che lavorano per voi",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "studenti",
+                    "label": "studenti, allievi, corsisti o persone che sostengono un esame",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "clienti",
+                    "label": "clienti o consumatori (persone private)",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "richiedenti",
+                    "label": "persone che chiedono un aiuto, una prestazione, una casa o un servizio pubblico",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "pazienti",
+                    "label": "pazienti o persone che chiedono soccorso",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "pubblico",
+                    "label": "persone presenti in un luogo (negozio, strada, stazione)",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "giustizia",
+                    "label": "persone coinvolte in attività di polizia, giustizia, frontiere o elezioni",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "altre",
+                    "label": "altre persone precise",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "macchine",
+                    "label": "macchine, veicoli, ascensori, dispositivi medici o altri prodotti certificati: li comanda, ne fa parte o ne protegge la sicurezza",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "reti",
+                    "label": "reti di energia, acqua, gas, riscaldamento, traffico o reti digitali essenziali",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "nessuno",
+                    "label": "nessuna persona: il risultato riguarda solo cose, numeri, documenti o testi generali (non pratiche, richieste o chiamate di qualcuno)",
+                    "exclusive": false
+                  },
+                  {
+                    "key": "non_so",
+                    "label": "non so",
+                    "exclusive": true
+                  }
+                ],
+                "visibleWhen": null
+              }
+            ],
+            "previous": null
+          },
+          "answeredCards": [
+            {
+              "id": "Q-STA-01",
+              "title": "Per cominciare"
+            }
+          ],
+          "understood": {
+            "groups": [
+              {
+                "key": "cosa",
+                "title": "Che cosa fa",
+                "items": [
+                  {
+                    "key": "usecase.stage",
+                    "label": "stato del progetto",
+                    "value": "pilot",
+                    "valueText": "in prova",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.infersOutputs",
+                    "label": "impara dai dati",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.rulesOnlyHumanDefined",
+                    "label": "solo regole fisse",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.plannedGoLive",
+                    "label": "data di avvio prevista",
+                    "value": "2027-02-01",
+                    "valueText": "1 febbraio 2027",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.realUsersOrExternalEffects",
+                    "label": "prova con persone vere",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.multipleUses",
+                    "label": "più usi diversi",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  }
+                ]
+              }
+            ],
+            "toClarify": {
+              "key": "da_chiarire",
+              "title": "Da chiarire",
+              "items": []
+            },
+            "summary": {
+              "total": 6,
+              "matters": 3
+            },
+            "gist": null
+          },
+          "signals": [],
+          "proposal": null
+        }
+      ],
+      "review": null,
+      "returned": null,
+      "submittedAt": null,
+      "createdAt": "2026-12-01T05:23:34.602Z",
+      "updatedAt": "2026-12-01T05:23:34.674Z"
+    },
+    "luca": {
+      "id": "b2aa81cc-e3c6-4625-9702-ae4cbc15e332",
+      "status": "inviata",
+      "statusText": "inviata a Compliance",
+      "mode": "guidata",
+      "title": "Priorità dei reclami clienti",
+      "systemId": null,
+      "author": {
+        "id": "20000000-0000-4000-8000-000000000102",
+        "name": "Luca Bianchi"
+      },
+      "isAuthor": true,
+      "versions": {
+        "bank": "0.3.5",
+        "rules": "wizard-rules-0.3.3",
+        "catalog": "2026.11-1/1.0.0"
+      },
+      "rulesCheck": {
+        "session": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3",
+          "catalog": "2026.11-1/1.0.0"
+        },
+        "current": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3"
+        },
+        "rulesChanged": false,
+        "bankChanged": false,
+        "notice": null
+      },
+      "story": {
+        "text": "Vorremmo usare il modulo di intelligenza artificiale del nostro gestionale dei reclami per dare a ogni reclamo dei clienti un punteggio di priorità. Il punteggio serve al servizio clienti per decidere quali richiamare per primi e a chi proporre un buono sconto. Il modulo lo configuriamo noi, ma è del fornitore del gestionale. Entrano nome, contatti e testo del reclamo.",
+        "updatedAt": "2026-12-01T05:23:33.843Z",
+        "version": 1,
+        "versions": 1
+      },
+      "screen": {
+        "state": "submitted",
+        "headline": "Fatto. Ora decide Compliance (Marta Gallo) entro il 7 dicembre 2026. Ti avvisiamo.",
+        "actor": "compliance",
+        "primaryAction": {
+          "key": "open_system",
+          "label": "Vai al progetto"
+        },
+        "secondaryActions": [],
+        "note": null
+      },
+      "currentUseCase": "u1",
+      "progress": {
+        "questions": 9,
+        "estimatedQuestions": 9,
+        "useCases": 1
+      },
+      "useCases": [
+        {
+          "key": "u1",
+          "title": "Priorità dei reclami clienti",
+          "systemId": "6549d2e8-88de-42de-81e9-3b45b1f9b471",
+          "stop": null,
+          "complete": true,
+          "progress": {
+            "answered": 15,
+            "estimatedTotal": 15,
+            "cardsAnswered": 9,
+            "questions": 9,
+            "estimatedQuestions": 9
+          },
+          "nextCard": null,
+          "answeredCards": [
+            {
+              "id": "Q-STA-01",
+              "title": "Per cominciare"
+            },
+            {
+              "id": "Q-PER-01",
+              "title": "Il risultato riguarda persone che si possono riconoscere, anche se lo pensi come pratiche, domande, richieste, account, ticket o chiamate? Chi sono?"
+            },
+            {
+              "id": "Q-PRH-01",
+              "title": "Una verifica per tutti: il sistema servirà a una di queste cose?"
+            },
+            {
+              "id": "Q-PER-02",
+              "title": "Che cosa produce su quelle persone, anche solo come aiuto per chi decide?"
+            },
+            {
+              "id": "Q-PER-03",
+              "title": "A che cosa serve quel risultato, anche se poi decide una persona?"
+            },
+            {
+              "id": "Q-ROL-01",
+              "title": "Chi l'ha fatto e chi lo usa?"
+            },
+            {
+              "id": "Q-TRA-01",
+              "title": "Come parla e che cosa crea"
+            },
+            {
+              "id": "Q-DAT-01",
+              "title": "Quali dati entrano nel sistema?"
+            },
+            {
+              "id": "Q-DAT-02",
+              "title": "Sui dati delle persone"
+            }
+          ],
+          "understood": {
+            "groups": [
+              {
+                "key": "cosa",
+                "title": "Che cosa fa",
+                "items": [
+                  {
+                    "key": "usecase.stage",
+                    "label": "stato del progetto",
+                    "value": "idea",
+                    "valueText": "un'idea",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.infersOutputs",
+                    "label": "impara dai dati",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.rulesOnlyHumanDefined",
+                    "label": "solo regole fisse",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.plannedGoLive",
+                    "label": "data di avvio prevista",
+                    "value": "2027-03-01",
+                    "valueText": "1 marzo 2027",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.multipleUses",
+                    "label": "più usi diversi",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "persone",
+                "title": "Chi lo usa e su chi ha effetto",
+                "items": [
+                  {
+                    "key": "osservabile.p1",
+                    "label": "chi riguarda il risultato",
+                    "value": [
+                      "clienti"
+                    ],
+                    "valueText": "clienti o consumatori (persone private)",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "osservabile.p2",
+                    "label": "che cosa produce sulle persone",
+                    "value": [
+                      "punteggio"
+                    ],
+                    "valueText": "un punteggio, una valutazione o una classifica",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-02",
+                    "matters": true
+                  },
+                  {
+                    "key": "osservabile.p3",
+                    "label": "a che cosa serve il risultato",
+                    "value": [
+                      "commerciale"
+                    ],
+                    "valueText": "offerte, prezzi o servizi commerciali",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-03",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.externalFacing",
+                    "label": "parla con persone esterne",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "system.profiling",
+                    "label": "profilazione delle persone",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.affectsNaturalPersons",
+                    "label": "decisioni che riguardano persone",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.interactsWithNaturalPersons",
+                    "label": "dialoga con le persone",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "dati",
+                "title": "Dati",
+                "items": [
+                  {
+                    "key": "system.personalData",
+                    "label": "dati personali",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "system.specialCategories",
+                    "label": "dati particolarmente delicati",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.criminalData",
+                    "label": "dati su condanne o reati",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.biometricInputs",
+                    "label": "immagini o voci di persone",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.largeScale",
+                    "label": "dati su larga scala",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-02",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "ruolo",
+                "title": "Chi l’ha fatto e con che nome",
+                "items": [
+                  {
+                    "key": "usecase.developedBy",
+                    "label": "chi l’ha costruito",
+                    "value": "vendor_product_customised",
+                    "valueText": "un fornitore, configurato da noi",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.usedByTenant",
+                    "label": "lo usiamo noi",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.offeredToThirdParties",
+                    "label": "offerto ad altri",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.underTenantName",
+                    "label": "con il nostro nome",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "aree",
+                "title": "Aree delicate e trasparenza",
+                "items": [
+                  {
+                    "key": "usecase.art5",
+                    "label": "usi vietati",
+                    "value": false,
+                    "valueText": "hai dichiarato che non serve a nessuno degli usi vietati",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PRH-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.annexIProductOrSafetyComponent",
+                    "label": "prodotto regolato o sua sicurezza",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.emotionRecognitionOrBiometricCategorisation",
+                    "label": "riconosce emozioni o dati biometrici",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.generatesSyntheticContent",
+                    "label": "genera contenuti",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.createsMedia",
+                    "label": "crea immagini, audio o video",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.createsText",
+                    "label": "crea testi",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.generatesDeepfake",
+                    "label": "crea deep fake",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.publishesTextPublicInterest",
+                    "label": "pubblica testi di interesse pubblico",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.outputsPublishedWithoutHumanReview",
+                    "label": "pubblica senza revisione",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  }
+                ]
+              }
+            ],
+            "toClarify": {
+              "key": "da_chiarire",
+              "title": "Da chiarire",
+              "items": [
+                {
+                  "key": "system.usesExternalProcessor",
+                  "label": "fornitore esterno che tratta dati per noi",
+                  "question": "Un fornitore esterno tratta dati personali per nostro conto?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "system.thirdCountryTransfer",
+                  "label": "dati fuori dall’UE",
+                  "question": "I dati personali vanno fuori dall’Unione europea?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "usecase.vendorTrainsOnTenantData",
+                  "label": "il fornitore usa i nostri dati per addestrare",
+                  "question": "Il fornitore usa i nostri dati per addestrare i suoi modelli?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "usecase.vendorAlreadyAssessed",
+                  "label": "fornitore già verificato",
+                  "question": "Il fornitore è già stato verificato?",
+                  "askWho": "Compliance",
+                  "askWhoText": "lo chiediamo a Compliance"
+                },
+                {
+                  "key": "usecase.existingLegalBasis",
+                  "label": "base giuridica già esistente",
+                  "question": "C’è già una base giuridica per questi dati personali?",
+                  "askWho": "Compliance",
+                  "askWhoText": "lo chiediamo a Compliance"
+                }
+              ]
+            },
+            "summary": {
+              "total": 30,
+              "matters": 12
+            },
+            "gist": "Da quello che mi hai detto finora: un sistema che dà un punteggio ai clienti per offerte, prezzi o servizi commerciali."
+          },
+          "signals": [],
+          "proposal": {
+            "exam": {
+              "motives": [
+                {
+                  "code": "G.people",
+                  "text": "il sistema produce un risultato su persone identificabili (clienti: punteggio)",
+                  "params": {
+                    "people": "clienti",
+                    "results": ": punteggio"
+                  }
+                },
+                {
+                  "code": "E.motive.guided",
+                  "text": "modalità senza AI: il racconto non è stato letto da nessuno"
+                }
+              ],
+              "questions": [
+                {
+                  "code": "E.q.creditworthiness",
+                  "text": "Il sistema serve a decidere, persona per persona, rate, depositi, cauzioni o limiti di spesa? Cioè a giudicare quanto una persona è affidabile nei pagamenti?",
+                  "ifYes": "Il progetto rientra tra quelli ad alto rischio (valutazione dell’affidabilità economica delle persone) e serviranno più obblighi e controlli. Se la proposta dice altro, non confermare: rimanda all’autore la scheda che non torna.",
+                  "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                  "why": "Decidere chi ottiene credito o a quali condizioni pesa sull’accesso delle persone a beni e servizi: per questo la legge europea tratta questi sistemi come ad alto rischio.",
+                  "examples": {
+                    "yes": "un negozio online che decide a quali clienti concedere il pagamento a rate in base al loro profilo",
+                    "no": "un programma che ricorda ai clienti le rate in scadenza, senza decidere chi può pagare a rate"
+                  },
+                  "reference": "AI Act, Allegato III, punto 5, lettera b) — valutazione dell’affidabilità creditizia delle persone fisiche"
+                },
+                {
+                  "code": "E.q.manipulation",
+                  "text": "Il sistema può approfittare della debolezza di qualcuno (età, difficoltà economiche o altre fragilità) o spingere le persone con tecniche ingannevoli?",
+                  "ifYes": "È una possibile pratica vietata: il progetto non può partire così. Non confermare: rimanda all’autore spiegando che cosa hai letto, e decidi con chi segue gli usi vietati.",
+                  "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                  "why": "In tutta l’Unione europea sono vietati i sistemi che manipolano le persone o sfruttano le loro fragilità per spingerle a scelte che possono danneggiarle.",
+                  "examples": {
+                    "yes": "offerte più insistenti mostrate proprio ai clienti anziani o in difficoltà con i pagamenti",
+                    "no": "le stesse offerte mostrate a tutti, con prezzo e condizioni ben visibili"
+                  },
+                  "reference": "AI Act, art. 5, paragrafo 1, lettere a) (tecniche manipolative o ingannevoli) e b) (sfruttamento delle vulnerabilità)",
+                  "checkWithLawyer": true
+                },
+                {
+                  "code": "E.q.decides",
+                  "text": "Il risultato serve a decidere qualcosa su queste persone? Per esempio assumerle, concedere o revocare qualcosa, ammetterle, o dare a qualcuno la precedenza.",
+                  "ifYes": "Scrivi quale decisione e, se c’è, in quale area sensibile ricade (lavoro, istruzione, credito, servizi pubblici essenziali, emergenze…): alcune rendono il progetto ad alto rischio. Se nessuna area è pertinente, scrivilo. Se la proposta non ne tiene conto, rimanda all’autore la scheda che non torna.",
+                  "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                  "detailRequiredOn": "yes",
+                  "detailLabel": "Quale decisione? In quale area sensibile ricade (lavoro, credito, servizi pubblici…), oppure «nessuna area sensibile»",
+                  "why": "Quando un sistema aiuta a decidere sulle persone in certi ambiti la legge chiede più garanzie, anche se alla fine decide una persona.",
+                  "examples": {
+                    "yes": "un punteggio che stabilisce quali candidati chiamare al colloquio (area: lavoro) o quali richieste servire per prime (area da indicare, oppure «nessuna area sensibile»)",
+                    "no": "un riassunto che nessuno usa per scegliere chi servire o come trattarlo"
+                  },
+                  "reference": "AI Act, art. 6, paragrafo 2, e Allegato III (elenco delle aree ad alto rischio): la risposta indica il punto dell’Allegato III"
+                }
+              ],
+              "returnRule": {
+                "code": "E.return_rule",
+                "text": "Se il racconto contraddice una risposta di fatto, rimanda all’utente la scheda con la frase del racconto: Compliance non corregge le risposte, le fa rivedere. Se le risposte reggono, conferma con la riga «racconto letto, persone e finalità verificate»."
+              }
+            },
+            "stop": null,
+            "roles": {
+              "certain": [
+                {
+                  "key": "deployer",
+                  "text": "utilizzatore"
+                }
+              ],
+              "toConfirm": []
+            },
+            "route": null,
+            "points": [],
+            "reasons": [
+              {
+                "code": "R-ROL.deployer",
+                "rule": "R-ROL",
+                "text": "chi usa il sistema: la vostra organizzazione lo usa sotto la propria responsabilità",
+                "facts": [
+                  "usecase.usedByTenant"
+                ],
+                "reference": "AI Act, art. 3, punto 4"
+              },
+              {
+                "code": "R-CAT-4.minimal",
+                "rule": "R-CAT-4",
+                "text": "rischio minimo: nessuna area sensibile e nessun obbligo di trasparenza",
+                "facts": []
+              }
+            ],
+            "category": "minimal",
+            "gdprRole": "controller",
+            "warnings": [],
+            "fastTrack": {
+              "text": "percorso rapido escluso",
+              "value": "no",
+              "reasons": [
+                {
+                  "code": "F.no.people",
+                  "text": "produce risultati su persone identificabili"
+                }
+              ]
+            },
+            "screening": "negative",
+            "definitive": false,
+            "firstStage": {
+              "later": [
+                {
+                  "code": "BASE-3",
+                  "phase": "pre_activation",
+                  "title": "Valutazione del rischio con rischio residuo accettato",
+                  "inForce": true,
+                  "phaseText": "prima dell’avvio",
+                  "reference": "Regola di base del governo dell’AI",
+                  "toConfirm": false,
+                  "appliesFrom": "2000-01-01",
+                  "appliesFromText": "1 gennaio 2000"
+                },
+                {
+                  "code": "GDPR-13-14",
+                  "phase": "pre_activation",
+                  "title": "Informazioni agli interessati",
+                  "inForce": true,
+                  "phaseText": "prima dell’avvio",
+                  "reference": "GDPR art. 13",
+                  "toConfirm": false,
+                  "appliesFrom": "2018-05-25",
+                  "appliesFromText": "25 maggio 2018"
+                },
+                {
+                  "code": "GDPR-25",
+                  "phase": "pre_activation",
+                  "title": "Protezione dei dati fin dalla progettazione e per impostazione predefinita",
+                  "inForce": true,
+                  "phaseText": "prima dell’avvio",
+                  "reference": "GDPR art. 25",
+                  "toConfirm": false,
+                  "appliesFrom": "2018-05-25",
+                  "appliesFromText": "25 maggio 2018"
+                },
+                {
+                  "code": "GDPR-32",
+                  "phase": "pre_activation",
+                  "title": "Sicurezza del trattamento",
+                  "inForce": true,
+                  "phaseText": "prima dell’avvio",
+                  "reference": "GDPR art. 32",
+                  "toConfirm": false,
+                  "appliesFrom": "2018-05-25",
+                  "appliesFromText": "25 maggio 2018"
+                },
+                {
+                  "code": "GDPR-33-34",
+                  "phase": "event_driven",
+                  "title": "Notifica e comunicazione delle violazioni di dati personali",
+                  "inForce": true,
+                  "phaseText": "quando accade un evento",
+                  "reference": "GDPR art. 33",
+                  "toConfirm": false,
+                  "appliesFrom": "2018-05-25",
+                  "appliesFromText": "25 maggio 2018"
+                },
+                {
+                  "code": "GDPR-5",
+                  "phase": "pre_activation",
+                  "title": "Principi applicabili al trattamento",
+                  "inForce": true,
+                  "phaseText": "prima dell’avvio",
+                  "reference": "GDPR art. 5",
+                  "toConfirm": false,
+                  "appliesFrom": "2018-05-25",
+                  "appliesFromText": "25 maggio 2018"
+                },
+                {
+                  "code": "AIA-4",
+                  "phase": "operation",
+                  "title": "Alfabetizzazione in materia di AI",
+                  "inForce": true,
+                  "phaseText": "in esercizio",
+                  "reference": "AI Act art. 4",
+                  "toConfirm": false,
+                  "appliesFrom": "2025-02-02",
+                  "appliesFromText": "2 febbraio 2025"
+                }
+              ],
+              "documents": [
+                {
+                  "id": "T1-SCHEDA",
+                  "who": "tu",
+                  "why": "È la carta d’identità del progetto: serve a tutti per sapere che cosa fa, chi lo usa e chi ne risponde.",
+                  "label": "Scheda del progetto (bozza pronta da rileggere)",
+                  "forUser": true,
+                  "evidence": [
+                    "EVT-REGISTRY-RECORD"
+                  ]
+                },
+                {
+                  "id": "T1-NOTA",
+                  "who": "Compliance",
+                  "why": "Fissa per iscritto perché il progetto non è vietato, in quale categoria rientra e che ruolo avete: è la base di tutti gli altri obblighi.",
+                  "label": "Nota di inquadramento: usi vietati, categoria e ruolo (bozza pronta)",
+                  "forUser": false,
+                  "evidence": [
+                    "EVT-PROHIBITED-SCREENING",
+                    "EVT-CLASSIFICATION-MEMO",
+                    "EVT-ROLE-ASSESSMENT"
+                  ]
+                },
+                {
+                  "id": "T1-PRIV",
+                  "who": "Compliance (privacy)",
+                  "why": "Il sistema tratta dati personali: va registrato il trattamento e indicato su quale base giuridica si basa.",
+                  "label": "Voce del registro dei trattamenti con la base giuridica (bozza pronta)",
+                  "forUser": false,
+                  "evidence": [
+                    "EVT-ROPA-ENTRY",
+                    "EVT-LEGAL-BASIS-ASSESSMENT"
+                  ]
+                }
+              ],
+              "activities": [
+                {
+                  "id": "T1-DPIA?",
+                  "who": "DPO",
+                  "why": "Il DPO verifica se serve la valutazione d’impatto sulla protezione dei dati.",
+                  "label": "Verificare se serve la valutazione d’impatto sulla protezione dei dati",
+                  "forUser": false,
+                  "evidence": []
+                }
+              ]
+            },
+            "explanation": {
+              "why": [
+                "Hai indicato che il risultato riguarda: clienti o consumatori (persone private); che produce: un punteggio, una valutazione o una classifica; e che serve a: offerte, prezzi o servizi commerciali.",
+                "Dalle tue risposte non risulta un’area sensibile del regolamento europeo.",
+                "Lo usate voi: avete gli obblighi di chi utilizza il sistema."
+              ],
+              "what": "Proposta da confermare da Compliance: rischio minimo, voi come utilizzatore.",
+              "tomorrow": "Primo passo: rileggi la bozza già pronta della scheda del progetto e correggi ciò che non torna (circa 15 minuti). Dopo l’invio Compliance risponde entro il 7 dicembre 2026.",
+              "tomorrowDueDate": "2026-12-07",
+              "whatWouldChange": [],
+              "tomorrowEffortMinutes": 15
+            },
+            "obligations": {
+              "toConfirm": [],
+              "applicable": 13,
+              "undetermined": 6
+            },
+            "provisional": [
+              {
+                "code": "P.minimal_exam",
+                "text": "esito minimo provvisorio: il sistema produce un risultato su persone identificabili (clienti: punteggio); esame obbligatorio di Compliance prima della conferma",
+                "params": {
+                  "reason": "il sistema produce un risultato su persone identificabili (clienti: punteggio)"
+                }
+              },
+              {
+                "code": "P.guided_mode",
+                "text": "modalità guidata: nessun esito è definitivo, Compliance legge il racconto prima di confermare"
+              }
+            ],
+            "categoryText": "rischio minimo",
+            "examRequired": {
+              "code": "G.people",
+              "text": "il sistema produce un risultato su persone identificabili (clienti: punteggio)",
+              "params": {
+                "people": "clienti",
+                "results": ": punteggio"
+              }
+            },
+            "gdprRoleText": "titolare (decidiamo noi come e perché)",
+            "aiActCategory": "minimal",
+            "art25ToConfirm": false,
+            "warningDetails": [],
+            "storyReadNotice": "Il racconto lo legge Compliance prima di confermare.",
+            "frozen": true,
+            "evaluatedWith": {
+              "bank": "0.3.5",
+              "rules": "wizard-rules-0.3.3",
+              "catalog": "2026.11-1/1.0.0"
+            }
+          }
+        }
+      ],
+      "review": {
+        "id": "ec406e46-4b10-4faa-8d9f-793e2c20640e",
+        "taskId": "f988c255-949e-4ddf-ba69-63aadde8a6d3",
+        "assigneeId": "20000000-0000-4000-8000-000000000103",
+        "assigneeName": "Marta Gallo",
+        "dueDate": "2026-12-07",
+        "dueDateText": "7 dicembre 2026",
+        "storyReadBy": []
+      },
+      "returned": null,
+      "submittedAt": "2026-12-01T05:23:34.573Z",
+      "createdAt": "2026-12-01T05:23:33.803Z",
+      "updatedAt": "2026-12-01T05:23:34.573Z"
+    },
+    "lucaExam": {
+      "sessionId": "b2aa81cc-e3c6-4625-9702-ae4cbc15e332",
+      "status": "inviata",
+      "title": "Priorità dei reclami clienti",
+      "author": {
+        "id": "20000000-0000-4000-8000-000000000102",
+        "name": "Luca Bianchi"
+      },
+      "canDecide": true,
+      "readOnly": false,
+      "story": {
+        "text": "Vorremmo usare il modulo di intelligenza artificiale del nostro gestionale dei reclami per dare a ogni reclamo dei clienti un punteggio di priorità. Il punteggio serve al servizio clienti per decidere quali richiamare per primi e a chi proporre un buono sconto. Il modulo lo configuriamo noi, ma è del fornitore del gestionale. Entrano nome, contatti e testo del reclamo.",
+        "updatedAt": "2026-12-01T05:23:33.843Z",
+        "version": 1,
+        "sha256": "57fc62028d10e7b6afbaf6178f0318c25bd417386f6cf96d70abca09c0897a2a",
+        "versions": [
+          {
+            "version": 1,
+            "text": "Vorremmo usare il modulo di intelligenza artificiale del nostro gestionale dei reclami per dare a ogni reclamo dei clienti un punteggio di priorità. Il punteggio serve al servizio clienti per decidere quali richiamare per primi e a chi proporre un buono sconto. Il modulo lo configuriamo noi, ma è del fornitore del gestionale. Entrano nome, contatti e testo del reclamo.",
+            "sha256": "57fc62028d10e7b6afbaf6178f0318c25bd417386f6cf96d70abca09c0897a2a",
+            "at": "2026-12-01T05:23:33.843Z"
+          }
+        ]
+      },
+      "versions": {
+        "bank": "0.3.5",
+        "rules": "wizard-rules-0.3.3",
+        "catalog": "2026.11-1/1.0.0"
+      },
+      "rulesCheck": {
+        "session": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3",
+          "catalog": "2026.11-1/1.0.0"
+        },
+        "current": {
+          "bank": "0.3.5",
+          "rules": "wizard-rules-0.3.3"
+        },
+        "rulesChanged": false,
+        "bankChanged": false,
+        "notice": null
+      },
+      "relatedSessions": [],
+      "useCases": [
+        {
+          "key": "u1",
+          "title": "Priorità dei reclami clienti",
+          "systemId": "6549d2e8-88de-42de-81e9-3b45b1f9b471",
+          "answers": [
+            {
+              "cardId": "Q-STA-01",
+              "title": "Per cominciare",
+              "rows": [
+                {
+                  "rowId": "stato",
+                  "text": "Il progetto è…",
+                  "keys": [
+                    "idea"
+                  ],
+                  "labels": [
+                    "un'idea"
+                  ]
+                },
+                {
+                  "rowId": "data",
+                  "text": "Quando pensate di partire?",
+                  "keys": [
+                    "2027-03-01"
+                  ],
+                  "labels": [
+                    "1 marzo 2027"
+                  ]
+                },
+                {
+                  "rowId": "come",
+                  "text": "Come arriva ai risultati?",
+                  "keys": [
+                    "impara"
+                  ],
+                  "labels": [
+                    "impara dai dati o usa un modello di AI"
+                  ]
+                },
+                {
+                  "rowId": "usi",
+                  "text": "Serve a una cosa sola o a più cose diverse?",
+                  "keys": [
+                    "una"
+                  ],
+                  "labels": [
+                    "una cosa sola"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-PER-01",
+              "title": "Il risultato riguarda persone che si possono riconoscere, anche se lo pensi come pratiche, domande, richieste, account, ticket o chiamate? Chi sono?",
+              "rows": [
+                {
+                  "rowId": "risposta",
+                  "text": "Scegli tutto ciò che vale",
+                  "keys": [
+                    "clienti"
+                  ],
+                  "labels": [
+                    "clienti o consumatori (persone private)"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-PRH-01",
+              "title": "Una verifica per tutti: il sistema servirà a una di queste cose?",
+              "rows": [
+                {
+                  "rowId": "risposta",
+                  "text": "Scegli tutto ciò che vale",
+                  "keys": [
+                    "nessuna"
+                  ],
+                  "labels": [
+                    "nessuna di queste"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-PER-02",
+              "title": "Che cosa produce su quelle persone, anche solo come aiuto per chi decide?",
+              "rows": [
+                {
+                  "rowId": "risposta",
+                  "text": "Scegli tutto ciò che vale",
+                  "keys": [
+                    "punteggio"
+                  ],
+                  "labels": [
+                    "un punteggio, una valutazione o una classifica"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-PER-03",
+              "title": "A che cosa serve quel risultato, anche se poi decide una persona?",
+              "rows": [
+                {
+                  "rowId": "risposta",
+                  "text": "Scegli tutto ciò che vale",
+                  "keys": [
+                    "commerciale"
+                  ],
+                  "labels": [
+                    "offerte, prezzi o servizi commerciali"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-ROL-01",
+              "title": "Chi l'ha fatto e chi lo usa?",
+              "rows": [
+                {
+                  "rowId": "chi",
+                  "text": "Chi l'ha costruito?",
+                  "keys": [
+                    "fornitore_configurato"
+                  ],
+                  "labels": [
+                    "un fornitore, configurato da noi"
+                  ]
+                },
+                {
+                  "rowId": "uso",
+                  "text": "Chi lo userà?",
+                  "keys": [
+                    "solo_noi"
+                  ],
+                  "labels": [
+                    "solo noi"
+                  ]
+                },
+                {
+                  "rowId": "nome",
+                  "text": "Con quale nome lo vedono gli utenti?",
+                  "keys": [
+                    "fornitore"
+                  ],
+                  "labels": [
+                    "quello del fornitore"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-TRA-01",
+              "title": "Come parla e che cosa crea",
+              "rows": [
+                {
+                  "rowId": "parla",
+                  "text": "Parla o scrive direttamente con persone?",
+                  "keys": [
+                    "colleghi"
+                  ],
+                  "labels": [
+                    "sì, solo con colleghi"
+                  ]
+                },
+                {
+                  "rowId": "crea",
+                  "text": "Crea contenuti?",
+                  "keys": [
+                    "no"
+                  ],
+                  "labels": [
+                    "no"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-DAT-01",
+              "title": "Quali dati entrano nel sistema?",
+              "rows": [
+                {
+                  "rowId": "risposta",
+                  "text": "Scegli tutto ciò che vale",
+                  "keys": [
+                    "nomi"
+                  ],
+                  "labels": [
+                    "nomi, contatti, dati di lavoro o di studio"
+                  ]
+                }
+              ]
+            },
+            {
+              "cardId": "Q-DAT-02",
+              "title": "Sui dati delle persone",
+              "rows": [
+                {
+                  "rowId": "quanti",
+                  "text": "Riguarda molte persone (una regione, tutta Italia)?",
+                  "keys": [
+                    "no"
+                  ],
+                  "labels": [
+                    "no"
+                  ]
+                }
+              ]
+            }
+          ],
+          "understood": {
+            "groups": [
+              {
+                "key": "cosa",
+                "title": "Che cosa fa",
+                "items": [
+                  {
+                    "key": "usecase.stage",
+                    "label": "stato del progetto",
+                    "value": "idea",
+                    "valueText": "un'idea",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.infersOutputs",
+                    "label": "impara dai dati",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.rulesOnlyHumanDefined",
+                    "label": "solo regole fisse",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.plannedGoLive",
+                    "label": "data di avvio prevista",
+                    "value": "2027-03-01",
+                    "valueText": "1 marzo 2027",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.multipleUses",
+                    "label": "più usi diversi",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-STA-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "persone",
+                "title": "Chi lo usa e su chi ha effetto",
+                "items": [
+                  {
+                    "key": "osservabile.p1",
+                    "label": "chi riguarda il risultato",
+                    "value": [
+                      "clienti"
+                    ],
+                    "valueText": "clienti o consumatori (persone private)",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "osservabile.p2",
+                    "label": "che cosa produce sulle persone",
+                    "value": [
+                      "punteggio"
+                    ],
+                    "valueText": "un punteggio, una valutazione o una classifica",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-02",
+                    "matters": true
+                  },
+                  {
+                    "key": "osservabile.p3",
+                    "label": "a che cosa serve il risultato",
+                    "value": [
+                      "commerciale"
+                    ],
+                    "valueText": "offerte, prezzi o servizi commerciali",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PER-03",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.externalFacing",
+                    "label": "parla con persone esterne",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "system.profiling",
+                    "label": "profilazione delle persone",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.affectsNaturalPersons",
+                    "label": "decisioni che riguardano persone",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.interactsWithNaturalPersons",
+                    "label": "dialoga con le persone",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "dati",
+                "title": "Dati",
+                "items": [
+                  {
+                    "key": "system.personalData",
+                    "label": "dati personali",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "system.specialCategories",
+                    "label": "dati particolarmente delicati",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.criminalData",
+                    "label": "dati su condanne o reati",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.biometricInputs",
+                    "label": "immagini o voci di persone",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.largeScale",
+                    "label": "dati su larga scala",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-DAT-02",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "ruolo",
+                "title": "Chi l’ha fatto e con che nome",
+                "items": [
+                  {
+                    "key": "usecase.developedBy",
+                    "label": "chi l’ha costruito",
+                    "value": "vendor_product_customised",
+                    "valueText": "un fornitore, configurato da noi",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.usedByTenant",
+                    "label": "lo usiamo noi",
+                    "value": true,
+                    "valueText": "sì",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.offeredToThirdParties",
+                    "label": "offerto ad altri",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.underTenantName",
+                    "label": "con il nostro nome",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-ROL-01",
+                    "matters": false
+                  }
+                ]
+              },
+              {
+                "key": "aree",
+                "title": "Aree delicate e trasparenza",
+                "items": [
+                  {
+                    "key": "usecase.art5",
+                    "label": "usi vietati",
+                    "value": false,
+                    "valueText": "hai dichiarato che non serve a nessuno degli usi vietati",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-PRH-01",
+                    "matters": true
+                  },
+                  {
+                    "key": "usecase.annexIProductOrSafetyComponent",
+                    "label": "prodotto regolato o sua sicurezza",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.emotionRecognitionOrBiometricCategorisation",
+                    "label": "riconosce emozioni o dati biometrici",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "deduction",
+                    "originText": "ricavato dalle tue risposte",
+                    "cardId": null,
+                    "matters": false
+                  },
+                  {
+                    "key": "system.generatesSyntheticContent",
+                    "label": "genera contenuti",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.createsMedia",
+                    "label": "crea immagini, audio o video",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.createsText",
+                    "label": "crea testi",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.generatesDeepfake",
+                    "label": "crea deep fake",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "system.publishesTextPublicInterest",
+                    "label": "pubblica testi di interesse pubblico",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  },
+                  {
+                    "key": "usecase.outputsPublishedWithoutHumanReview",
+                    "label": "pubblica senza revisione",
+                    "value": false,
+                    "valueText": "no",
+                    "status": "known",
+                    "origin": "answer",
+                    "originText": "hai risposto",
+                    "cardId": "Q-TRA-01",
+                    "matters": false
+                  }
+                ]
+              }
+            ],
+            "toClarify": {
+              "key": "da_chiarire",
+              "title": "Da chiarire",
+              "items": [
+                {
+                  "key": "system.usesExternalProcessor",
+                  "label": "fornitore esterno che tratta dati per noi",
+                  "question": "Un fornitore esterno tratta dati personali per nostro conto?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "system.thirdCountryTransfer",
+                  "label": "dati fuori dall’UE",
+                  "question": "I dati personali vanno fuori dall’Unione europea?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "usecase.vendorTrainsOnTenantData",
+                  "label": "il fornitore usa i nostri dati per addestrare",
+                  "question": "Il fornitore usa i nostri dati per addestrare i suoi modelli?",
+                  "askWho": "Acquisti",
+                  "askWhoText": "lo chiediamo ad Acquisti"
+                },
+                {
+                  "key": "usecase.vendorAlreadyAssessed",
+                  "label": "fornitore già verificato",
+                  "question": "Il fornitore è già stato verificato?",
+                  "askWho": "Compliance",
+                  "askWhoText": "lo chiediamo a Compliance"
+                },
+                {
+                  "key": "usecase.existingLegalBasis",
+                  "label": "base giuridica già esistente",
+                  "question": "C’è già una base giuridica per questi dati personali?",
+                  "askWho": "Compliance",
+                  "askWhoText": "lo chiediamo a Compliance"
+                }
+              ]
+            },
+            "summary": {
+              "total": 30,
+              "matters": 12
+            },
+            "gist": "Da quello che mi hai detto finora: un sistema che dà un punteggio ai clienti per offerte, prezzi o servizi commerciali."
+          },
+          "signals": [],
+          "history": [
+            {
+              "reviewId": "ec406e46-4b10-4faa-8d9f-793e2c20640e",
+              "submittedAt": "2026-12-01T05:23:33.803Z",
+              "submittedAtText": "1 dicembre 2026",
+              "category": "minimal",
+              "categoryText": "rischio minimo",
+              "outcome": "pending",
+              "storyVersion": 1,
+              "rulesVersion": "wizard-rules-0.3.3",
+              "bankVersion": "0.3.5",
+              "storyReads": [],
+              "decidedByName": null,
+              "decisionRationale": null
+            }
+          ],
+          "changesSincePrevious": null,
+          "exam": {
+            "kind": "specific",
+            "kindText": "Esame specifico: c’è un motivo preciso per controllare questo caso",
+            "reasons": [
+              {
+                "code": "G.people",
+                "text": "il sistema produce un risultato su persone identificabili (clienti: punteggio)"
+              }
+            ],
+            "questions": [
+              {
+                "code": "E.q.creditworthiness",
+                "text": "Il sistema serve a decidere, persona per persona, rate, depositi, cauzioni o limiti di spesa? Cioè a giudicare quanto una persona è affidabile nei pagamenti?",
+                "ifYes": "Il progetto rientra tra quelli ad alto rischio (valutazione dell’affidabilità economica delle persone) e serviranno più obblighi e controlli. Se la proposta dice altro, non confermare: rimanda all’autore la scheda che non torna.",
+                "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                "why": "Decidere chi ottiene credito o a quali condizioni pesa sull’accesso delle persone a beni e servizi: per questo la legge europea tratta questi sistemi come ad alto rischio.",
+                "examples": {
+                  "yes": "un negozio online che decide a quali clienti concedere il pagamento a rate in base al loro profilo",
+                  "no": "un programma che ricorda ai clienti le rate in scadenza, senza decidere chi può pagare a rate"
+                },
+                "reference": "AI Act, Allegato III, punto 5, lettera b) — valutazione dell’affidabilità creditizia delle persone fisiche"
+              },
+              {
+                "code": "E.q.manipulation",
+                "text": "Il sistema può approfittare della debolezza di qualcuno (età, difficoltà economiche o altre fragilità) o spingere le persone con tecniche ingannevoli?",
+                "ifYes": "È una possibile pratica vietata: il progetto non può partire così. Non confermare: rimanda all’autore spiegando che cosa hai letto, e decidi con chi segue gli usi vietati.",
+                "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                "why": "In tutta l’Unione europea sono vietati i sistemi che manipolano le persone o sfruttano le loro fragilità per spingerle a scelte che possono danneggiarle.",
+                "examples": {
+                  "yes": "offerte più insistenti mostrate proprio ai clienti anziani o in difficoltà con i pagamenti",
+                  "no": "le stesse offerte mostrate a tutti, con prezzo e condizioni ben visibili"
+                },
+                "reference": "AI Act, art. 5, paragrafo 1, lettere a) (tecniche manipolative o ingannevoli) e b) (sfruttamento delle vulnerabilità)",
+                "checkWithLawyer": true
+              },
+              {
+                "code": "E.q.decides",
+                "text": "Il risultato serve a decidere qualcosa su queste persone? Per esempio assumerle, concedere o revocare qualcosa, ammetterle, o dare a qualcuno la precedenza.",
+                "ifYes": "Scrivi quale decisione e, se c’è, in quale area sensibile ricade (lavoro, istruzione, credito, servizi pubblici essenziali, emergenze…): alcune rendono il progetto ad alto rischio. Se nessuna area è pertinente, scrivilo. Se la proposta non ne tiene conto, rimanda all’autore la scheda che non torna.",
+                "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                "detailRequiredOn": "yes",
+                "detailLabel": "Quale decisione? In quale area sensibile ricade (lavoro, credito, servizi pubblici…), oppure «nessuna area sensibile»",
+                "why": "Quando un sistema aiuta a decidere sulle persone in certi ambiti la legge chiede più garanzie, anche se alla fine decide una persona.",
+                "examples": {
+                  "yes": "un punteggio che stabilisce quali candidati chiamare al colloquio (area: lavoro) o quali richieste servire per prime (area da indicare, oppure «nessuna area sensibile»)",
+                  "no": "un riassunto che nessuno usa per scegliere chi servire o come trattarlo"
+                },
+                "reference": "AI Act, art. 6, paragrafo 2, e Allegato III (elenco delle aree ad alto rischio): la risposta indica il punto dell’Allegato III"
+              }
+            ],
+            "noteRule": "L’esito è inferiore ad «alto rischio»: cita la frase da cui hai capito di che cosa si tratta, una frase o un tratto intero del racconto (almeno 3 parole, senza tagliare le parole), nel campo della citazione o tra virgolette nella nota. Se rispondi alle domande guida, scrivi almeno una frase per ciascuna.",
+            "quoteRequired": true,
+            "confirmEffect": "Confermando, l’impiego diventa «rischio minimo» e i fatti dichiarati entrano nella scheda del progetto; si applicano 13 obblighi (6 da chiarire); si aprono 3 documenti del primo passo, di cui 1 da preparare a cura dell’autore."
+          },
+          "review": {
+            "id": "ec406e46-4b10-4faa-8d9f-793e2c20640e",
+            "taskId": "f988c255-949e-4ddf-ba69-63aadde8a6d3",
+            "outcome": "pending",
+            "proposal": {
+              "exam": {
+                "motives": [
+                  {
+                    "code": "G.people",
+                    "text": "il sistema produce un risultato su persone identificabili (clienti: punteggio)",
+                    "params": {
+                      "people": "clienti",
+                      "results": ": punteggio"
+                    }
+                  },
+                  {
+                    "code": "E.motive.guided",
+                    "text": "modalità senza AI: il racconto non è stato letto da nessuno"
+                  }
+                ],
+                "questions": [
+                  {
+                    "code": "E.q.creditworthiness",
+                    "text": "Il sistema serve a decidere, persona per persona, rate, depositi, cauzioni o limiti di spesa? Cioè a giudicare quanto una persona è affidabile nei pagamenti?",
+                    "ifYes": "Il progetto rientra tra quelli ad alto rischio (valutazione dell’affidabilità economica delle persone) e serviranno più obblighi e controlli. Se la proposta dice altro, non confermare: rimanda all’autore la scheda che non torna.",
+                    "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                    "why": "Decidere chi ottiene credito o a quali condizioni pesa sull’accesso delle persone a beni e servizi: per questo la legge europea tratta questi sistemi come ad alto rischio.",
+                    "examples": {
+                      "yes": "un negozio online che decide a quali clienti concedere il pagamento a rate in base al loro profilo",
+                      "no": "un programma che ricorda ai clienti le rate in scadenza, senza decidere chi può pagare a rate"
+                    },
+                    "reference": "AI Act, Allegato III, punto 5, lettera b) — valutazione dell’affidabilità creditizia delle persone fisiche"
+                  },
+                  {
+                    "code": "E.q.manipulation",
+                    "text": "Il sistema può approfittare della debolezza di qualcuno (età, difficoltà economiche o altre fragilità) o spingere le persone con tecniche ingannevoli?",
+                    "ifYes": "È una possibile pratica vietata: il progetto non può partire così. Non confermare: rimanda all’autore spiegando che cosa hai letto, e decidi con chi segue gli usi vietati.",
+                    "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                    "why": "In tutta l’Unione europea sono vietati i sistemi che manipolano le persone o sfruttano le loro fragilità per spingerle a scelte che possono danneggiarle.",
+                    "examples": {
+                      "yes": "offerte più insistenti mostrate proprio ai clienti anziani o in difficoltà con i pagamenti",
+                      "no": "le stesse offerte mostrate a tutti, con prezzo e condizioni ben visibili"
+                    },
+                    "reference": "AI Act, art. 5, paragrafo 1, lettere a) (tecniche manipolative o ingannevoli) e b) (sfruttamento delle vulnerabilità)",
+                    "checkWithLawyer": true
+                  },
+                  {
+                    "code": "E.q.decides",
+                    "text": "Il risultato serve a decidere qualcosa su queste persone? Per esempio assumerle, concedere o revocare qualcosa, ammetterle, o dare a qualcuno la precedenza.",
+                    "ifYes": "Scrivi quale decisione e, se c’è, in quale area sensibile ricade (lavoro, istruzione, credito, servizi pubblici essenziali, emergenze…): alcune rendono il progetto ad alto rischio. Se nessuna area è pertinente, scrivilo. Se la proposta non ne tiene conto, rimanda all’autore la scheda che non torna.",
+                    "ifNo": "Questo punto non cambia la proposta: puoi passare alla domanda successiva.",
+                    "detailRequiredOn": "yes",
+                    "detailLabel": "Quale decisione? In quale area sensibile ricade (lavoro, credito, servizi pubblici…), oppure «nessuna area sensibile»",
+                    "why": "Quando un sistema aiuta a decidere sulle persone in certi ambiti la legge chiede più garanzie, anche se alla fine decide una persona.",
+                    "examples": {
+                      "yes": "un punteggio che stabilisce quali candidati chiamare al colloquio (area: lavoro) o quali richieste servire per prime (area da indicare, oppure «nessuna area sensibile»)",
+                      "no": "un riassunto che nessuno usa per scegliere chi servire o come trattarlo"
+                    },
+                    "reference": "AI Act, art. 6, paragrafo 2, e Allegato III (elenco delle aree ad alto rischio): la risposta indica il punto dell’Allegato III"
+                  }
+                ],
+                "returnRule": {
+                  "code": "E.return_rule",
+                  "text": "Se il racconto contraddice una risposta di fatto, rimanda all’utente la scheda con la frase del racconto: Compliance non corregge le risposte, le fa rivedere. Se le risposte reggono, conferma con la riga «racconto letto, persone e finalità verificate»."
+                }
+              },
+              "stop": null,
+              "roles": {
+                "certain": [
+                  {
+                    "key": "deployer",
+                    "text": "utilizzatore"
+                  }
+                ],
+                "toConfirm": []
+              },
+              "route": null,
+              "points": [],
+              "reasons": [
+                {
+                  "code": "R-ROL.deployer",
+                  "rule": "R-ROL",
+                  "text": "chi usa il sistema: la vostra organizzazione lo usa sotto la propria responsabilità",
+                  "facts": [
+                    "usecase.usedByTenant"
+                  ],
+                  "reference": "AI Act, art. 3, punto 4"
+                },
+                {
+                  "code": "R-CAT-4.minimal",
+                  "rule": "R-CAT-4",
+                  "text": "rischio minimo: nessuna area sensibile e nessun obbligo di trasparenza",
+                  "facts": []
+                }
+              ],
+              "category": "minimal",
+              "gdprRole": "controller",
+              "warnings": [],
+              "fastTrack": {
+                "text": "percorso rapido escluso",
+                "value": "no",
+                "reasons": [
+                  {
+                    "code": "F.no.people",
+                    "text": "produce risultati su persone identificabili"
+                  }
+                ]
+              },
+              "screening": "negative",
+              "definitive": false,
+              "firstStage": {
+                "later": [
+                  {
+                    "code": "BASE-3",
+                    "phase": "pre_activation",
+                    "title": "Valutazione del rischio con rischio residuo accettato",
+                    "inForce": true,
+                    "phaseText": "prima dell’avvio",
+                    "reference": "Regola di base del governo dell’AI",
+                    "toConfirm": false,
+                    "appliesFrom": "2000-01-01",
+                    "appliesFromText": "1 gennaio 2000"
+                  },
+                  {
+                    "code": "GDPR-13-14",
+                    "phase": "pre_activation",
+                    "title": "Informazioni agli interessati",
+                    "inForce": true,
+                    "phaseText": "prima dell’avvio",
+                    "reference": "GDPR art. 13",
+                    "toConfirm": false,
+                    "appliesFrom": "2018-05-25",
+                    "appliesFromText": "25 maggio 2018"
+                  },
+                  {
+                    "code": "GDPR-25",
+                    "phase": "pre_activation",
+                    "title": "Protezione dei dati fin dalla progettazione e per impostazione predefinita",
+                    "inForce": true,
+                    "phaseText": "prima dell’avvio",
+                    "reference": "GDPR art. 25",
+                    "toConfirm": false,
+                    "appliesFrom": "2018-05-25",
+                    "appliesFromText": "25 maggio 2018"
+                  },
+                  {
+                    "code": "GDPR-32",
+                    "phase": "pre_activation",
+                    "title": "Sicurezza del trattamento",
+                    "inForce": true,
+                    "phaseText": "prima dell’avvio",
+                    "reference": "GDPR art. 32",
+                    "toConfirm": false,
+                    "appliesFrom": "2018-05-25",
+                    "appliesFromText": "25 maggio 2018"
+                  },
+                  {
+                    "code": "GDPR-33-34",
+                    "phase": "event_driven",
+                    "title": "Notifica e comunicazione delle violazioni di dati personali",
+                    "inForce": true,
+                    "phaseText": "quando accade un evento",
+                    "reference": "GDPR art. 33",
+                    "toConfirm": false,
+                    "appliesFrom": "2018-05-25",
+                    "appliesFromText": "25 maggio 2018"
+                  },
+                  {
+                    "code": "GDPR-5",
+                    "phase": "pre_activation",
+                    "title": "Principi applicabili al trattamento",
+                    "inForce": true,
+                    "phaseText": "prima dell’avvio",
+                    "reference": "GDPR art. 5",
+                    "toConfirm": false,
+                    "appliesFrom": "2018-05-25",
+                    "appliesFromText": "25 maggio 2018"
+                  },
+                  {
+                    "code": "AIA-4",
+                    "phase": "operation",
+                    "title": "Alfabetizzazione in materia di AI",
+                    "inForce": true,
+                    "phaseText": "in esercizio",
+                    "reference": "AI Act art. 4",
+                    "toConfirm": false,
+                    "appliesFrom": "2025-02-02",
+                    "appliesFromText": "2 febbraio 2025"
+                  }
+                ],
+                "documents": [
+                  {
+                    "id": "T1-SCHEDA",
+                    "who": "tu",
+                    "why": "È la carta d’identità del progetto: serve a tutti per sapere che cosa fa, chi lo usa e chi ne risponde.",
+                    "label": "Scheda del progetto (bozza pronta da rileggere)",
+                    "forUser": true,
+                    "evidence": [
+                      "EVT-REGISTRY-RECORD"
+                    ]
+                  },
+                  {
+                    "id": "T1-NOTA",
+                    "who": "Compliance",
+                    "why": "Fissa per iscritto perché il progetto non è vietato, in quale categoria rientra e che ruolo avete: è la base di tutti gli altri obblighi.",
+                    "label": "Nota di inquadramento: usi vietati, categoria e ruolo (bozza pronta)",
+                    "forUser": false,
+                    "evidence": [
+                      "EVT-PROHIBITED-SCREENING",
+                      "EVT-CLASSIFICATION-MEMO",
+                      "EVT-ROLE-ASSESSMENT"
+                    ]
+                  },
+                  {
+                    "id": "T1-PRIV",
+                    "who": "Compliance (privacy)",
+                    "why": "Il sistema tratta dati personali: va registrato il trattamento e indicato su quale base giuridica si basa.",
+                    "label": "Voce del registro dei trattamenti con la base giuridica (bozza pronta)",
+                    "forUser": false,
+                    "evidence": [
+                      "EVT-ROPA-ENTRY",
+                      "EVT-LEGAL-BASIS-ASSESSMENT"
+                    ]
+                  }
+                ],
+                "activities": [
+                  {
+                    "id": "T1-DPIA?",
+                    "who": "DPO",
+                    "why": "Il DPO verifica se serve la valutazione d’impatto sulla protezione dei dati.",
+                    "label": "Verificare se serve la valutazione d’impatto sulla protezione dei dati",
+                    "forUser": false,
+                    "evidence": []
+                  }
+                ]
+              },
+              "explanation": {
+                "why": [
+                  "Hai indicato che il risultato riguarda: clienti o consumatori (persone private); che produce: un punteggio, una valutazione o una classifica; e che serve a: offerte, prezzi o servizi commerciali.",
+                  "Dalle tue risposte non risulta un’area sensibile del regolamento europeo.",
+                  "Lo usate voi: avete gli obblighi di chi utilizza il sistema."
+                ],
+                "what": "Proposta da confermare da Compliance: rischio minimo, voi come utilizzatore.",
+                "tomorrow": "Primo passo: rileggi la bozza già pronta della scheda del progetto e correggi ciò che non torna (circa 15 minuti). Dopo l’invio Compliance risponde entro il 7 dicembre 2026.",
+                "tomorrowDueDate": "2026-12-07",
+                "whatWouldChange": [],
+                "tomorrowEffortMinutes": 15
+              },
+              "obligations": {
+                "toConfirm": [],
+                "applicable": 13,
+                "undetermined": 6
+              },
+              "provisional": [
+                {
+                  "code": "P.minimal_exam",
+                  "text": "esito minimo provvisorio: il sistema produce un risultato su persone identificabili (clienti: punteggio); esame obbligatorio di Compliance prima della conferma",
+                  "params": {
+                    "reason": "il sistema produce un risultato su persone identificabili (clienti: punteggio)"
+                  }
+                },
+                {
+                  "code": "P.guided_mode",
+                  "text": "modalità guidata: nessun esito è definitivo, Compliance legge il racconto prima di confermare"
+                }
+              ],
+              "categoryText": "rischio minimo",
+              "examRequired": {
+                "code": "G.people",
+                "text": "il sistema produce un risultato su persone identificabili (clienti: punteggio)",
+                "params": {
+                  "people": "clienti",
+                  "results": ": punteggio"
+                }
+              },
+              "gdprRoleText": "titolare (decidiamo noi come e perché)",
+              "aiActCategory": "minimal",
+              "art25ToConfirm": false,
+              "warningDetails": [],
+              "storyReadNotice": "Il racconto lo legge Compliance prima di confermare."
+            },
+            "classification": {
+              "kind": "classification",
+              "changes": {
+                "aiActRoles": [
+                  "deployer"
+                ],
+                "aiActCategory": "minimal",
+                "annexIIIPoint": null,
+                "highRiskRoute": null,
+                "art25RoleShift": false
+              },
+              "snapshot": {
+                "aiActRoles": null,
+                "aiActCategory": null,
+                "annexIIIPoint": null,
+                "highRiskRoute": null,
+                "art25RoleShift": null
+              },
+              "returnedCard": null,
+              "appliedAtSubmit": false
+            },
+            "declaration": {
+              "id": "396abe0b-b86e-41d3-9051-997e19a21ebd",
+              "status": "pending",
+              "fields": [
+                "profile.affectsNaturalPersons",
+                "profile.generatesSyntheticContent",
+                "profile.publishesTextPublicInterest",
+                "profile.emotionRecognitionOrBiometricCategorisation"
+              ],
+              "reasons": [
+                "toglie 5 obblighi rispetto al caso prudente: Informazione alle persone soggette alle decisioni (AI Act art. 26(11)); Marcatura dei contenuti sintetici (fornitore) (AI Act art. 50(2)); Informativa su riconoscimento delle emozioni e categorizzazione biometrica (deployer) (AI Act art. 50(3)); Disclosure di deep fake e di testi pubblicati su questioni di interesse pubblico (deployer) (AI Act art. 50(4)); Diritto alla spiegazione dei singoli processi decisionali (AI Act art. 86)"
+              ]
+            },
+            "storyVersion": 1,
+            "storyReads": [],
+            "storyReadByMe": false,
+            "decidedByName": null,
+            "decidedAt": null
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# File eseguiti dentro i contenitori Linux (installazione con Docker): sempre con fine riga LF, anche se il deposito
+# è scaricato su Windows. Con CRLF lo script del database e la configurazione di nginx non partono.
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.conf      text eol=lf

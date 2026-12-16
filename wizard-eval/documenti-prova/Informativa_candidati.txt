@@ -1,0 +1,10 @@
+=== pagina 1 ===
+Informativa sul trattamento dei dati personali dei candidati (documento di prova inventato)
+ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679
+Titolare del trattamento: Logistica Esempio S.p.A.
+Finalità: gestione delle candidature ricevute tramite il sito.
+=== pagina 2 ===
+Base giuridica: misure precontrattuali richieste dall'interessato.
+Tempi di conservazione: 12 mesi dalla ricezione del CV.
+Diritti dell'interessato: accesso, rettifica, cancellazione, opposizione; reclamo al Garante.
+Uso di strumenti automatizzati: per ordinare le candidature ci avvaliamo di un software del fornitore; la decisione finale spetta sempre a un selezionatore.

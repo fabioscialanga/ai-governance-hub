@@ -1,0 +1,69 @@
+{
+  "name": "ai-governance-hub-backend",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "AI Governance Hub — backend del vertical slice MVP 1 (Fastify + PostgreSQL + Drizzle)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/dev-env.ts src/seed/run.ts",
+    "db:reset": "tsx src/dev-env.ts src/seed/run.ts",
+    "dev": "tsx watch src/dev-env.ts src/server.ts",
+    "start": "tsx src/server.ts",
+    "start:dev": "tsx src/dev-env.ts src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "jobs:deadlines": "tsx src/jobs/run-deadlines.ts",
+    "db:seed:mvp2": "tsx src/dev-env.ts src/seed/mvp2-demo.ts",
+    "db:seed:vendors": "tsx src/dev-env.ts src/seed/vendors-demo.ts",
+    "db:seed:oversight": "tsx src/dev-env.ts src/seed/oversight-demo.ts",
+    "db:seed:assurance": "tsx src/dev-env.ts src/seed/assurance-demo.ts",
+    "db:seed:board": "tsx src/dev-env.ts src/seed/board-report-demo.ts",
+    "db:seed:shadow": "tsx src/dev-env.ts src/seed/shadow-demo.ts",
+    "db:seed:comparison": "tsx src/dev-env.ts src/seed/comparison-demo.ts",
+    "db:seed:initiatives": "tsx src/dev-env.ts src/seed/initiatives-demo.ts",
+    "db:seed:culture": "tsx src/dev-env.ts src/seed/culture-demo.ts",
+    "db:seed:connections": "tsx src/dev-env.ts src/seed/connections-demo.ts",
+    "auth:create-admin": "tsx src/auth/create-admin.ts",
+    "setup": "tsx src/setup/setup.ts",
+    "test:setup": "vitest run --config vitest.setup.config.ts",
+    "audit:verify": "tsx src/audit/chain-cli.ts verify",
+    "audit:head": "tsx src/audit/chain-cli.ts head",
+    "audit:keygen": "tsx src/audit/chain-cli.ts keygen"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/rate-limit": "^11.3.0",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1",
+    "pg-connection-string": "^2.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
+}

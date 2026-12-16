@@ -1,0 +1,356 @@
+/* MVP 2 · Presidio Fornitori. Solo token di tokens.css; riusa le classi di incidents.css (inc-*, choice, collapsible). */
+
+.ven-row__sentence {
+  color: var(--c-text);
+  font-size: var(--fs-md);
+}
+.ven-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ven-chip {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--c-surface-sunken);
+  color: var(--c-text-2);
+}
+.ven-chip--warn {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+}
+
+.ven-lead {
+  margin: 4px 0 0;
+  font-size: var(--fs-lg);
+  color: var(--c-text-2);
+}
+.ven-action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Tabelle */
+.ven-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+  margin-top: 10px;
+}
+.ven-table th,
+.ven-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--c-divider);
+  vertical-align: top;
+}
+.ven-table th {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.ven-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+.ven-table--compact th,
+.ven-table--compact td {
+  padding: 6px 8px;
+}
+.ven-table tr.is-breach td {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+  font-weight: 600;
+}
+.ven-todo-label {
+  font-weight: 600;
+  color: var(--c-warn-text);
+}
+
+/* Clausole */
+.ven-clauses {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ven-clauses li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-divider);
+}
+.ven-clauses__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Livelli di servizio: tre riquadri */
+.ven-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.ven-boxes--two {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+.ven-box {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  background: var(--c-surface);
+  min-width: 0;
+}
+.ven-box--lg {
+  padding: 18px 20px;
+}
+.ven-box__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.ven-sla-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ven-sla {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--c-surface-muted);
+  border-left: 4px solid var(--c-teal);
+}
+.ven-sla.is-breach {
+  background: var(--c-warn-bg);
+  border-left-color: var(--c-warn-strong);
+}
+.ven-sla__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+.ven-sla__metric {
+  font-weight: 600;
+}
+.ven-sla__last {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-md);
+}
+.ven-sla__breach {
+  font-weight: 600;
+  color: var(--c-warn-text-strong);
+}
+.ven-warnings {
+  margin: 10px 0 0;
+  padding: 10px 14px 10px 30px;
+  border-radius: var(--radius-md);
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+  font-size: var(--fs-md);
+}
+.ven-report {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Risultato della misura */
+.ven-result {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #E8F6F2;
+  color: var(--c-success-text);
+}
+.ven-result.is-breach {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+}
+.ven-two,
+.ven-three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Problema: proposte dopo la registrazione */
+.ven-proposals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ven-proposal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--grad-soft);
+}
+
+/* Contestazione */
+.ven-countdown {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--grad-soft);
+  font-size: var(--fs-lg);
+}
+.ven-countdown.is-urgent,
+.ven-countdown.is-late {
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+}
+.ven-countdown.is-done {
+  background: #E8F6F2;
+  color: var(--c-success-text);
+}
+.ven-elements {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.ven-element {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-warn-strong);
+  border-radius: var(--radius-md);
+}
+.ven-element.is-done {
+  border-left-color: var(--c-teal);
+}
+.ven-element__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ven-element__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--grad-brand);
+  color: #FFFFFF;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.ven-element__title {
+  font-weight: 600;
+  flex: 1;
+}
+.ven-elements__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ven-readonly {
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ven-readonly dt {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.ven-readonly dd {
+  margin: 0;
+}
+.ven-letter {
+  min-height: 260px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: var(--fs-sm);
+}
+.ven-plan-action {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Verifica */
+.ven-qs {
+  list-style: none;
+  margin: 10px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ven-q {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+}
+.ven-q.is-open {
+  border-left: 4px solid var(--c-warn-strong);
+}
+.ven-q__text {
+  font-weight: 600;
+}
+.ven-weak {
+  color: var(--c-warn-text);
+}
+
+/* Rinnovo */
+.ven-nonwaivable {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ven-nonwaivable li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--c-divider);
+}
+.ven-nonwaivable__label {
+  font-weight: 600;
+}
+
+/* 0.9.2: righe di azioni dei moduli (contratto, clausole, accordo, livelli) */
+.ven-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.ven-sla__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ven-art28 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 4px 0; border-bottom: 1px solid var(--border, #e2e8f0); }
+.ven-art28 > .small { flex: 1 1 260px; }
+.ven-confirm { border: 1px solid var(--warn-border, #f0c36d); background: var(--warn-bg, #fff8e6); border-radius: 8px; padding: 10px 12px; display: grid; gap: 8px; }

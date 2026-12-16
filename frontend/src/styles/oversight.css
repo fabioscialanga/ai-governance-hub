@@ -1,0 +1,303 @@
+/* MVP 2 · Presidio Sorveglianza umana. Solo token di tokens.css; riusa inc-*, choice, collapsible, ven-table. */
+
+.ovs-tight { margin: 4px 0 0; }
+.ovs-narrow { max-width: 180px; }
+.ovs-sub {
+  margin: 16px 0 6px;
+  font-size: var(--fs-h3);
+}
+.ovs-section > .card__title { margin-bottom: 2px; }
+.ovs-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+.ovs-grid2 > .ovs-capacity { grid-column: 1 / -1; }
+
+/* Impieghi nella panoramica */
+.ovs-systems {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ovs-sys { border-left: 4px solid var(--c-border); }
+.ovs-sys--alarm { border-left-color: var(--c-danger); }
+.ovs-sys--todo { border-left-color: var(--c-blue); }
+.ovs-sys--attention { border-left-color: var(--c-warn); }
+.ovs-sys--ok { border-left-color: var(--c-teal); }
+.ovs-sys__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ovs-sys__name {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--c-text);
+  text-decoration: none;
+}
+.ovs-sys__name:hover { text-decoration: underline; }
+.ovs-sys__sentence { margin: 6px 0 0; font-size: var(--fs-lg); }
+.ovs-level {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c-surface-sunken);
+  color: var(--c-text-2);
+}
+.ovs-level--alarm { background: #FDECEA; color: var(--c-danger); }
+.ovs-level--attention { background: var(--c-warn-bg); color: var(--c-warn-text); }
+.ovs-level--todo { background: #E8F0FC; color: var(--c-blue-strong); }
+.ovs-level--ok { background: #E3F4F1; color: var(--c-success-text); }
+
+/* Punti decisionali */
+.ovs-points {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--c-divider);
+}
+.ovs-points > li { border-bottom: 1px solid var(--c-divider); }
+.ovs-points__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+a.ovs-points__link:hover .ovs-points__name { text-decoration: underline; color: var(--c-blue-strong); }
+.ovs-points__name { font-weight: 600; }
+.ovs-points__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+
+/* Segnali */
+.ovs-signals {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ovs-signal {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--c-warn);
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text-strong);
+  font-size: var(--fs-md);
+}
+.ovs-signal--alarm {
+  border-left-color: var(--c-danger);
+  background: #FDECEA;
+  color: #6E1510;
+}
+
+/* È operante? */
+.ovs-verdict {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--c-surface-muted);
+}
+.ovs-verdict.is-ok { background: #E3F4F1; color: var(--c-success-text); }
+.ovs-verdict.is-alarm { background: #FDECEA; color: #6E1510; }
+.ovs-big {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: flex-end;
+}
+.ovs-big { flex-direction: column; align-items: stretch; }
+/* UX-15: tempo mediano contro il minimo previsto; i valori sono scritti, la barra aiuta e basta */
+.ovs-time { display: grid; gap: 6px; max-width: 560px; }
+.ovs-time__label { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-md); }
+.ovs-time__bar { width: 100%; height: 14px; display: block; }
+.ovs-time__track { fill: var(--c-surface-muted); }
+.ovs-time__fill { fill: var(--c-teal); }
+.ovs-time.is-below .ovs-time__fill { fill: #B42318; }
+.ovs-time__mark { fill: var(--c-text); }
+/* UX-14: un blocco per mese, il mese senza dati a parte */
+.ovs-month { margin-top: 12px; }
+.ovs-month--missing { padding: 10px 12px; border: 1px dashed var(--c-border-strong); border-radius: var(--radius-md); }
+.ovs-month--missing .ovs-sub { margin-top: 0; }
+.ovs-big__num {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-teal-strong);
+}
+.ovs-big__of { font-size: var(--fs-lg); color: var(--c-text-2); }
+.ovs-big__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-md);
+}
+.ovs-early { margin: 10px 0 0; font-weight: 600; }
+/* sorv-0.2.2 (T-180): approvazione ferma, nessuna persona ammessa */
+.ovs-blocked { margin-top: 12px; }
+.ovs-blocked p { margin: 0 0 8px; }
+.ovs-blocked__list { margin: 0 0 10px; padding-left: 20px; }
+.ovs-blocked__list li { margin: 4px 0; }
+.ovs-blocked .ovs-step__actions { flex-wrap: wrap; }
+.ovs-anomaly {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--c-border-strong);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ovs-privacy { margin: 12px 0 0; }
+.ovs-result {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #E3F4F1;
+}
+.ovs-result.is-alarm { background: #FDECEA; }
+
+/* Come è definita */
+.ovs-dl {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+}
+.ovs-dl dt { font-weight: 600; color: var(--c-text-2); }
+.ovs-dl dd { margin: 0; }
+.ovs-people {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ovs-people > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ovs-assign__form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--c-surface-muted);
+}
+.ovs-conds { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ovs-conds__item { padding-left: 10px; border-left: 3px solid var(--c-border); }
+.ovs-conds__item.is-satisfied { border-left-color: var(--c-teal); }
+.ovs-conds__item.is-partial { border-left-color: var(--c-warn); }
+.ovs-conds__item.is-not_satisfied { border-left-color: var(--c-danger); }
+.ovs-history { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ovs-history > li { display: flex; flex-direction: column; gap: 1px; }
+
+/* Passi */
+.ovs-step { margin-top: 12px; }
+.ovs-step__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.ovs-proposal {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-navigator-border);
+  background: var(--grad-soft);
+}
+.ovs-proposal__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-navigator-label);
+  margin-bottom: 4px;
+}
+.ovs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.ovs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  cursor: pointer;
+}
+.ovs-card input { align-self: flex-start; }
+.ovs-card.is-on { border-color: var(--c-blue); background: var(--grad-soft); }
+.ovs-card.is-disabled { cursor: not-allowed; opacity: 0.6; }
+.ovs-card__title { font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ovs-card__text { font-size: var(--fs-md); color: var(--c-text-2); }
+.choice__pill.is-disabled { cursor: not-allowed; opacity: 0.6; }
+.ovs-tiers { padding: 12px; border: 1px solid var(--c-divider); border-radius: var(--radius-md); }
+.ovs-cond { padding: 12px 0; border-bottom: 1px solid var(--c-divider); display: grid; gap: 6px; }
+.ovs-capacity { margin: 4px 0 0; }
+.ovs-capacity.is-warn { color: var(--c-warn-text); font-weight: 600; }
+
+/* Scheda dell'impiego */
+.ovs-system { margin-top: 12px; }
+.ovs-system__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ovs-system__line { margin: 8px 0 0; }
+
+/* Righe «Da fare» aperte qui (pulsante con l'aspetto di una riga) */
+.ovs-rowbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .ovs-grid2,
+  .ovs-cards { grid-template-columns: 1fr; }
+  .ovs-dl { grid-template-columns: 1fr; gap: 2px; }
+  .ovs-dl dd { margin-bottom: 8px; }
+  .ovs-big__num { font-size: 32px; }
+}
+
+/* Policy interna (sorv-0.2.0): elenco degli impieghi scorrevole nella finestra */
+.ovs-policy-list {
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px 0;
+}
+.ovs-policy-list li + li {
+  margin-top: 4px;
+}

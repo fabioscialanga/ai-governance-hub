@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>SmartHub Assist — AI Governance Hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1D5FD0}a:hover{color:#174EA6}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F6F7F9; color: #101828; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<nav aria-label="Navigazione principale" style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #E3E6EC; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#0FA896"/><stop offset="1" stop-color="#1D5FD0"/></linearGradient></defs><rect x="1" y="1" width="24" height="24" rx="6" fill="url(#lg)"/><path d="M7 13h4m4 0h4M13 7v4m0 4v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2" fill="#fff"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">AI Governance Hub</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #5B6474; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Oggi</div>
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Dashboard</a>
+<a href="Attivita.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Le mie attività <span style="background: #101828; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px">6</span></a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #5B6474; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Portafoglio</div>
+<a href="Sistema.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); color: #174EA6; font-weight: 600; text-decoration: none">Sistemi AI</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Fornitori</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Persone e competenze</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #5B6474; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Presidio</div>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Rischio e conformità</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Controlli ed evidenze</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Incidenti</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Audit</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #5B6474; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Organizzazione</div>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Cultura e Shadow AI</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Report al board</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #101828; text-decoration: none">Documentazione</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; color: #5B6474"><a href="#">Sistemi AI</a> / SmartHub Assist</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.01em">SmartHub Assist</h1>
+<div style="color: #3A4252; margin-top: 4px; max-width: 640px">Assistente per la ricerca e la sintesi di informazioni aziendali da documenti interni, policy e procedure.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); color: #174EA6">In onboarding</span>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #FFF1E0; color: #9A3D06">Rischio medio</span>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #EDEFF3; color: #3A4252">AI Act: rischio limitato, da confermare</span>
+</div>
+</div>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 36px">
+<div><dt style="font-size: 12px; font-weight: 600; color: #5B6474">Sistema</dt><dd style="margin: 0; font-weight: 600">AI System 014</dd></div>
+<div><dt style="font-size: 12px; font-weight: 600; color: #5B6474">Owner</dt><dd style="margin: 0; font-weight: 600">Franco Serra</dd></div>
+<div><dt style="font-size: 12px; font-weight: 600; color: #5B6474">Fornitore</dt><dd style="margin: 0; font-weight: 600">Altavela AI</dd></div>
+<div><dt style="font-size: 12px; font-weight: 600; color: #5B6474">Tipologia</dt><dd style="margin: 0; font-weight: 600">AI generativa (LLM)</dd></div>
+<div><dt style="font-size: 12px; font-weight: 600; color: #5B6474">Utenti stimati</dt><dd style="margin: 0; font-weight: 600">circa 120</dd></div>
+</dl>
+</header>
+
+<section aria-label="Avanzamento del workflow di onboarding" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EC; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Onboarding · passo 5 di 8</h2>
+<span style="color: #9A3D06; font-weight: 600">Bloccato da 2 evidenze mancanti</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px">
+<li style="flex: 1 1 100px; border-top: 4px solid #1D5FD0; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">1 · Completato</div><div style="font-weight: 600">Bozza</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #1D5FD0; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">2 · Completato</div><div style="font-weight: 600">Censimento</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #1D5FD0; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">3 · Completato</div><div style="font-weight: 600">Classificazione</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #1D5FD0; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">4 · Completato</div><div style="font-weight: 600">Valutazione rischio</div></li>
+<li aria-current="step" style="flex: 1 1 100px; border-top: 4px solid #C2570C; padding-top: 8px"><div style="font-size: 12px; color: #9A3D06; font-weight: 600">5 · In corso</div><div style="font-weight: 600">Controlli ed evidenze</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #E3E6EC; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">6</div><div style="color: #5B6474">Pareri</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #E3E6EC; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">7</div><div style="color: #5B6474">Approvazione</div></li>
+<li style="flex: 1 1 100px; border-top: 4px solid #E3E6EC; padding-top: 8px"><div style="font-size: 12px; color: #5B6474">8</div><div style="color: #5B6474">Attivazione</div></li>
+</ol>
+</section>
+
+<div role="tablist" aria-label="Sezioni del sistema" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E3E6EC">
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Panoramica</button>
+<button type="button" role="tab" aria-selected="true" style="min-height: 44px; padding: 0 12px; border: none; border-bottom: 3px solid #1D5FD0; background: none; color: #174EA6; font: inherit; font-weight: 600; cursor: pointer">Catena di conformità</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Rischio</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Dati</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Fornitore</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Sorveglianza umana</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Monitoraggio</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Incidenti</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Documenti</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 12px; border: none; background: none; color: #3A4252; font: inherit; cursor: pointer">Registro modifiche</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<section style="flex: 3 1 560px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">6 requisiti applicabili</h2>
+<span style="color: #3A4252">3 catene complete · 1 in revisione · <strong style="color: #9A3D06">2 interrotte</strong></span>
+</div>
+
+<div style="overflow-x: auto">
+<div style="min-width: 860px; display: flex; flex-direction: column; gap: 10px">
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; font-size: 12px; font-weight: 600; color: #5B6474; text-transform: uppercase; letter-spacing: 0.04em">
+<div>Requisito</div><div>Controllo</div><div>Evidenza</div><div>Decisione</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">AI Act art. 50</div><div style="font-size: 13px; color: #3A4252">Trasparenza verso gli utenti</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Avviso "stai usando un'AI"</div><div style="font-size: 13px; color: #3A4252">Owner F. Serra</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Schermata interfaccia v2.1</div><div style="font-size: 13px; color: #3A4252">12 nov 2026 · valida</div></div>
+<div style="position: relative; box-sizing: border-box; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600; color: #174EA6">Approvato</div><div style="font-size: 13px; color: #3A4252">L. Conti · 14 nov 2026</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">GDPR art. 28</div><div style="font-size: 13px; color: #3A4252">Responsabile del trattamento</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Accordo sul trattamento dati</div><div style="font-size: 13px; color: #3A4252">Owner Procurement</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">DPA Altavela AI v1.0 firmato</div><div style="font-size: 13px; color: #3A4252">3 mar 2026 · valida</div></div>
+<div style="position: relative; box-sizing: border-box; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600; color: #174EA6">Approvato</div><div style="font-size: 13px; color: #3A4252">DPO · 10 mar 2026</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">Policy interna §6</div><div style="font-size: 13px; color: #3A4252">Monitoraggio della qualità</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Test mensile su domande campione</div><div style="font-size: 13px; color: #3A4252">Owner F. Serra</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Report test novembre 2026</div><div style="font-size: 13px; color: #3A4252">25 nov 2026 · valida</div></div>
+<div style="position: relative; box-sizing: border-box; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600; color: #174EA6">Approvato</div><div style="font-size: 13px; color: #3A4252">L. Conti · 27 nov 2026</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">AI Act art. 4</div><div style="font-size: 13px; color: #3A4252">Alfabetizzazione in materia di AI</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Percorso per gli utenti del sistema</div><div style="font-size: 13px; color: #3A4252">Owner HR / Learning</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Registro qualificazioni</div><div style="font-size: 13px; color: #3A4252">96 di 120 utenti verificati</div></div>
+<div style="position: relative; box-sizing: border-box; background: #EDEFF3; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600; color: #3A4252">In revisione</div><div style="font-size: 13px; color: #3A4252">Compliance · dal 26 nov</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">GDPR art. 35</div><div style="font-size: 13px; color: #3A4252">Valutazione d'impatto</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">DPIA prima dell'attivazione</div><div style="font-size: 13px; color: #3A4252">Owner F. Serra</div></div>
+<div style="position: relative; box-sizing: border-box; background: #FFF1E0; border: 1.5px dashed #C2570C; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; border-top: 2px dashed #C2570C"></div><div style="font-weight: 600; color: #6B2A04">Manca: DPIA non caricata</div><div style="font-size: 13px; color: #6B2A04">Scadenza 15 dic 2026</div></div>
+<div style="position: relative; box-sizing: border-box; border: 1.5px dashed #C9CFDA; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; border-top: 2px dashed #C9CFDA"></div><div style="font-weight: 600; color: #5B6474">Non decidibile</div><div style="font-size: 13px; color: #5B6474">Serve l'evidenza</div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: stretch">
+<div style="box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">Policy interna §4</div><div style="font-size: 13px; color: #3A4252">Sorveglianza umana</div></div>
+<div style="position: relative; box-sizing: border-box; background: #F6F7F9; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; height: 2px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></div><div style="font-weight: 600">Revisione a campione delle risposte</div><div style="font-size: 13px; color: #3A4252">Owner G. Moretti</div></div>
+<div style="position: relative; box-sizing: border-box; background: #FFF1E0; border: 1.5px dashed #C2570C; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; border-top: 2px dashed #C2570C"></div><div style="font-weight: 600; color: #6B2A04">Manca: registro degli interventi</div><div style="font-size: 13px; color: #6B2A04">Procedura definita, nessuna registrazione</div></div>
+<div style="position: relative; box-sizing: border-box; border: 1.5px dashed #C9CFDA; border-radius: 8px; padding: 10px 12px"><div aria-hidden="true" style="position: absolute; left: -24px; top: 50%; width: 20px; border-top: 2px dashed #C9CFDA"></div><div style="font-weight: 600; color: #5B6474">Non decidibile</div><div style="font-size: 13px; color: #5B6474">Serve l'evidenza</div></div>
+</div>
+
+</div>
+</div>
+
+<div style="font-size: 13px; color: #5B6474">Requisiti selezionati dalle regole di applicabilità v1.3 sul profilo del sistema, confermati da L. Conti il 5 novembre 2026.</div>
+</section>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Cosa blocca il passo 6</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #E3E6EC; padding-bottom: 12px">
+<div style="font-weight: 600">Caricare la DPIA</div>
+<div style="font-size: 13px; color: #5B6474">F. Serra · entro il 15 dic 2026</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 600">Collegare il registro degli interventi di sorveglianza</div>
+<div style="font-size: 13px; color: #5B6474">Nessun responsabile assegnato</div>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: none; border-radius: 8px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Assegna e crea azione</button>
+</section>
+
+<section style="box-sizing: border-box; background: linear-gradient(160deg, #EAF8F4, #EAF1FD); border: 1.5px dashed #4E93B8; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; color: #174EA6; text-transform: uppercase; letter-spacing: 0.04em">Proposta del Navigator · bozza</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">DPIA precompilata al 70%</h2>
+<p style="margin: 0; color: #3A4252">Finalità, categorie di dati e misure di sicurezza sono state estratte dai documenti esistenti. Restano da scrivere la valutazione di necessità e i rischi per gli interessati.</p>
+<div style="font-size: 13px; color: #3A4252">Fonti: DPA Altavela AI v1.0 · scheda sistema · policy di uso dell'AI v2.0</div>
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #1D5FD0; border-radius: 8px; background: #FFFFFF; color: #174EA6; font: inherit; font-weight: 600; cursor: pointer">Rivedi la bozza</button>
+<div style="font-size: 13px; color: #3A4252">Diventa evidenza solo dopo la tua revisione e l'approvazione del DPO.</div>
+</section>
+
+<section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #E3E6EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Ultime modifiche</h2>
+<div><div style="font-weight: 600">Report test novembre approvato</div><div style="font-size: 13px; color: #5B6474">L. Conti · 27 nov 2026</div></div>
+<div><div style="font-weight: 600">Qualificazioni inviate in revisione</div><div style="font-size: 13px; color: #5B6474">HR / Learning · 26 nov 2026</div></div>
+<div><div style="font-weight: 600">Valutazione del rischio v1.2 firmata</div><div style="font-size: 13px; color: #5B6474">F. Serra · 14 nov 2026</div></div>
+<a href="#" style="font-weight: 600">Apri il registro completo</a>
+</section>
+
+</aside>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

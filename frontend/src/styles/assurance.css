@@ -1,0 +1,244 @@
+/* MVP 2 · Presidio Verifiche indipendenti. Solo token di tokens.css; riusa inc-*, ovs-*, choice, collapsible, ven-table. */
+
+.aud-tight { margin: 4px 0 0; }
+.aud-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aud-warn-text { color: var(--c-warn-text); }
+.aud-ok { color: var(--c-success-text); }
+
+/* Copertura: barra (verificati, poi possibili) e numeri sempre con il divario */
+.aud-coverage { margin: 12px 0; }
+.aud-coverage__bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--c-track);
+  overflow: hidden;
+}
+.aud-coverage__done { background: var(--c-teal); }
+.aud-coverage__plan { background: var(--c-progress-idle); }
+.aud-coverage__facts {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: var(--fs-md);
+  color: var(--c-text-2);
+}
+.aud-coverage__facts strong { color: var(--c-text); }
+.aud-gap,
+.aud-gap strong { color: var(--c-warn-text); }
+
+.aud-approval {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--c-surface-muted);
+}
+
+/* Giornate disponibili */
+.aud-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px)) auto;
+  justify-content: start;
+  gap: 8px 12px;
+  align-items: end;
+  margin-top: 8px;
+}
+.aud-resources .field { margin: 0; }
+.aud-resources > .btn { justify-self: start; }
+.aud-resources > .notice,
+.aud-resources__hint { grid-column: 1 / -1; margin: 0; }
+
+/* Righe del piano */
+.aud-items {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.aud-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(160px, 220px);
+  gap: 10px 14px;
+  padding: 12px;
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+.aud-item.is-ok { border-left-color: var(--c-teal); }
+.aud-item.is-gap { border-left-color: var(--c-warn); }
+.aud-item__rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--c-surface-sunken);
+  color: var(--c-text-2);
+}
+.aud-item__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-weight: 600;
+}
+.aud-item__why { margin: 4px 0 0; color: var(--c-text-2); }
+.aud-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.aud-item__state { font-weight: 600; font-size: var(--fs-md); }
+.aud-item__state.is-ok { color: var(--c-success-text); }
+.aud-item__state.is-gap { color: var(--c-warn-text); }
+.aud-items__divider {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 2px dashed var(--c-warn-strong);
+  color: var(--c-warn-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* Criteri */
+.aud-crit-list {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.aud-crit {
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+}
+.aud-crit__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.aud-crit__head .link-btn { margin-left: auto; }
+.aud-crit textarea { margin-top: 6px; }
+.aud-crit__ev { margin-top: 6px; font-size: var(--fs-sm); }
+.aud-crit.is-editing { border-color: var(--c-teal); box-shadow: 0 0 0 2px rgba(10, 122, 110, 0.12); }
+.aud-crit .field { margin-top: 8px; }
+.aud-crit__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
+.aud-criteria-edit .aud-crit .aud-tight + .aud-tight { margin-top: 2px; }
+.aud-outcome {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--c-surface-sunken);
+}
+.aud-outcome--met { color: var(--c-success-text); background: #DDF3EE; }
+.aud-outcome--not_met { color: var(--c-warn-text); background: var(--c-warn-bg); }
+
+.aud-check {
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #DDF3EE;
+  color: var(--c-success-text);
+}
+.aud-context {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--c-surface-muted);
+  font-size: var(--fs-md);
+}
+
+/* Indipendenza: che cosa la piattaforma controlla da sola e che cosa no (audit-0.2.0, V.15) */
+.aud-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.aud-sources__col {
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-teal);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+}
+.aud-sources__col.is-declared { border-left-color: var(--c-warn); }
+.aud-sources__title { margin: 0 0 4px; font-size: var(--fs-md); }
+.aud-sources__list { margin: 4px 0 0; padding-left: 18px; }
+.aud-sources__list li { margin: 2px 0; }
+.aud-sources.is-compact { margin-top: 8px; }
+.aud-recurrent { margin-left: 4px; }
+
+/* Squadra, campione, caricamenti */
+.aud-team .ovs-people { margin-bottom: 8px; }
+.aud-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.aud-inline .field__label { margin: 0; }
+.aud-inline .select { max-width: 260px; }
+.aud-conflict { margin-top: 8px; }
+.aud-sample__table td { vertical-align: middle; }
+.aud-num { max-width: 80px; }
+.aud-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.aud-checks--col { flex-direction: column; }
+.aud-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.aud-upload {
+  display: grid;
+  gap: 8px;
+  align-items: end;
+}
+.aud-upload .field { margin: 0; }
+.aud-upload > .btn { justify-self: start; }
+.aud-field-tools { margin-top: 8px; }
+
+/* Rilievi in bozza */
+.aud-findings {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.aud-finding {
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-warn);
+  border-radius: var(--radius-sm);
+}
+.aud-finding__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+@media (max-width: 720px) {
+  .aud-item { grid-template-columns: 28px minmax(0, 1fr); }
+  .aud-item__side { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .aud-resources { grid-template-columns: 1fr 1fr; }
+  .aud-resources > .btn { grid-column: 1 / -1; justify-self: start; }
+  .aud-sample__table th,
+  .aud-sample__table td { padding: 6px 4px; }
+}

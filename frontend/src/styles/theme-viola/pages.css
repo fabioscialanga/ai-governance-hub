@@ -1,0 +1,202 @@
+/* Nuovo aspetto «viola» (M21): schemi comuni delle pagine — intestazione (titolo, sottotitolo), schede bianche con la
+   pillola di stato, schede di sezione, filtri, tabelle, elenchi a sinistra con dettaglio a destra (tavole p20–p102). */
+
+/* Intestazione di pagina: titolo e sottotitolo sul fondo, senza riquadro (le schede bianche vengono sotto) */
+[data-theme='viola'] .sh,
+[data-theme='viola'] .sh--warn,
+[data-theme='viola'] .sh--done {
+  padding: 4px 0 6px;
+  background: none;
+  border-radius: 0;
+}
+[data-theme='viola'] .sh__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.02em;
+  color: var(--v-text);
+}
+[data-theme='viola'] .sh__status {
+  color: #3C3A5C;
+  font-size: 17px;
+}
+[data-theme='viola'] .sh__badge {
+  padding: 5px 14px;
+  background: var(--v-select);
+  color: var(--v-action-strong);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: var(--fs-sm);
+}
+[data-theme='viola'] .sh__badge--warn {
+  background: var(--v-attention);
+  color: var(--v-attention-text);
+}
+[data-theme='viola'] .sh__badge--specific {
+  background: var(--v-action);
+  color: #fff;
+}
+[data-theme='viola'] .sh__actor--you {
+  color: var(--v-action-strong);
+}
+[data-theme='viola'] .sh__actor--you .sh__actor-dot {
+  background: var(--v-action);
+  box-shadow: 0 0 0 4px rgba(98, 41, 207, 0.18);
+}
+[data-theme='viola'] .sh__step {
+  background: #fff;
+}
+[data-theme='viola'] .sh__step--current {
+  box-shadow: 0 0 0 2px var(--v-action);
+}
+[data-theme='viola'] .sh__step--current .sh__step-n {
+  background: var(--v-action);
+  border-color: var(--v-action);
+  color: #fff;
+}
+/* la scheda della Dashboard classica (dash-todo) contiene un'intestazione: lì il riquadro lilla resta */
+[data-theme='viola'] .dash-todo .sh {
+  padding: 22px 26px 20px;
+  border-radius: var(--radius-2xl);
+  background: var(--v-select);
+}
+
+/* Filtri a pulsanti: pillole, quella scelta viola pieno */
+[data-theme='viola'] .segmented__btn {
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--v-text);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+}
+[data-theme='viola'] .segmented__btn[aria-pressed='true'] {
+  background: var(--v-action);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Linguette delle sezioni (scheda impiego e simili) */
+[data-theme='viola'] .tabs {
+  gap: 6px;
+  border-bottom: 0;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  align-self: flex-start;
+}
+[data-theme='viola'] .tab {
+  border: 0;
+  border-radius: 999px;
+  color: var(--v-text);
+  font-weight: 600;
+}
+[data-theme='viola'] .tab[aria-selected='true'] {
+  background: var(--v-action);
+  color: #fff;
+}
+[data-theme='viola'] .tab:hover:not([aria-selected='true']) {
+  background: var(--v-select);
+}
+
+/* Elenco a sinistra, dettaglio a destra (Le mie attività, tavole p20–p21) */
+[data-theme='viola'] .task-card {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+}
+[data-theme='viola'] .task-card:hover {
+  box-shadow: inset 0 0 0 1px var(--v-select-strong), var(--shadow-card);
+}
+[data-theme='viola'] .task-card.is-current {
+  background: var(--v-select);
+  box-shadow: inset 0 0 0 2px var(--v-action);
+}
+
+/* Tabelle: righe ariose, intestazione sobria su lilla */
+[data-theme='viola'] .table thead th {
+  background: #F6F3FF;
+  color: #4B4870;
+  letter-spacing: 0.02em;
+}
+[data-theme='viola'] .table thead th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+[data-theme='viola'] .table thead th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+[data-theme='viola'] .table th,
+[data-theme='viola'] .table td {
+  border-top-color: var(--v-line);
+}
+[data-theme='viola'] .table tbody tr:hover {
+  background: #FAF8FF;
+}
+
+/* Pillole di stato già presenti nelle pagine */
+[data-theme='viola'] .status-pill {
+  border-radius: 999px;
+}
+
+/* Riquadri «ripiegati» (Mostra di più) */
+[data-theme='viola'] details > summary {
+  color: var(--v-action-strong);
+}
+
+/* Avvisi in pagina: colori del sistema nuovo */
+[data-theme='viola'] .notice {
+  border: 0;
+  background: var(--v-select);
+  color: var(--v-text);
+}
+[data-theme='viola'] .notice--warn {
+  background: var(--v-attention);
+  color: #3D2A00;
+}
+
+/* Pagine non disponibili (tavole p100–p102): riquadro lilla con Leo e Sofi e una sola azione */
+.v-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 32px 40px;
+  border-radius: var(--radius-2xl, 20px);
+  background: var(--v-select, #EFE9FF);
+}
+.v-empty__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.coming.coming--viola {
+  max-width: none;
+}
+.v-empty__lead {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 26px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--v-text, #191831);
+}
+.v-empty__pill {
+  background: #fff;
+  color: var(--v-action-strong, #4A1CA6);
+}
+.v-empty__art {
+  width: min(360px, 40%);
+}
+@media (max-width: 799px) {
+  .v-empty {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 22px 20px;
+  }
+  .v-empty__art {
+    width: 200px;
+    align-self: center;
+  }
+}

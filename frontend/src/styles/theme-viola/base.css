@@ -1,0 +1,159 @@
+/* Nuovo aspetto «viola» (M21): componenti di base — testo, pulsanti, schede, pillole, campi, finestre. */
+
+[data-theme='viola'] body {
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+[data-theme='viola'] h1,
+[data-theme='viola'] h2,
+[data-theme='viola'] h3 {
+  letter-spacing: -0.015em;
+}
+[data-theme='viola'] .page-title,
+[data-theme='viola'] h1 {
+  font-weight: 700;
+}
+[data-theme='viola'] :focus-visible {
+  outline: 3px solid var(--v-action-strong);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+/* I collegamenti prendono il viola dai gettoni (--c-blue): nessuna regola su «a» qui,
+   altrimenti vincerebbe sui pulsanti-collegamento con il testo bianco. */
+
+/* Pulsanti: uno pieno viola (azione primaria), gli altri lilla con testo viola */
+[data-theme='viola'] .btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--v-select);
+  color: var(--v-action-strong);
+}
+[data-theme='viola'] .btn:hover {
+  background: var(--v-select-strong);
+  color: var(--v-action-strong);
+}
+[data-theme='viola'] .btn--primary,
+[data-theme='viola'] .btn--primary:hover {
+  background: var(--v-action);
+  color: #fff;
+}
+[data-theme='viola'] .btn--primary:hover {
+  background: var(--v-action-hover);
+}
+[data-theme='viola'] .btn--cta {
+  border-radius: var(--radius-md);
+}
+[data-theme='viola'] .btn--outline-blue {
+  border-color: var(--v-action);
+  background: #fff;
+}
+[data-theme='viola'] .btn--danger-text {
+  background: #fff;
+  border-color: var(--c-border-strong);
+  color: var(--c-danger);
+}
+[data-theme='viola'] .btn[aria-disabled='true'],
+[data-theme='viola'] .btn:disabled {
+  border-color: transparent;
+  background: #ECEAF2;
+  color: #5D5A7A;
+}
+[data-theme='viola'] .link-btn {
+  color: var(--v-action);
+}
+
+/* Schede: bianche, angoli ampi, nessun bordo pesante */
+[data-theme='viola'] .card {
+  border: 0;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Pillole per gli stati (sempre con l'etichetta, mai solo colore) */
+[data-theme='viola'] .badge {
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: var(--v-select);
+  color: var(--v-action-strong);
+}
+[data-theme='viola'] .badge--warn,
+[data-theme='viola'] .badge--high {
+  background: var(--v-attention);
+  color: var(--v-attention-text);
+}
+[data-theme='viola'] .badge--count {
+  background: var(--v-action);
+  color: #fff;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill--lilac {
+  background: var(--v-select, #EFE9FF);
+  color: var(--v-action-strong, #4A1CA6);
+}
+.pill--yellow {
+  background: var(--v-attention, #FFF1CA);
+  color: var(--v-attention-text, #6B4A00);
+}
+.pill--green {
+  background: var(--v-confirm, #E0F7F0);
+  color: var(--v-confirm-text, #0B6247);
+}
+
+/* Campi: fondo appena lilla, bordo visibile (contrasto 3:1 sul bianco) */
+[data-theme='viola'] .input,
+[data-theme='viola'] .select,
+[data-theme='viola'] .textarea {
+  border: 1px solid var(--c-border-control);
+  border-radius: var(--radius-md);
+  background: #FCFBFF;
+}
+[data-theme='viola'] .field__label {
+  font-weight: 600;
+}
+
+/* Finestre */
+[data-theme='viola'] .dialog-backdrop {
+  background: rgba(25, 24, 49, 0.42);
+}
+[data-theme='viola'] .dialog {
+  border-radius: var(--radius-hero);
+  padding: 28px;
+}
+
+/* Avvisi in pagina */
+[data-theme='viola'] .notice {
+  border-radius: var(--radius-md);
+}
+
+/* Animazioni ferme: per scelta (menu «⋯») o per impostazione del sistema */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='viola'] *,
+  [data-theme='viola'] *::before,
+  [data-theme='viola'] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leo e Sofi */
+.leo-sofi {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}

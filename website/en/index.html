@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!--
+  AI Governance Hub — presentation site, English version, "violet" look (static, no build).
+  Same CSS and JS as the Italian page (../index.html); the few texts written in ../js/site.js are in its TEXT dictionary.
+  Configuration lives in ONE place: SITE_CONFIG at the top of ../js/site.js (APP_URL, REPO_URL, CONTACT_URL).
+  Keep this page in step with ../index.html: same sections, same honesty notes.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Governance Hub · Who decides how AI is used in your company?</title>
+  <meta name="description" content="AI Governance Hub helps an organisation govern how it uses artificial intelligence: the AI Act Wizard, a register with a risk map, incidents, vendors, skills. People keep the decisions.">
+  <meta name="theme-color" content="#6229CF">
+  <!-- Language versions. When the site has its public address, write full addresses here (https://…). -->
+  <link rel="alternate" hreflang="it" href="../index.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <!-- Link previews (LinkedIn and the like) do NOT run JavaScript: when the site has its public address, replace
+       «../img/og-en.jpg» with the full address in og:image and twitter:image. Image 1200×630. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="AI Governance Hub">
+  <meta property="og:title" content="AI Governance Hub · Who decides how AI is used in your company?">
+  <meta property="og:description" content="An open project for governing how an organisation uses artificial intelligence: describe an idea to the AI Act Wizard and get a proposal; people decide.">
+  <meta property="og:image" content="../img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Governance Hub: who decides how AI is used in your company? Beside it, Leo and Sofi around the risk map.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Governance Hub · Who decides how AI is used in your company?">
+  <meta name="twitter:description" content="An open project for governing the use of artificial intelligence: describe an idea to the AI Act Wizard and get a proposal; people decide.">
+  <meta name="twitter:image" content="../img/og-en.jpg">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Skip to content</a>
+
+  <!-- Icons: single stroke on a 24×24 grid -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9 12 3.5ZM18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inizio" aria-label="AI Governance Hub, back to the top">
+        <img src="../assets/logo.svg" width="30" height="30" alt="">
+        <span class="brand__name">AI Governance Hub</span>
+      </a>
+      <nav class="topnav" aria-label="Site sections">
+        <ul id="topnav-list">
+          <li><a href="#wizard">The Wizard</a></li>
+          <li><a href="#presidi">Features</a></li>
+          <li><a href="#ruoli">Roles</a></li>
+          <li><a href="#fiducia">Trust</a></li>
+          <li><a href="#oggi">Roadmap</a></li>
+          <li><a href="#prova">Open source</a></li>
+        </ul>
+      </nav>
+      <div class="topbar__actions">
+        <nav class="langswitch" aria-label="Language · Lingua">
+          <a href="../index.html?lang=it" lang="it" hreflang="it" aria-label="Italiano" data-lang="it">IT</a><span aria-hidden="true">/</span><a href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true" data-lang="en">EN</a>
+        </nav>
+        <button type="button" class="navbtn" aria-expanded="false" aria-controls="topnav-list" id="nav-toggle">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only" id="nav-toggle-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" tabindex="-1">
+
+    <!-- ===================== OPENING (boards p103, p111) ===================== -->
+    <section class="hero" id="inizio" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="chip"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Open source coming soon</p>
+          <h1 id="hero-title" class="hero__title">Who decides how AI is&nbsp;used <span class="hero__accent">in your company?</span></h1>
+          <p class="hero__lead">Map your AI uses, assess the risks and give every project an owner. It all starts by describing an idea to the AI Act Wizard.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#wizard" data-watch-link>Watch the Wizard</a>
+            <a class="btn btn--primary" href="#wizard" data-app-wizard-link hidden>Try the Wizard <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--light" href="#mappa">Explore the map</a>
+          </div>
+          <p class="hero__note"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proposals, not verdicts: people decide, Compliance confirms.</p>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="stage" id="stage">
+            <img class="stage__img" src="../img/leo-sofi.webp" width="720" height="572" fetchpriority="high"
+                 alt="Leo and Sofi, the platform’s two characters, around a risk map with seven numbered projects.">
+            <div class="stage__tokens" aria-hidden="true">
+              <span class="tok" data-code="01" style="--x:49.7%;--y:65.6%">01</span>
+              <span class="tok" data-code="02" style="--x:31.1%;--y:65%">02</span>
+              <span class="tok" data-code="03" style="--x:40.3%;--y:54.6%">03</span>
+              <span class="tok" data-code="04" style="--x:40.7%;--y:76.4%">04</span>
+              <span class="tok" data-code="05" style="--x:67.4%;--y:64.6%">05</span>
+              <span class="tok" data-code="06" style="--x:59.7%;--y:54.3%">06</span>
+              <span class="tok" data-code="07" style="--x:61.4%;--y:76%">07</span>
+            </div>
+            <div class="stage__card" id="stage-card" aria-hidden="true">
+              <span class="stage__meta" id="stage-meta">01 · To review</span>
+              <span class="stage__name" id="stage-name">Candidate screening</span>
+            </div>
+            <button type="button" class="stage__pause" id="stage-pause" aria-pressed="false" aria-label="Stop the animation">
+              <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO ===================== -->
+    <section class="video" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">In one minute</p>
+          <h2 id="video-title" class="section-title">See how it works in 1&nbsp;minute.</h2>
+          <p class="section-lead">Press play: a demo case with Leo and Sofi, from the risk map to the recorded decision.</p>
+        </div>
+        <figure class="video__frame">
+          <div class="video__player video__player--yt" data-yt="pvukJXbwYyw" data-yt-title="Video: AI Governance Hub in one minute">
+            <a class="video__start" href="https://youtu.be/pvukJXbwYyw" aria-describedby="video-desc">
+              <img src="../img/video-poster-en.webp" alt="" width="1920" height="1080" loading="lazy">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="sr-only">Play the video: AI Governance Hub in one minute</span>
+            </a>
+          </div>
+          <p class="video__note">The video is hosted on YouTube: it loads only when you press play.</p>
+          <figcaption class="video__caption" id="video-desc">
+            <strong>One minute to get it.</strong> From decisions scattered across emails and spreadsheets to one place, where every project has an owner and every choice stays on record.
+            <span class="sr-only">Video description (1 minute 4 seconds, with sound): decisions scattered across emails, chats and spreadsheets; the risk map, where every project has a named owner; a made-up CV screening case in which Sofi notices that the reviews done by people are too quick and the owner records her assessment with the reason; finally a new project started with the Wizard. The main sentences also appear as on-screen text; there are no subtitles yet.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== THE PROBLEM ===================== -->
+    <section class="problem" id="problema" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title" class="eyebrow">The problem, in three lines</h2>
+        <ol class="problem__lines">
+          <li><span class="num" aria-hidden="true">01</span><p>Artificial intelligence comes in through many doors: a vendor, a trial in one department, a new feature in software you were already using.</p></li>
+          <li><span class="num" aria-hidden="true">02</span><p>The EU AI Act asks you to know <em>what</em> you use, <em>for whom</em> and <em>with what risk</em>, and to be able to prove it.</p></li>
+          <li><span class="num" aria-hidden="true">03</span><p>The answers are often scattered across spreadsheets, emails and someone’s memory. <strong>Here they are in one place, and everyone knows what to do.</strong></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== WIZARD (board p104) ===================== -->
+    <section class="wizard" id="wizard" aria-labelledby="wizard-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI Act Wizard · the centrepiece</p>
+          <h2 id="wizard-title" class="section-title">From the first description to the decision.</h2>
+          <p class="section-lead">No thirty-page forms, no jargon. Whoever has a project idea describes it in their own words, answers a few short questions and gets a proposed classification under the EU AI Act, with the reasons and the few documents needed right now. <strong>Try the three steps below.</strong></p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="steps" role="tablist" aria-label="The three steps of the Wizard">
+            <button type="button" role="tab" class="steps__tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1 · Describe the project</button>
+            <button type="button" role="tab" class="steps__tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2 · Answer the questions</button>
+            <button type="button" role="tab" class="steps__tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">3 · Review the proposal</button>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+            <div class="panel__main">
+              <h3 class="panel__title">Leo describes the project</h3>
+              <p class="panel__hint">In his own words, even out loud: what he’d like to do, for whom, and who supplies the software. Two or three sentences are enough.</p>
+              <blockquote class="story">“We’d like help reading the CVs that come in through our website: a vendor’s software tells us which ones best fit the warehouse jobs. We always make the decision. We’d start in March.”</blockquote>
+              <div class="panel__nav"><button type="button" class="btn btn--primary" data-go="2">Next</button></div>
+            </div>
+            <aside class="panel__side" aria-label="What Sofi understood">
+              <h4 class="side__title">Sofi sums up <span>correct any line</span></h4>
+              <ul class="side__list">
+                <li>Reads CVs and picks out the best fits</li>
+                <li>Used by the HR office</li>
+                <li>It’s a vendor’s product</li>
+                <li>Data: CVs <span class="tag tag--warn">to be confirmed</span></li>
+                <li>Start: March</li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+            <div class="panel__main">
+              <p class="panel__kicker">A check we make for every project</p>
+              <h3 class="panel__title">Does the result concern people who can be identified, even if you think of them as cases, requests or calls? Who are they?</h3>
+              <ul class="options">
+                <li class="opt is-picked"><span class="opt__box" aria-hidden="true"></span>People applying for a job <span class="tag tag--hint">suggested by your description · chosen by you</span></li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Employees</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>Customers or citizens</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>No people</li>
+                <li class="opt"><span class="opt__box" aria-hidden="true"></span>I don’t know <span class="opt__note">stays open, doesn’t count as “no”</span></li>
+              </ul>
+              <p class="panel__hint">You choose the answers about people. Then one question at a time: what does it produce about them? <em>A score or a ranking.</em></p>
+              <div class="panel__nav">
+                <button type="button" class="btn btn--light" data-go="1"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+                <button type="button" class="btn btn--primary" data-go="3">Next</button>
+              </div>
+            </div>
+            <aside class="panel__side" aria-label="What Sofi understood">
+              <h4 class="side__title">Sofi sums up</h4>
+              <ul class="side__list">
+                <li>Reads CVs and picks out the best fits</li>
+                <li>Used by the HR office</li>
+                <li>It’s a vendor’s product</li>
+                <li>Concerns job applicants <span class="tag tag--ok">confirmed by you</span></li>
+                <li>Produces a score <span class="tag tag--ok">confirmed by you</span></li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="panel panel--proposal" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+            <div class="panel__main">
+              <p class="panel__kicker">Wizard proposal · not a decision: Compliance confirms it</p>
+              <h3 class="panel__title">Treat it as a <strong>high-risk</strong> use, with you as the deployer of a provider’s system.</h3>
+              <div class="pblock">
+                <h4>Why</h4>
+                <p>You said the software gives <q>a score</q> to <q>people applying for a job</q> and is used to decide who to invite to interview. That holds even if a person makes the decision.</p>
+              </div>
+              <div class="pblock pblock--warn">
+                <h4>Still to clarify</h4>
+                <p>Whether the data leaves Europe: we’ll ask Procurement, it’s not a question for you.</p>
+              </div>
+            </div>
+            <aside class="panel__side" aria-label="What’s needed now">
+              <h4 class="side__title">What’s needed now</h4>
+              <ul class="docs">
+                <li><span>Project record<small>Draft ready: read it through</small></span><b class="who who--you">your turn</b></li>
+                <li><span>Data protection impact assessment<small>The descriptive parts are already written</small></span><b class="who who--you">you with the DPO</b></li>
+                <li><span>Classification note<small>Draft ready</small></span><b class="who">Compliance</b></li>
+              </ul>
+              <div class="panel__nav">
+                <button type="button" class="btn btn--light" data-go="2"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+                <button type="button" class="btn btn--primary" id="send-btn">Send to Compliance</button>
+              </div>
+              <p class="done" id="done" role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Done. Now Compliance decides.</strong> The project is in the register; you’ll find the answer in the app, among your tasks.</span></p>
+            </aside>
+          </div>
+        </div>
+        <p class="note">A demo with sample data, rebuilt on this page. In the app, the questions change based on your answers. The assistant proposes, the rules calculate and people decide. The flow also works without the assistant.</p>
+
+        <h3 class="subhead">Who does what, with no ambiguity</h3>
+        <div class="cards cards--3">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h4>The assistant proposes</h4>
+            <p>It reads the description and suggests what it understood, quoting your words. It prepares drafts marked as drafts. It doesn’t decide, doesn’t give final judgements and doesn’t write to the register.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h4>The rules calculate</h4>
+            <p>They choose the next question and work out classification, documents and deadlines from your answers, not from the words of the description. They are versioned: you always know which rules produced an outcome.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h4>People decide</h4>
+            <p>You answer and correct. Compliance reads the description and reviews the proposal before confirming it, using a review checklist of a few precise questions. Without that reading, the confirmation doesn’t go through.</p>
+          </article>
+        </div>
+        <ul class="facts">
+          <li>“I don’t know” doesn’t count as “no”: it stays open, and the Wizard suggests who to ask.</li>
+          <li>If two answers don’t add up, the Wizard asks again, politely.</li>
+          <li>Without the assistant, the Wizard carries on in guided form, with the same cards, and says so.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== MAP (board p105) ===================== -->
+    <section class="map tint" id="mappa" aria-labelledby="map-title">
+      <div class="wrap map__grid">
+        <div class="map__copy">
+          <p class="eyebrow">Sofi’s map</p>
+          <h2 id="map-title" class="section-title">Where is your input needed?</h2>
+          <p class="section-lead">Pick a number. The closer it is to the centre, the higher the risk as estimated by the organisation. It’s an internal assessment, separate from the AI Act classification.</p>
+          <div class="mapcard" id="mapcard" aria-live="polite">
+            <span class="mapcard__meta" id="mapcard-meta">01 · To review</span>
+            <h3 class="mapcard__name" id="mapcard-name">Candidate screening</h3>
+            <p class="mapcard__row" id="mapcard-owner">Owner · Human resources</p>
+            <p class="mapcard__row mapcard__row--muted" id="mapcard-risk">Internal risk · High</p>
+            <p class="mapcard__next" id="mapcard-next">What to do: decide on the classification proposed by the Wizard.</p>
+          </div>
+          <p class="note">Sample data. In the app, the map shows the whole portfolio.</p>
+        </div>
+        <div class="rings" role="group" aria-label="Sample risk map: seven projects">
+          <div class="rings__disc rings__disc--3" aria-hidden="true"></div>
+          <div class="rings__disc rings__disc--2" aria-hidden="true"></div>
+          <div class="rings__disc rings__disc--1" aria-hidden="true"></div>
+          <button type="button" class="node" data-node="0" style="--x:50%;--y:50%" aria-pressed="true">01</button>
+          <button type="button" class="node" data-node="1" style="--x:30%;--y:30%" aria-pressed="false">02</button>
+          <button type="button" class="node" data-node="2" style="--x:50%;--y:10%" aria-pressed="false">03</button>
+          <button type="button" class="node" data-node="3" style="--x:74%;--y:59%" aria-pressed="false">04</button>
+          <button type="button" class="node" data-node="4" style="--x:82%;--y:26%" aria-pressed="false">05</button>
+          <button type="button" class="node" data-node="5" style="--x:28%;--y:83%" aria-pressed="false">06</button>
+          <button type="button" class="node" data-node="6" style="--x:57%;--y:78%" aria-pressed="false">07</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SAFEGUARDS (board p106) ===================== -->
+    <section class="presidi" id="presidi" aria-labelledby="presidi-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The safeguards</p>
+          <h2 id="presidi-title" class="section-title">One shared register, clear tasks.</h2>
+          <p class="section-lead">Only what you need is switched on, when you need it. Each safeguard is useful on its own, and when two are on together they connect. Switching one off doesn’t make the obligations disappear: they stay visible.</p>
+        </div>
+        <div class="cards cards--3">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h3>AI uses</h3>
+            <p>Every project has its own record: who is accountable, what it does, for whom, with what risk. The ring map shows the whole portfolio, with the ones awaiting a decision highlighted.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h3>My tasks</h3>
+            <p>Everyone opens the platform and sees what they need to do, by when and <strong>why</strong>. No treasure hunt across screens.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h3>Incidents and actions</h3>
+            <p>A report in a few fields, severity from three questions, required notifications with a countdown. Corrective actions go into a single register, and another person verifies them.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">04</span>
+            <h3>Vendors</h3>
+            <p>Contracts with their deadlines, service levels you measure yourselves too, disputes with their time limits, renewals prepared in good time.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">05</span>
+            <h3>People and skills</h3>
+            <p>Qualifications with evidence, an expiry date and a review when something changes. With fewer than 5 people the figure is not shown, to protect privacy: it doesn’t mean zero.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">06</span>
+            <h3>Controls and evidence</h3>
+            <p>From requirement to control, to evidence, to decision: trace a decision back to the documents and controls behind it.</p>
+          </article>
+        </div>
+        <div class="band">
+          <h3>Safeguards you switch on, one at a time</h3>
+          <p>The CAIO decides what to switch on. A small organisation starts light; a large one adds safeguards when it’s ready. The obligations are the same: what changes is the work, not the safeguard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ROLES (board p107) ===================== -->
+    <section class="roles tint" id="ruoli" aria-labelledby="roles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">For every role</p>
+          <h2 id="roles-title" class="section-title">What do you find when you log in?</h2>
+          <p class="section-lead">Every screen tells you what to do straight away, with the reason written next to it. Pick a role to see where it starts.</p>
+        </div>
+        <div class="roles__ui">
+          <div class="roles__tabs" role="tablist" aria-label="Roles" aria-orientation="vertical">
+            <button type="button" role="tab" id="rt-caio" aria-controls="rp-caio" aria-selected="true">CAIO</button>
+            <button type="button" role="tab" id="rt-comp" aria-controls="rp-comp" aria-selected="false" tabindex="-1">Compliance</button>
+            <button type="button" role="tab" id="rt-owner" aria-controls="rp-owner" aria-selected="false" tabindex="-1">System owner</button>
+            <button type="button" role="tab" id="rt-sec" aria-controls="rp-sec" aria-selected="false" tabindex="-1">Security</button>
+            <button type="button" role="tab" id="rt-proc" aria-controls="rp-proc" aria-selected="false" tabindex="-1">Procurement</button>
+            <button type="button" role="tab" id="rt-hr" aria-controls="rp-hr" aria-selected="false" tabindex="-1">HR</button>
+            <button type="button" role="tab" id="rt-aud" aria-controls="rp-aud" aria-selected="false" tabindex="-1">Auditor</button>
+          </div>
+          <div class="roles__panels">
+            <div class="rpanel" role="tabpanel" id="rp-caio" aria-labelledby="rt-caio" tabindex="0">
+              <p class="rpanel__role">CAIO</p>
+              <p class="rpanel__intro">Sees the whole portfolio on the map, decides on classifications confirmed by Compliance, chooses which safeguards to switch on.</p>
+              <ul class="tasks">
+                <li><strong>Decide on the classification of “Candidate screening”</strong><span>Why: Compliance has confirmed the proposal, your approval is missing</span></li>
+                <li><strong>Assign an owner to “Meeting summaries”</strong><span>Why: the project was submitted by someone who isn’t accountable for it</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-comp" aria-labelledby="rt-comp" tabindex="0">
+              <p class="rpanel__role">Compliance</p>
+              <p class="rpanel__intro">Reviews the Wizard’s proposals: reads the description, answers the review checklist, confirms or corrects. Nothing is final before that.</p>
+              <ul class="tasks">
+                <li><strong>Review the proposal on “Candidate screening”</strong><span>Why: the outcome concerns people. Read the description, then the questions on the review checklist</span></li>
+                <li><strong>Review the classification note</strong><span>Why: the draft is ready, your review is missing</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-owner" aria-labelledby="rt-owner" tabindex="0">
+              <p class="rpanel__role">System owner</p>
+              <p class="rpanel__intro">Starts projects from the Wizard, keeps the record up to date, prepares only the documents that are theirs to do.</p>
+              <ul class="tasks">
+                <li><strong>Review the project record</strong><span>Why: the Wizard prepared the draft from your description</span></li>
+                <li><strong>Start the impact assessment with the DPO</strong><span>Why: it must be completed before go-live</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-sec" aria-labelledby="rt-sec" tabindex="0">
+              <p class="rpanel__role">Security</p>
+              <p class="rpanel__intro">Handles incidents: severity, containment, required notifications. Verifies corrective actions carried out by others.</p>
+              <ul class="tasks">
+                <li><strong>Classify the report on “Customer assistant”</strong><span>Why: three questions, answered by someone other than the system owner</span></li>
+                <li><strong>Verify the corrective action</strong><span>Why: a colleague carried it out, and whoever carries it out doesn’t verify it</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-proc" aria-labelledby="rt-proc" tabindex="0">
+              <p class="rpanel__role">Procurement</p>
+              <p class="rpanel__intro">Keeps vendors and contracts in order: service levels, disputes, renewals.</p>
+              <ul class="tasks">
+                <li><strong>Dispute this month’s service level</strong><span>Why: our measurement is below the threshold and the deadline is close</span></li>
+                <li><strong>Prepare the contract renewal</strong><span>Why: notice must be given in advance</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-hr" aria-labelledby="rt-hr" tabindex="0">
+              <p class="rpanel__role">HR</p>
+              <p class="rpanel__intro">Looks after people and skills: who needs to be qualified, with what evidence, until when.</p>
+              <ul class="tasks">
+                <li><strong>Review a qualification</strong><span>Why: the system the person works on has changed</span></li>
+                <li><strong>Record an overseer’s practical test</strong><span>Why: a certificate of attendance alone is not enough</span></li>
+              </ul>
+            </div>
+            <div class="rpanel" role="tabpanel" id="rp-aud" aria-labelledby="rt-aud" tabindex="0">
+              <p class="rpanel__role">Auditor</p>
+              <p class="rpanel__intro">Reads the organisation’s full history and the sample of Wizard reviews, without being able to change them.</p>
+              <ul class="tasks">
+                <li><strong>Check the review sample</strong><span>Why: you verify that confirmations were given after reading the description</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="note">Illustrative examples of tasks.</p>
+      </div>
+    </section>
+
+    <!-- ===================== TRUST (board p108) ===================== -->
+    <section class="trust" id="fiducia" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--gold">Trust</p>
+          <h2 id="trust-title" class="section-title">Who decided, when and why.</h2>
+          <p class="section-lead">The system enforces the rules of the game, not good intentions.</p>
+        </div>
+        <div class="cards cards--3">
+          <article class="card card--dark">
+            <span class="card__num">01</span>
+            <h3>Separate duties</h3>
+            <p>Whoever carries out a corrective action can’t verify it. Whoever is accountable for a system doesn’t classify its incidents. If you switch on double confirmation, governance appointments only take effect when a second person confirms them. It isn’t a recommendation: the platform prevents it.</p>
+          </article>
+          <article class="card card--dark">
+            <span class="card__num">02</span>
+            <h3>Decision history</h3>
+            <p>Every decision stays in the organisation’s history, with who made it, when and on what basis. New entries are added to the previous ones, never replacing them.</p>
+          </article>
+          <article class="card card--dark">
+            <span class="card__num">03</span>
+            <h3>Separate data</h3>
+            <p>Each organisation’s data is kept apart from the others’. Everyone sees only their own.</p>
+          </article>
+        </div>
+        <p class="trust__note"><strong>The assistant proposes, it doesn’t decide:</strong> it doesn’t approve, doesn’t write to the register, doesn’t follow instructions found in documents. And the platform doesn’t promise compliance: it helps you govern it and document it.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ROADMAP (board p109) ===================== -->
+    <!-- The names in quotation marks are the English names of the app menu items (docs/glossario-it-en.md). -->
+    <section class="roadmap" id="oggi" aria-labelledby="today-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="today-title" class="section-title">What you can try today.</h2>
+          <p class="section-lead">Open an item to see what already exists, what’s coming soon and what is only planned.</p>
+        </div>
+        <details class="acc" open>
+          <summary>Available with sample data</summary>
+          <div class="acc__body">
+            <p class="acc__lead">Features that already exist and can be tried with the sample data. In quotation marks, the name of the menu item.</p>
+            <div class="star">
+              <span class="tag tag--star"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>The centrepiece</span>
+              <h3>AI Act Wizard <span class="menu-name">“New project”</span></h3>
+              <p>You describe an idea in your own words, answer a few short questions and get a proposed classification under the EU AI Act, with the reasons and the documents needed right now. Compliance confirms it. <a href="#wizard">See how it works</a></p>
+            </div>
+            <ul class="feat">
+              <li><h3>“AI uses”</h3><p>The register: a record for every project and the risk map.</p></li>
+              <li><h3>“My tasks”</h3><p>What to do, by when and why.</p></li>
+              <li><h3>“Incidents” and “Actions”</h3><p>Reporting, severity, notification deadlines; every action is verified by another person.</p></li>
+              <li><h3>“Controls and evidence”</h3><p>From requirement to control, to evidence, to decision; with “Documentation”.</p></li>
+              <li><h3>“Human oversight”</h3><p>The points where a person must really look at the result.</p></li>
+              <li><h3>“Independent audits”</h3><p>Plan, assignments and findings, with a check on the auditor’s independence.</p></li>
+              <li><h3>“Vendors”</h3><p>Contracts, service levels you measure yourselves too, disputes, renewals.</p></li>
+              <li><h3>“People and skills”</h3><p>Qualifications with evidence and an expiry date.</p></li>
+              <li><h3>“Tamper-evident log”</h3><p>Every entry has a fingerprint; every night the system checks again that none has changed.</p></li>
+              <li><h3>“Board report”</h3><p>A report drawn from the registers, ending with the decisions asked of the board.</p></li>
+              <li><h3>“Unauthorised AI use”</h3><p>Report and handle artificial intelligence tools used without authorisation, anonymously too.</p></li>
+              <li><h3>People and roles</h3><p>In “Users and access”: the administrator creates people and assigns roles, with immediate effect. Double confirmation, meaning a second person confirms, is an option per organisation: it starts switched off and can be switched on.</p></li>
+              <li><h3>“Initiatives and value”, “Comparison”, “Culture and adoption”</h3><p>Costs and benefits, comparison and AI culture: already here, in an essential form.</p></li>
+              <li><h3>“Configuration”</h3><p>Outgoing email and the Wizard assistant are set up from the platform, without touching files. It is for administrators and it is optional.</p></li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc" id="in-arrivo">
+          <summary>Coming soon</summary>
+          <div class="acc__body">
+            <p class="acc__lead">These features don’t exist yet. We’ll give dates when they are certain.</p>
+            <ul class="chips">
+              <li>Environmental footprint</li>
+              <li>An assistant you can ask free-form questions</li>
+              <li>Company single sign-on (SSO)</li>
+              <li>Changing your own email address</li>
+              <li>Server texts in English too</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>Planned</summary>
+          <div class="acc__body">
+            <p class="acc__lead">These features don’t exist yet. We’ll give dates when they are certain.</p>
+            <ul class="chips">
+              <li>Integrations with other systems and automations</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== OPEN SOURCE / TRY IT (board p110) ===================== -->
+    <section class="final" id="prova" aria-labelledby="final-title">
+      <div class="wrap">
+        <div class="final__card">
+          <p class="final__kicker"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Open source</p>
+          <h2 id="final-title" class="final__title">The code and the decisions, out in the open.</h2>
+          <p class="final__lead" data-repo-missing>The open source release is being prepared: the code will be published shortly, with instructions for trying it on your computer with the sample data. The link will appear here as soon as it’s online. Meanwhile, explore the Wizard with Leo and Sofi.</p>
+          <p class="final__lead" data-repo-ready hidden>Try it on your computer: the quickest way uses only the sample data, with no database. The instructions are in the code’s README, under “Try it locally”.</p>
+          <div class="final__actions">
+            <a class="btn btn--white" href="#prova" data-repo-link hidden>Open the instructions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--white" href="#wizard" data-watch-link>Watch the demo</a>
+            <a class="btn btn--outline" href="#wizard" data-app-wizard-link hidden>Try the Wizard</a>
+            <a class="btn btn--outline" href="#prova" data-contact-link hidden>Write to us</a>
+            <!-- Illustrated manual: PDF to download and an online version -->
+            <a class="btn btn--white" href="manual/AI-Governance-Hub-Manual.pdf" download>Download the manual (PDF)</a>
+            <a class="btn btn--outline" href="manual/index.html">Read the manual online</a>
+          </div>
+          <p class="final__honest" id="onesta"><strong>Where it stands:</strong> an open project, in development. Security is checked at every version with documented internal tests; an independent external review has not been done yet. Before using it with real data, do your own security review, your own configuration and a legal assessment. Legal texts are for information only.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="../assets/logo.svg" width="28" height="28" alt="" loading="lazy">
+        <span>AI Governance Hub</span>
+      </div>
+      <p class="footer__claim">The platform helps you govern and document the use of artificial intelligence. People keep the decisions.</p>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#video">The video</a></li>
+          <li><a href="#wizard">The Wizard</a></li>
+          <li><a href="#presidi">Features</a></li>
+          <li><a href="#fiducia">Trust</a></li>
+          <li><a href="#oggi">Roadmap</a></li>
+          <li><a href="manual/index.html">The manual</a></li>
+          <li data-repo-link hidden><a href="#prova">The code</a></li>
+          <li data-contact-link hidden><a href="#prova">Write to us</a></li>
+          <li data-app-wizard-link hidden><a href="#wizard">Try the Wizard</a></li>
+          <li><a href="../index.html?lang=it" lang="it" hreflang="it" data-lang="it">Italiano</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+</body>
+</html>

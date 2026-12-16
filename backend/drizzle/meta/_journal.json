@@ -1,0 +1,482 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796083460282,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796083461700,
+      "tag": "0001_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796085496046,
+      "tag": "0002_sec67",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796087412576,
+      "tag": "0003_sec_t88",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796090473740,
+      "tag": "0004_wizard",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796093571278,
+      "tag": "0005_wizard_t94",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796096526739,
+      "tag": "0006_t99_latent",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796149275349,
+      "tag": "0007_mvp2_incidents",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796149283980,
+      "tag": "0008_mvp2_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796200000000,
+      "tag": "0009_wizard_ai",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796210000000,
+      "tag": "0010_wizard_ai_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796220000000,
+      "tag": "0011_wizard_ai_person",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796230000000,
+      "tag": "0012_mvp2_vendors",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796240000000,
+      "tag": "0013_mvp2_vendors_immutability",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796250000000,
+      "tag": "0014_mvp2_vendor_event_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796260000000,
+      "tag": "0015_auth_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796270000000,
+      "tag": "0016_security_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796280000000,
+      "tag": "0017_reauth_device_epoch",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796290000000,
+      "tag": "0018_mvp2_oversight",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796300000000,
+      "tag": "0019_oversight_t174_t175",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796310000000,
+      "tag": "0020_oversight_t180",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796320000000,
+      "tag": "0021_mvp2_assurance",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796330000000,
+      "tag": "0022_assurance_t183_t188",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796340000000,
+      "tag": "0023_t189_t191",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796350000000,
+      "tag": "0024_t192_t195",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796400000000,
+      "tag": "0025_policy_t196_t198",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796450000000,
+      "tag": "0026_t199_t200",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796460000000,
+      "tag": "0027_t201",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796470000000,
+      "tag": "0028_t202",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796480000000,
+      "tag": "0029_t206",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796490000000,
+      "tag": "0030_t207",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796500000000,
+      "tag": "0031_t208_chain",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796600000000,
+      "tag": "0032_t209",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796700000000,
+      "tag": "0033_wizard_closure",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796800000000,
+      "tag": "0034_system_short_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796900000000,
+      "tag": "0035_task_nudges",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797000000000,
+      "tag": "0036_users_invite_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1797100000000,
+      "tag": "0037_generated_texts",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0038_role_governance",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1797300000000,
+      "tag": "0039_account_origins",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797400000000,
+      "tag": "0041_board_report",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1797500000000,
+      "tag": "0042_shadow_ai",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0043_email_outbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797700000000,
+      "tag": "0044_chain_hash_agility",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797800000000,
+      "tag": "0045_initiatives",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797900000000,
+      "tag": "0046_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798000000000,
+      "tag": "0047_culture",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798100000000,
+      "tag": "0049_comparison",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798200000000,
+      "tag": "0050_demo_names_and_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798300000000,
+      "tag": "0051_giro21_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798400000000,
+      "tag": "0052_giro22_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798500000000,
+      "tag": "0053_giro23_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798600000000,
+      "tag": "0054_giro24_access_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798700000000,
+      "tag": "0055_giro25_credential_handover",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798800000000,
+      "tag": "0056_giro26_email_not_proof",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1798900000000,
+      "tag": "0057_giro27_split_handover",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1799000000000,
+      "tag": "0058_giro28_enable_two_person",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1799100000000,
+      "tag": "0059_giro29_strict_access_option",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1799200000000,
+      "tag": "0060_giro30_access_mode_db",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1799300000000,
+      "tag": "0061_giro31_access_mode_residuals",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1799400000000,
+      "tag": "0062_giro32_db_event_same_tx",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1799500000000,
+      "tag": "0063_giro33_admin_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1799600000000,
+      "tag": "0064_giro34_demo_person_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1799700000000,
+      "tag": "0065_giro35_search_path_temp",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1799800000000,
+      "tag": "0066_giro35_demo_person_texts",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1799900000000,
+      "tag": "0067_giro36_audit_session_user",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1800000000000,
+      "tag": "0068_giro37_mail_settings_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1800100000000,
+      "tag": "0069_giro38_mail_single_point",
+      "breakpoints": true
+    }
+  ]
+}

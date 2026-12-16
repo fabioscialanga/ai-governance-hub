@@ -1,0 +1,724 @@
+{
+ "published": [
+  {
+   "id": "f070ee44-8621-4b84-92e0-6c64538cb6be",
+   "code": "ESP-002",
+   "title": "Report mensile scritto per conto del gruppo",
+   "activity": "Dovevo raccogliere le esperienze del gruppo per il report mensile.",
+   "whatWasDone": "Ho scritto io il racconto sulla base di quello che mi hanno detto i colleghi.",
+   "outcome": "success",
+   "advice": "Meglio se ognuno racconta la propria esperienza: si capisce di più.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-11-12",
+   "authorName": null,
+   "countsInIndicator": false,
+   "author": "20000000-0000-4000-8000-000000000006"
+  },
+  {
+   "id": "7f830ab3-b938-4a9d-bda5-0f65221813f8",
+   "code": "ESP-020",
+   "title": "Bozza di procedura operativa",
+   "activity": "Dovevo scrivere la prima versione di una procedura di magazzino.",
+   "whatWasDone": "Ho descritto i passi a voce e ho chiesto una procedura numerata.",
+   "outcome": "success",
+   "advice": "La struttura è utile; i passi falli rivedere a chi lavora in magazzino.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-11-07",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000003"
+  },
+  {
+   "id": "c02ad7f6-ac6e-46c9-8a07-c213bbd6a7df",
+   "code": "ESP-023",
+   "title": "Riassunto delle email di un progetto",
+   "activity": "Dovevo recuperare le decisioni prese in un lungo scambio di email.",
+   "whatWasDone": "Ho incollato le email e lo strumento ha inventato una decisione mai presa.",
+   "outcome": "failure",
+   "advice": "Chiedi sempre da quale email viene ogni decisione e controllala.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-10-26",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000005"
+  },
+  {
+   "id": "b6b9c29a-cbd2-4360-9f7e-fd3cbea20207",
+   "code": "ESP-010",
+   "title": "Annuncio di lavoro più chiaro",
+   "activity": "Dovevo riscrivere un annuncio interno per una posizione tecnica.",
+   "whatWasDone": "Ho chiesto un testo più semplice e senza termini che escludono qualcuno.",
+   "outcome": "workaround",
+   "advice": "Lo strumento aiuta con il linguaggio; i requisiti li decide chi conosce il ruolo.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-10-21",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000004"
+  },
+  {
+   "id": "54a037f4-380a-4382-aa88-5211d12ea2ff",
+   "code": "ESP-024",
+   "title": "Risposte standard per la chat",
+   "activity": "Dovevo preparare risposte brevi per le domande più comuni in chat.",
+   "whatWasDone": "Ho fatto preparare le risposte e le ho fatte approvare dal mio responsabile.",
+   "outcome": "success",
+   "advice": "Fai approvare le risposte prima di usarle: diventano la voce dell’azienda.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-10-16",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000001"
+  },
+  {
+   "id": "a05c96e6-c580-432f-bfc2-408f2a648d36",
+   "code": "ESP-015",
+   "title": "Calcoli sbagliati in una tabella",
+   "activity": "Dovevo sommare i costi di un progetto da più fogli.",
+   "whatWasDone": "Ho chiesto allo strumento di fare le somme e ho riportato il totale.",
+   "outcome": "failure",
+   "advice": "Non usarlo per i calcoli: fai le somme nel foglio di calcolo.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-10-11",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000010"
+  },
+  {
+   "id": "79ef5506-1e7c-41dc-9390-f3590e4ccc6f",
+   "code": "ESP-006",
+   "title": "Controllo dei testi del sito",
+   "activity": "Dovevo rivedere i testi di alcune pagine informative.",
+   "whatWasDone": "Ho chiesto di trovare frasi poco chiare e ripetizioni.",
+   "outcome": "success",
+   "advice": "Utile per la chiarezza; sulle informazioni tecniche decide chi le conosce.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-10-06",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000009"
+  },
+  {
+   "id": "55c1d0f4-2ed9-4eca-8f18-d28ac5f1a6d2",
+   "code": "ESP-017",
+   "title": "Presentazione per la formazione",
+   "activity": "Dovevo preparare dieci slide per spiegare una procedura nuova.",
+   "whatWasDone": "Ho chiesto una scaletta e degli esempi pratici, poi ho fatto io le slide.",
+   "outcome": "success",
+   "advice": "La scaletta proposta era buona: gli esempi vanno presi dal vostro lavoro, non inventati.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-09-25",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000008"
+  },
+  {
+   "id": "a4d86655-89f8-429b-9454-24fdacd98d06",
+   "code": "ESP-004",
+   "title": "Riassunto di una norma tecnica",
+   "activity": "Dovevo capire i punti principali di una norma tecnica lunga.",
+   "whatWasDone": "Ho chiesto un riassunto e ho trovato un requisito descritto al contrario.",
+   "outcome": "failure",
+   "advice": "Per le norme usa il riassunto solo come indice e leggi i punti che ti servono.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-09-20",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000007"
+  },
+  {
+   "id": "fe63d3b4-0633-4064-bb85-a7bb9b02096e",
+   "code": "ESP-009",
+   "title": "Classificazione dei ticket interni",
+   "activity": "Dovevo smistare un arretrato di richieste di assistenza interna.",
+   "whatWasDone": "Ho chiesto una prima classificazione per argomento e l’ho corretta a mano.",
+   "outcome": "workaround",
+   "advice": "Va bene per un primo smistamento; le richieste urgenti riconoscile tu.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-09-15",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000006"
+  },
+  {
+   "id": "dfd54355-c4b0-4d91-8cad-500a7943a08d",
+   "code": "ESP-022",
+   "title": "Lettere ai fornitori in meno tempo",
+   "activity": "Dovevo chiedere a dieci fornitori lo stesso documento mancante.",
+   "whatWasDone": "Ho preparato una lettera tipo con lo strumento e l’ho personalizzata.",
+   "outcome": "success",
+   "advice": "Una lettera tipo ben fatta fa risparmiare tempo: controlla nomi e riferimenti uno per uno.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-09-10",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000003"
+  },
+  {
+   "id": "c542372f-54d9-4149-8ef0-86f616cbaf64",
+   "code": "ESP-007",
+   "title": "Codice di esempio che non funzionava",
+   "activity": "Dovevo scrivere uno script per spostare dei file tra due cartelle condivise.",
+   "whatWasDone": "Ho usato il codice proposto senza provarlo su una cartella di prova.",
+   "outcome": "failure",
+   "advice": "Prova sempre il codice su copie dei file: il mio ne avrebbe cancellati alcuni.",
+   "systemId": null,
+   "systemName": null,
+   "toolName": "Assistente di programmazione autorizzato",
+   "publishedOn": "2026-09-05",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000005"
+  },
+  {
+   "id": "60b509ef-ae44-4276-9ad0-e30117e74bb0",
+   "code": "ESP-008",
+   "title": "Sintesi di un questionario aperto",
+   "activity": "Dovevo riassumere le risposte libere di un sondaggio sui servizi interni.",
+   "whatWasDone": "Ho chiesto i temi principali, ma alcune risposte venivano attribuite al tema sbagliato.",
+   "outcome": "workaround",
+   "advice": "Chiedi i temi con tre esempi ciascuno e controlla gli esempi: così vedi gli errori.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-08-24",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000004"
+  },
+  {
+   "id": "2d70d62f-a792-4342-a5d8-c04f543a657e",
+   "code": "ESP-025",
+   "title": "Ricerca nella base di conoscenza",
+   "activity": "Dovevo trovare la procedura giusta per un caso raro di rimborso.",
+   "whatWasDone": "Ho fatto la domanda in parole semplici invece di cercare per parole chiave.",
+   "outcome": "success",
+   "advice": "Scrivi la domanda come la diresti a un collega: trova la procedura più in fretta.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-08-19",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000001"
+  },
+  {
+   "id": "677ed5f6-c4ce-4bfa-897a-a92ecda06a2c",
+   "code": "ESP-001",
+   "title": "Domande frequenti per il nuovo servizio",
+   "activity": "Dovevo preparare le domande frequenti per il lancio di un servizio.",
+   "whatWasDone": "Ho chiesto venti domande tipiche e ho scritto io le risposte.",
+   "outcome": "success",
+   "advice": "Lo strumento è utile per le domande, meno per le risposte: quelle scrivile tu.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-08-14",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000010"
+  },
+  {
+   "id": "3dcdac70-bf0e-4336-b521-3c621bc7c82d",
+   "code": "ESP-014",
+   "title": "Previsione di vendita da rivedere",
+   "activity": "Dovevo preparare la previsione del trimestre per una linea di prodotti nuova.",
+   "whatWasDone": "Ho usato il modello di previsione senza dati storici sufficienti.",
+   "outcome": "failure",
+   "advice": "Su prodotti nuovi la previsione non regge: usala solo dove ci sono almeno due anni di dati.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-08-09",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000009"
+  },
+  {
+   "id": "a6146406-63d0-4528-b1ce-57edfcef50dc",
+   "code": "ESP-011",
+   "title": "Bozza del verbale di riunione",
+   "activity": "Dovevo scrivere il verbale di una riunione di reparto di un’ora.",
+   "whatWasDone": "Ho dato gli appunti allo strumento e ho chiesto un verbale con decisioni e azioni.",
+   "outcome": "success",
+   "advice": "Togli dagli appunti i nomi prima di incollarli: il verbale si completa dopo.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-08-04",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000008"
+  },
+  {
+   "id": "158cd25b-21be-428f-ac92-4e4dfe15e252",
+   "code": "ESP-005",
+   "title": "Una tabella di confronto tra offerte",
+   "activity": "Dovevo confrontare tre offerte di manutenzione con voci diverse.",
+   "whatWasDone": "Ho chiesto di mettere le voci in una tabella comune e ho aggiunto io i costi mancanti.",
+   "outcome": "workaround",
+   "advice": "Lo strumento non capisce le voci scritte in modo diverso: uniformale prima tu.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-07-23",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000007"
+  },
+  {
+   "id": "9b3e7252-c235-4418-9b04-cb85bd335354",
+   "code": "ESP-019",
+   "title": "Traduzione troppo letterale",
+   "activity": "Dovevo tradurre una comunicazione per un gruppo di clienti all’estero.",
+   "whatWasDone": "Ho usato lo strumento autorizzato e ho mandato il testo così com’era.",
+   "outcome": "failure",
+   "advice": "Fai rileggere la traduzione a chi conosce la lingua: alcune frasi suonavano scortesi.",
+   "systemId": null,
+   "systemName": null,
+   "toolName": "Traduttore interno",
+   "publishedOn": "2026-07-18",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000006"
+  },
+  {
+   "id": "e06f1e75-712d-407a-9f65-84f1b4d9ef12",
+   "code": "ESP-021",
+   "title": "Scadenze estratte in pochi minuti",
+   "activity": "Dovevo trovare tutte le scadenze in un gruppo di documenti interni.",
+   "whatWasDone": "Ho chiesto l’elenco delle date con la pagina di provenienza e ho controllato le prime cinque.",
+   "outcome": "success",
+   "advice": "Chiedi sempre la pagina da cui viene ogni dato: il controllo diventa veloce.",
+   "systemId": "30000000-0000-4000-8000-000000000014",
+   "systemName": "SmartHub Assist",
+   "toolName": null,
+   "publishedOn": "2026-07-13",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000003"
+  },
+  {
+   "id": "ea2c8db9-bc42-4833-9934-d19b3dcbd80d",
+   "code": "ESP-013",
+   "title": "Il riassunto ha saltato una clausola",
+   "activity": "Dovevo preparare la sintesi di un contratto di fornitura per il mio responsabile.",
+   "whatWasDone": "Ho chiesto un riassunto del documento e l’ho girato quasi senza modifiche.",
+   "outcome": "failure",
+   "advice": "Confronta il riassunto con l’indice del documento: a me mancava la clausola sulle penali.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "publishedOn": "2026-07-08",
+   "authorName": "Sara Vitale",
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000005"
+  },
+  {
+   "id": "8e2a4d47-f28c-4917-b2ff-fe836c37dbc4",
+   "code": "ESP-012",
+   "title": "Risposte ai reclami più ordinate",
+   "activity": "Dovevo rispondere a una ventina di reclami simili sullo stesso ritardo di consegna.",
+   "whatWasDone": "Ho chiesto all’assistente una bozza per tipo di reclamo e l’ho adattata caso per caso.",
+   "outcome": "success",
+   "advice": "Rileggi sempre la bozza: il tono va bene, ma i dettagli della consegna li conosci solo tu.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "publishedOn": "2026-07-03",
+   "authorName": null,
+   "countsInIndicator": true,
+   "author": "20000000-0000-4000-8000-000000000004"
+  }
+ ],
+ "pending": [
+  {
+   "id": "ae65b4a8-99f8-40cc-b186-af7c754ad27c",
+   "code": "ESP-016",
+   "title": "Proposta commerciale riscritta",
+   "activity": "Dovevo migliorare una proposta per un cliente importante.",
+   "whatWasDone": "Ho incollato la proposta con il nome del cliente e ho chiesto un testo più convincente.",
+   "outcome": "success",
+   "advice": "Il testo era migliore, ma attenzione a cosa incolli.",
+   "systemId": "30000000-0000-4000-8000-000000000013",
+   "systemName": "Analisi Documenti",
+   "toolName": null,
+   "status": "returned",
+   "returnNote": "Contiene il nome di un cliente: toglilo e rinvia",
+   "submittedOn": "2026-11-24",
+   "writtenOnBehalf": false,
+   "authorVisible": false,
+   "author": "20000000-0000-4000-8000-000000000003",
+   "dueOn": null,
+   "checker": null
+  },
+  {
+   "id": "cb2598bc-aa3b-4988-889d-fff2b8b09163",
+   "code": "ESP-003",
+   "title": "Bozza di risposta a un fornitore",
+   "activity": "Dovevo rispondere a una richiesta di chiarimenti su un ordine.",
+   "whatWasDone": "Ho chiesto una bozza cortese e l’ho completata con i dati dell’ordine.",
+   "outcome": "success",
+   "advice": "Indica tu i dati dell’ordine: lo strumento non li conosce.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "status": "in_check",
+   "returnNote": null,
+   "submittedOn": "2026-11-27",
+   "writtenOnBehalf": false,
+   "authorVisible": false,
+   "author": "20000000-0000-4000-8000-000000000004",
+   "dueOn": "2026-12-07",
+   "checker": "20000000-0000-4000-8000-000000000002"
+  },
+  {
+   "id": "7ef183fa-f369-4f68-b258-2197942a7121",
+   "code": "ESP-018",
+   "title": "Elenco di controlli per un audit interno",
+   "activity": "Dovevo preparare la lista dei controlli da fare in un reparto.",
+   "whatWasDone": "Ho chiesto una lista e ho tolto i controlli che non ci riguardano.",
+   "outcome": "workaround",
+   "advice": "La lista è generica: adattala al reparto prima di usarla.",
+   "systemId": "30000000-0000-4000-8000-000000000012",
+   "systemName": "Supporto Clienti",
+   "toolName": null,
+   "status": "in_check",
+   "returnNote": null,
+   "submittedOn": "2026-11-27",
+   "writtenOnBehalf": false,
+   "authorVisible": false,
+   "author": "20000000-0000-4000-8000-000000000006",
+   "dueOn": "2026-12-07",
+   "checker": "20000000-0000-4000-8000-000000000002"
+  }
+ ],
+ "overview": {
+  "status": {
+   "headline": "I risultati del secondo semestre 2026 sono pronti: 238 risposte su 412 (58%). Mancano solo da pubblicare.",
+   "actor": "caio",
+   "nextAction": {
+    "label": "Pubblica i risultati",
+    "href": "/cultura#pubblica"
+   }
+  },
+  "period": "2026-S2",
+  "periodLabel": "secondo semestre 2026",
+  "surveyId": "90000000-0000-4000-8000-000000009622",
+  "surveyStatus": "imported",
+  "questionSetVersion": "domande-1.0",
+  "surveyImportEnabled": true,
+  "canPublish": true,
+  "canUpload": false,
+  "canDiscard": true,
+  "canReplace": false,
+  "perceptions": {
+   "value": 60,
+   "previous": 55,
+   "comparable": true,
+   "comparableNote": null,
+   "scaleNote": "0 = per nulla, 100 = del tutto"
+  },
+  "responseRate": {
+   "respondents": 238,
+   "invited": 412,
+   "pct": 58
+  },
+  "byArea": [
+   {
+    "area": "Customer care",
+    "perceptions": 63,
+    "previous": 57,
+    "respondents": 64,
+    "invited": 88
+   },
+   {
+    "area": "Operations",
+    "perceptions": 55,
+    "previous": 53,
+    "respondents": 61,
+    "invited": 120
+   },
+   {
+    "area": "Sistemi informativi",
+    "perceptions": 66,
+    "previous": 64,
+    "respondents": 38,
+    "invited": 52
+   },
+   {
+    "area": "Staff",
+    "perceptions": 57,
+    "previous": 55,
+    "respondents": 34,
+    "invited": 82
+   },
+   {
+    "area": "Vendite",
+    "perceptions": 61,
+    "previous": 52,
+    "respondents": 41,
+    "invited": 70
+   }
+  ],
+  "byQuestion": [
+   {
+    "code": "PER-01",
+    "text": "Gli strumenti AI autorizzati mi aiutano nel lavoro",
+    "value": 56,
+    "distributionPct": [
+     4,
+     13,
+     43,
+     35,
+     5
+    ],
+    "naPct": 4
+   },
+   {
+    "code": "PER-02",
+    "text": "So quali strumenti AI posso usare",
+    "value": 62,
+    "distributionPct": [
+     2,
+     8,
+     40,
+     39,
+     11
+    ],
+    "naPct": 2
+   },
+   {
+    "code": "PER-03",
+    "text": "So che cosa non devo inserire negli strumenti AI",
+    "value": 71,
+    "distributionPct": [
+     0,
+     0,
+     30,
+     55,
+     15
+    ],
+    "naPct": 2
+   },
+   {
+    "code": "PER-04",
+    "text": "Mi fido dei risultati quanto basta, e li controllo",
+    "value": 58,
+    "distributionPct": [
+     3,
+     13,
+     41,
+     36,
+     8
+    ],
+    "naPct": 4
+   },
+   {
+    "code": "PER-05",
+    "text": "Se uno strumento sbaglia, so a chi dirlo",
+    "value": 60,
+    "distributionPct": [
+     2,
+     12,
+     39,
+     38,
+     9
+    ],
+    "naPct": 2
+   },
+   {
+    "code": "PER-06",
+    "text": "Quando mi serve uno strumento nuovo, so come chiederlo",
+    "value": 54,
+    "distributionPct": [
+     4,
+     14,
+     46,
+     33,
+     3
+    ],
+    "naPct": 2
+   },
+   {
+    "code": "PER-07",
+    "text": "Ho avuto il supporto che mi serviva per usarli",
+    "value": 57,
+    "distributionPct": [
+     4,
+     12,
+     42,
+     35,
+     7
+    ],
+    "naPct": 4
+   },
+   {
+    "code": "PER-08",
+    "text": "Le regole sull’AI mi sembrano ragionevoli",
+    "value": 62,
+    "distributionPct": [
+     2,
+     8,
+     40,
+     39,
+     11
+    ],
+    "naPct": 2
+   }
+  ],
+  "experiences": {
+   "publishedInPeriod": 22,
+   "failures": 7,
+   "countingInPeriod": 21,
+   "awaitingCheck": 2
+  },
+  "signals": [],
+  "k": 5,
+  "visibility": "aggregate",
+  "texts": {
+   "why": "Le regole funzionano se le persone le capiscono e le trovano ragionevoli. Guardare le aree, non le persone, permette di capire dove serve più sostegno senza giudicare nessuno.",
+   "resultsNote": "Le risposte sono anonime e arrivano già sommate per area. Le aree con meno di 5 persone non compaiono da sole."
+  }
+ },
+ "resultsSummary": {
+  "period": "2026-S1",
+  "periodLabel": "primo semestre 2026",
+  "perceptions": 55,
+  "responseRate": {
+   "respondents": 225,
+   "invited": 412,
+   "pct": 55
+  },
+  "scaleNote": "0 = per nulla, 100 = del tutto",
+  "note": "Le risposte sono anonime e arrivano già sommate per area. Le aree con meno di 5 persone non compaiono da sole."
+ },
+ "qlib": {
+  "version": "domande-1.0",
+  "scale": [
+   "Per nulla",
+   "Poco",
+   "Abbastanza",
+   "Molto",
+   "Del tutto"
+  ],
+  "naLabel": "Non mi riguarda",
+  "questions": [
+   {
+    "code": "PER-01",
+    "text": "Gli strumenti AI autorizzati mi aiutano nel lavoro"
+   },
+   {
+    "code": "PER-02",
+    "text": "So quali strumenti AI posso usare"
+   },
+   {
+    "code": "PER-03",
+    "text": "So che cosa non devo inserire negli strumenti AI"
+   },
+   {
+    "code": "PER-04",
+    "text": "Mi fido dei risultati quanto basta, e li controllo"
+   },
+   {
+    "code": "PER-05",
+    "text": "Se uno strumento sbaglia, so a chi dirlo"
+   },
+   {
+    "code": "PER-06",
+    "text": "Quando mi serve uno strumento nuovo, so come chiederlo"
+   },
+   {
+    "code": "PER-07",
+    "text": "Ho avuto il supporto che mi serviva per usarli"
+   },
+   {
+    "code": "PER-08",
+    "text": "Le regole sull’AI mi sembrano ragionevoli"
+   }
+  ],
+  "fileTemplate": {
+   "columns": [
+    "area",
+    "invitati",
+    "rispondenti",
+    "PER-01_1",
+    "PER-01_2",
+    "PER-01_3",
+    "PER-01_4",
+    "PER-01_5",
+    "PER-01_na",
+    "PER-02_1",
+    "PER-02_2",
+    "PER-02_3",
+    "PER-02_4",
+    "PER-02_5",
+    "PER-02_na",
+    "PER-03_1",
+    "PER-03_2",
+    "PER-03_3",
+    "PER-03_4",
+    "PER-03_5",
+    "PER-03_na",
+    "PER-04_1",
+    "PER-04_2",
+    "PER-04_3",
+    "PER-04_4",
+    "PER-04_5",
+    "PER-04_na",
+    "PER-05_1",
+    "PER-05_2",
+    "PER-05_3",
+    "PER-05_4",
+    "PER-05_5",
+    "PER-05_na",
+    "PER-06_1",
+    "PER-06_2",
+    "PER-06_3",
+    "PER-06_4",
+    "PER-06_5",
+    "PER-06_na",
+    "PER-07_1",
+    "PER-07_2",
+    "PER-07_3",
+    "PER-07_4",
+    "PER-07_5",
+    "PER-07_na",
+    "PER-08_1",
+    "PER-08_2",
+    "PER-08_3",
+    "PER-08_4",
+    "PER-08_5",
+    "PER-08_na"
+   ],
+   "notes": [
+    "Una riga per area, con le risposte già sommate: mai una riga per persona.",
+    "Le aree devono avere gli stessi nomi del registro delle aree.",
+    "Le aree con meno risposte della soglia di anonimato fanno rifiutare il file: uniscile a un’area più grande.",
+    "Nessuna colonna con dati delle persone (nome, e-mail, ruolo, età, data o ora di risposta)."
+   ]
+  }
+ }
+}

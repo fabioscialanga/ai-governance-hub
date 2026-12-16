@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "ai_systems_replaces_uq" ON "ai_systems" USING btree ("tenant_id","replaces_system_id") WHERE replaces_system_id is not null;

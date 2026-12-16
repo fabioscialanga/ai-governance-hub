@@ -1,0 +1,13 @@
+{
+  "name": "wizard-eval",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Banco di prova indipendente del progetto Wizard (docs/analisi/08-wizard). Nessuna dipendenza esterna: Node >= 23.6 esegue i file .ts direttamente.",
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "l0": "node src/l0.ts",
+    "run": "node --env-file=../backend/.env src/run.ts",
+    "report": "node src/report.ts"
+  }
+}

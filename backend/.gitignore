@@ -1,0 +1,11 @@
+node_modules/
+.env
+/storage/
+/storage-test/
+dist/
+coverage/
+server.log
+# chiave di sviluppo dei segreti TOTP (generata in automatico, mai in produzione)
+.auth-dev-key
+# e-mail scritte dal trasporto «file» (solo sviluppo): contengono collegamenti d’accesso
+/storage-mail/

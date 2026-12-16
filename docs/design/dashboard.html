@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dashboard — AI Governance Hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F4F8FA}
+a{color:#174EA6}a:hover{color:#0A6F64}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(29,95,208,.5)}70%{box-shadow:0 0 0 16px rgba(29,95,208,0)}100%{box-shadow:0 0 0 0 rgba(29,95,208,0)}}
+.nodo-dec{animation:halo 2.2s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.nodo-dec{animation:none}}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F8FA; color: #0F2A3D; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<nav aria-label="Navigazione principale" style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #DCE5EC; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#0FA896"/><stop offset="1" stop-color="#1D5FD0"/></linearGradient></defs><rect width="28" height="28" rx="8" fill="url(#lg)"/><circle cx="14" cy="14" r="8" stroke="#fff" stroke-width="1.6"/><circle cx="14" cy="14" r="2.6" fill="#fff"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">AI Governance Hub</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Oggi</div>
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; background: linear-gradient(90deg, #DDF3EE, #E1ECFC); color: #0F2A3D; font-weight: 600; text-decoration: none">Dashboard</a>
+<a href="Attivita.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Le mie attività <span style="background: linear-gradient(135deg, #0A7A6E, #1D5FD0); color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px">6</span></a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Portafoglio</div>
+<a href="Sistema.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Sistemi AI</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Fornitori</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Persone e competenze</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Presidio</div>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Rischio e conformità</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Controlli ed evidenze</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Incidenti</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Audit</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.04em">Organizzazione</div>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Cultura e Shadow AI</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Report al board</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: #0F2A3D; text-decoration: none">Documentazione</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px 28px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="box-sizing: border-box; background: linear-gradient(135deg, #DFF5EF 0%, #E4F0FA 55%, #DCE8FD 100%); border-radius: 20px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<div style="color: #3D5466">Lunedì 30 novembre 2026 · vista CAIO</div>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 50px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em">Tre decisioni <span style="background: linear-gradient(135deg, #0A7A6E, #1D5FD0); -webkit-background-clip: text; background-clip: text; color: transparent">attendono te.</span></h1>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="Attivita.dc.html" style="display: flex; gap: 16px; align-items: flex-start; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 16px 18px; box-shadow: 0 6px 20px rgba(15, 60, 100, 0.08); color: #0F2A3D; text-decoration: none">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); -webkit-background-clip: text; background-clip: text; color: transparent">01</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600">Accettare il rischio residuo di Analisi Documenti</span>
+<span style="color: #4E6475">Se non decidi, dal 4 dicembre opera con una valutazione scaduta.</span>
+</span>
+</a>
+<a href="#" style="display: flex; gap: 16px; align-items: flex-start; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 16px 18px; box-shadow: 0 6px 20px rgba(15, 60, 100, 0.08); color: #0F2A3D; text-decoration: none">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); -webkit-background-clip: text; background-clip: text; color: transparent">02</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600">Confermare Selezione CV come sistema ad alto rischio</span>
+<span style="color: #4E6475">Se non decidi, gli obblighi per l'alto rischio non vengono pianificati.</span>
+</span>
+</a>
+<a href="#" style="display: flex; gap: 16px; align-items: flex-start; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 16px 18px; box-shadow: 0 6px 20px rgba(15, 60, 100, 0.08); color: #0F2A3D; text-decoration: none">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); -webkit-background-clip: text; background-clip: text; color: transparent">03</span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 600">Avviare la preparazione del rinnovo con Altavela AI</span>
+<span style="color: #4E6475">Se non decidi, si arriva al rinnovo senza storico SLA né alternative.</span>
+</span>
+</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Attivita.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); color: #FFFFFF; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgba(29, 95, 208, 0.28)">Apri la prima decisione</a>
+<button type="button" style="min-height: 48px; padding: 0 18px; border: 1px solid #A9C2D6; border-radius: 12px; background: #FFFFFF; color: #0F2A3D; font: inherit; font-weight: 600; cursor: pointer">Chiedi al Navigator</button>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: center">
+
+<div style="position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1">
+<svg role="img" aria-label="Mappa del portafoglio: 14 sistemi su tre anelli, il rischio cresce verso il centro" viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<linearGradient id="a3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F8FC"/></linearGradient>
+<linearGradient id="a2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D3F0E9"/><stop offset="1" stop-color="#D2E4FA"/></linearGradient>
+<linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A5E2D6"/><stop offset="1" stop-color="#A9C9F5"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="49.5" fill="url(#a3)" stroke="#C5D8E6" stroke-width="0.3"/>
+<circle cx="50" cy="50" r="37" fill="url(#a2)"/>
+<circle cx="50" cy="50" r="22" fill="url(#a1)"/>
+<text x="50" y="33.5" text-anchor="middle" font-size="2.5" font-weight="600" fill="#12384F" font-family="Inter, sans-serif">RISCHIO ALTO</text>
+<text x="50" y="18.6" text-anchor="middle" font-size="2.5" font-weight="600" fill="#12384F" font-family="Inter, sans-serif">MEDIO</text>
+<text x="50" y="4.6" text-anchor="middle" font-size="2.5" font-weight="600" fill="#3D5466" font-family="Inter, sans-serif">BASSO</text>
+</svg>
+<sc-for list="{{ nodi }}" as="n" hint-placeholder-count="14">
+<button type="button" class="{{ n.cls }}" aria-label="{{ n.label }}" aria-pressed="{{ n.pressed }}" onClick="{{ n.pick }}" style="position: absolute; left: {{ n.left }}; top: {{ n.top }}; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: {{ n.border }}; background: {{ n.bg }}; color: {{ n.fg }}; outline: {{ n.outline }}; outline-offset: 3px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0">{{ n.id }}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 13px; color: #3D5466">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #0A7A6E, #1D5FD0)"></span>Attende una tua decisione</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; border: 3px solid #D97706"></span>Da sistemare</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #0A7A6E"></span>In regola</span>
+</div>
+
+<div aria-live="polite" style="box-sizing: border-box; width: 100%; max-width: 500px; background: #FFFFFF; border-radius: 14px; padding: 14px 18px; box-shadow: 0 6px 20px rgba(15, 60, 100, 0.08); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 240px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475">Sistema {{ sel.id }} · rischio {{ sel.risk }} · {{ sel.owner }}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">{{ sel.name }}</div>
+<div style="color: #3D5466">{{ sel.note }}</div>
+</div>
+<a href="{{ sel.href }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #1D5FD0; border-radius: 10px; color: #174EA6; font-weight: 600; text-decoration: none">Apri</a>
+</div>
+
+</div>
+</section>
+
+<section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE5EC; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<div style="flex: 1 1 220px">
+<div style="font-size: 12px; font-weight: 600; color: #4E6475; text-transform: uppercase; letter-spacing: 0.04em">Stato della governance</div>
+<div style="display: flex; align-items: baseline; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 84px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; background: linear-gradient(135deg, #0A7A6E, #1D5FD0); -webkit-background-clip: text; background-clip: text; color: transparent">82</span>
+<span style="color: #4E6475">su 100</span>
+</div>
+<div style="color: #3D5466; margin-top: 6px"><strong style="color: #0A6F64">+6 da ottobre</strong>: 4 evidenze approvate, 1 valutazione chiusa. Perimetro e soglie invariati.</div>
+</div>
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 130px">
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #E3ECF2"><div style="width: 82%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #0FA896, #1D5FD0)"></div></div>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">14<span style="font-size: 16px; color: #4E6475"> / 17</span></div>
+<div style="color: #3D5466">sistemi censiti sugli attesi</div>
+</div>
+<div style="flex: 1 1 130px">
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #E3ECF2"><div style="width: 79%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #0FA896, #1D5FD0)"></div></div>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">11<span style="font-size: 16px; color: #4E6475"> / 14</span></div>
+<div style="color: #3D5466">con rischio approvato</div>
+</div>
+<div style="flex: 1 1 130px">
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #E3ECF2"><div style="width: 81%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #0FA896, #1D5FD0)"></div></div>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">13<span style="font-size: 16px; color: #4E6475"> / 16</span></div>
+<div style="color: #3D5466">requisiti coperti da evidenza</div>
+</div>
+<div style="flex: 1 1 130px">
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #E3ECF2"><div style="width: 86%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #0FA896, #1D5FD0)"></div></div>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">12<span style="font-size: 16px; color: #4E6475"> / 14</span></div>
+<div style="color: #3D5466">con sorveglianza umana definita</div>
+</div>
+<div style="flex: 1 1 130px">
+<div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #E3ECF2"><div style="width: 76%; height: 6px; border-radius: 3px; background: #D97706"></div></div>
+<div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #9A4A06">19<span style="font-size: 16px; color: #4E6475"> / 25</span></div>
+<div style="color: #3D5466">ruoli critici qualificati</div>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+
+<section style="flex: 3 1 520px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE5EC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Workflow in corso</h2>
+
+<a href="Sistema.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0; border-top: 1px solid #E3ECF2; color: #0F2A3D; text-decoration: none">
+<span style="flex: 1 1 220px"><span style="display: block; font-weight: 600">Onboarding · SmartHub Assist</span><span style="font-size: 13px; color: #4E6475">Passo 5 di 8 · mancano 2 evidenze</span></span>
+<span aria-hidden="true" style="flex: 2 1 220px; display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #D97706"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span></span>
+<span style="flex: 0 0 96px; text-align: right; font-weight: 600; color: #9A4A06">Bloccato</span>
+</a>
+
+<a href="Attivita.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0; border-top: 1px solid #E3ECF2; color: #0F2A3D; text-decoration: none">
+<span style="flex: 1 1 220px"><span style="display: block; font-weight: 600">Modifica rilevante · Analisi Documenti</span><span style="font-size: 13px; color: #4E6475">Passo 6 di 6 · nuova approvazione</span></span>
+<span aria-hidden="true" style="flex: 2 1 220px; display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #1D5FD0"></span></span>
+<span style="flex: 0 0 96px; text-align: right; font-weight: 600; color: #174EA6">Attende te</span>
+</a>
+
+<a href="#" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0; border-top: 1px solid #E3ECF2; color: #0F2A3D; text-decoration: none">
+<span style="flex: 1 1 220px"><span style="display: block; font-weight: 600">Incidente · Supporto Clienti</span><span style="font-size: 13px; color: #4E6475">Passo 5 di 7 · rilevato in 2 h, contenuto in 5 h</span></span>
+<span aria-hidden="true" style="flex: 2 1 220px; display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #7FA6C4"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span></span>
+<span style="flex: 0 0 96px; text-align: right; font-weight: 600; color: #3D5466">Contenuto</span>
+</a>
+
+<a href="#" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0; border-top: 1px solid #E3ECF2; color: #0F2A3D; text-decoration: none">
+<span style="flex: 1 1 220px"><span style="display: block; font-weight: 600">Shadow AI · 3 casi rilevati</span><span style="font-size: 13px; color: #4E6475">Passo 4 di 6 · analisi del bisogno</span></span>
+<span aria-hidden="true" style="flex: 2 1 220px; display: flex; gap: 4px"><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #0FA896"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #7FA6C4"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E3ECF2"></span></span>
+<span style="flex: 0 0 96px; text-align: right; font-weight: 600; color: #3D5466">In corso</span>
+</a>
+</section>
+
+<section style="flex: 2 1 320px; min-width: 0; box-sizing: border-box; background: linear-gradient(160deg, #EAF8F4, #EAF1FD); border: 1.5px dashed #4E93B8; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; font-weight: 600; color: #0A6F64; text-transform: uppercase; letter-spacing: 0.04em">Proposta del Navigator · da verificare</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Due controlli di sorveglianza umana condividono lo stesso revisore</h2>
+<p style="margin: 0; color: #3D5466">Su Selezione CV e Analisi Documenti la doppia validazione è assegnata alla stessa persona.</p>
+<div style="font-size: 13px; color: #3D5466">Fonti: matrice ruoli v2.0 · registro interventi, novembre 2026</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #1D5FD0; border-radius: 10px; background: #FFFFFF; color: #174EA6; font: inherit; font-weight: 600; cursor: pointer">Verifica le fonti</button>
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #A9C2D6; border-radius: 10px; background: #FFFFFF; color: #0F2A3D; font: inherit; font-weight: 600; cursor: pointer">Scarta</button>
+</div>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+renderVals() {
+var sistemi = [
+{ id: '013', ring: 0, st: 'dec', name: 'Analisi Documenti', risk: 'alto', owner: 'M. Rinaldi', note: 'Attende la tua approvazione del rischio residuo dopo il cambio modello.', href: 'Attivita.dc.html' },
+{ id: '007', ring: 0, st: 'ok', name: 'Sistema 007', risk: 'alto', owner: 'dati di esempio', note: 'Catene di conformità complete, nessuna scadenza nei prossimi 30 giorni.', href: 'Sistema.dc.html' },
+{ id: '014', ring: 1, st: 'att', name: 'SmartHub Assist', risk: 'medio', owner: 'F. Serra', note: 'Onboarding bloccato al passo 5: mancano la DPIA e il registro degli interventi.', href: 'Sistema.dc.html' },
+{ id: '011', ring: 1, st: 'dec', name: 'Selezione CV', risk: 'medio', owner: 'G. Moretti', note: 'Attende la tua conferma della classificazione AI Act ad alto rischio.', href: 'Attivita.dc.html' },
+{ id: '003', ring: 1, st: 'ok', name: 'Sistema 003', risk: 'medio', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '006', ring: 1, st: 'att', name: 'Sistema 006', risk: 'medio', owner: 'dati di esempio', note: 'Test dei controlli in scadenza il 23 dicembre.', href: 'Sistema.dc.html' },
+{ id: '009', ring: 1, st: 'ok', name: 'Sistema 009', risk: 'medio', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '012', ring: 2, st: 'att', name: 'Supporto Clienti', risk: 'basso', owner: 'L. Conti', note: 'Incidente contenuto: analisi delle cause in corso.', href: 'Sistema.dc.html' },
+{ id: '010', ring: 2, st: 'ok', name: 'Forecast Vendite', risk: 'basso', owner: 'S. Vitale', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '001', ring: 2, st: 'ok', name: 'Sistema 001', risk: 'basso', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '002', ring: 2, st: 'ok', name: 'Sistema 002', risk: 'basso', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '004', ring: 2, st: 'ok', name: 'Sistema 004', risk: 'basso', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' },
+{ id: '005', ring: 2, st: 'att', name: 'Sistema 005', risk: 'basso', owner: 'dati di esempio', note: 'Qualificazione dei revisori in scadenza il 19 dicembre.', href: 'Sistema.dc.html' },
+{ id: '008', ring: 2, st: 'ok', name: 'Sistema 008', risk: 'basso', owner: 'dati di esempio', note: 'Catene di conformità complete.', href: 'Sistema.dc.html' }
+];
+var raggi = [11, 29.5, 43.2];
+var sfasa = [200, 30, 38];
+var conta = [0, 0, 0];
+var totale = [0, 0, 0];
+sistemi.forEach(function (s) { totale[s.ring]++; });
+var scelto = (this.state && this.state.scelto) || '013';
+var self = this;
+var statoTesto = { dec: 'attende una tua decisione', att: 'da sistemare', ok: 'in regola' };
+var nodi = sistemi.map(function (s) {
+var i = conta[s.ring]++;
+var ang = (sfasa[s.ring] + i * 360 / totale[s.ring]) * Math.PI / 180;
+var x = 50 + raggi[s.ring] * Math.cos(ang);
+var y = 50 + raggi[s.ring] * Math.sin(ang);
+var look = s.st === 'dec'
+? { border: '2px solid #FFFFFF', bg: 'linear-gradient(135deg, #0A7A6E, #1D5FD0)', fg: '#FFFFFF' }
+: s.st === 'att'
+? { border: '3px solid #D97706', bg: '#FFFFFF', fg: '#8A3F05' }
+: { border: '1.5px solid #0A7A6E', bg: '#FFFFFF', fg: '#0A6F64' };
+return {
+id: s.id,
+left: x.toFixed(2) + '%',
+top: y.toFixed(2) + '%',
+border: look.border,
+bg: look.bg,
+fg: look.fg,
+outline: s.id === scelto ? '2px solid #0F2A3D' : 'none',
+cls: s.st === 'dec' ? 'nodo-dec' : 'nodo',
+pressed: s.id === scelto ? 'true' : 'false',
+label: s.name + ', rischio ' + s.risk + ', ' + statoTesto[s.st],
+pick: function () { self.setState({ scelto: s.id }); }
+};
+});
+var sel = sistemi.filter(function (s) { return s.id === scelto; })[0] || sistemi[0];
+return { nodi: nodi, sel: sel };
+}
+}
+</script>
+</body>
+</html>

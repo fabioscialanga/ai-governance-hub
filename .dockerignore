@@ -1,0 +1,39 @@
+# Contesto di costruzione delle immagini (docker-compose.yml nella radice): entra SOLO ciò che serve.
+# Mai segreti, dati, dipendenze già installate o materiale di terzi nelle immagini.
+
+# Tutto escluso, poi si riammette l'indispensabile
+**
+
+# Backend: codice, migrazioni, configurazione TypeScript
+!backend/package.json
+!backend/package-lock.json
+!backend/tsconfig.json
+!backend/src/**
+!backend/drizzle/**
+!backend/Dockerfile
+
+# Catalogo dei requisiti letto dal backend (src/catalog/taxonomy.ts)
+!docs/analisi/tassonomia.json
+
+# Frontend: codice e risorse statiche (non i dati finti di public-mock)
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/vitest.config.ts
+!frontend/src/**
+!frontend/public/**
+!frontend/brand/**
+!frontend/nginx.conf
+!frontend/Dockerfile
+
+# Anche dentro le cartelle riammesse: niente file d'ambiente, chiavi, log, dipendenze
+**/.env
+**/.env.*
+**/.auth-dev-key
+**/*.pem
+**/*.key
+**/*.log
+**/node_modules
+**/dist

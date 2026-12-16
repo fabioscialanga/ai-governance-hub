@@ -1,0 +1,398 @@
+/* Presidio «Usi non autorizzati» (bozza shadow-0.1.0). Solo token di tokens.css. */
+
+.sh-page {
+  min-width: 0;
+}
+.sh-page .card,
+.sh-page section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sh-tight {
+  margin: 4px 0;
+}
+
+/* Avviso permanente: niente nomi di persone */
+.sh-nonames {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--grad-soft);
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+}
+
+/* «Che cos'è e che cosa serve» */
+.sh-explain {
+  margin: 8px 0 12px;
+}
+.sh-explain > summary {
+  cursor: pointer;
+  color: var(--c-blue);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.sh-explain__body {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--c-teal-bright);
+  background: var(--c-surface-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Prossimo passo */
+.sh-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+.sh-next.is-mine {
+  border-color: var(--c-teal);
+  background: var(--grad-soft);
+}
+.sh-next__text {
+  min-width: 0;
+}
+.sh-next__heading {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+.sh-next .btn {
+  flex: none;
+}
+
+/* Da fare per te */
+.sh-first {
+  margin: 6px 0 10px;
+}
+.sh-todos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sh-todo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+.sh-todo__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sh-todo__title {
+  font-weight: 600;
+}
+
+/* Numeri */
+.sh-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.sh-number__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2-xl);
+  font-weight: 600;
+  color: var(--c-teal-strong);
+}
+.sh-number__label {
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+
+/* Casi come frasi */
+.sh-cases {
+  list-style: none;
+  margin: 8px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sh-case {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-progress-idle);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  color: var(--c-text);
+  text-decoration: none;
+  min-height: var(--target-min);
+}
+.sh-case:hover {
+  border-color: var(--c-border-control);
+}
+.sh-case--high {
+  border-left-color: var(--c-warn);
+}
+.sh-case--medium {
+  border-left-color: var(--c-blue);
+}
+.sh-case--low {
+  border-left-color: var(--c-teal-bright);
+}
+.sh-case__code {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sh-case__sentence {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Moduli */
+.sh-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.sh-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--target-min);
+  padding: 8px 0;
+  cursor: pointer;
+}
+.sh-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+}
+.sh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.sh-plane-note {
+  margin: 6px 0 0;
+  color: var(--c-warn-text);
+}
+.sh-block {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--c-warn-strong);
+  border-radius: var(--radius-md);
+  background: var(--c-warn-bg);
+}
+
+/* Codice per seguire la segnalazione */
+.sh-done {
+  margin-bottom: 16px;
+  border-color: var(--c-teal);
+}
+.sh-code {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--c-surface-sunken);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: var(--fs-h2);
+  letter-spacing: 0.04em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.sh-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+.sh-lookup .field {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+/* Condizioni del passo */
+.sh-conds {
+  margin: 10px 0;
+}
+.sh-conds__list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: var(--fs-sm);
+}
+.sh-conds__list li {
+  padding: 2px 0;
+}
+.sh-conds__list .is-ok {
+  color: var(--c-success-text);
+}
+.sh-conds__list .is-missing {
+  color: var(--c-warn-text);
+}
+
+/* Scheda del caso */
+.sh-summary {
+  margin-bottom: 16px;
+}
+.sh-steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  counter-reset: shstep;
+}
+.sh-steps__item {
+  counter-increment: shstep;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+}
+.sh-steps__item::before {
+  content: counter(shstep);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.sh-steps__state {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.sh-steps__item.is-done {
+  border-color: var(--c-teal-bright);
+}
+.sh-steps__item.is-done .sh-steps__state {
+  color: var(--c-success-text);
+}
+.sh-steps__item.is-current {
+  border-color: var(--c-blue);
+  background: var(--grad-soft);
+  font-weight: 600;
+}
+.sh-steps__item.is-skipped {
+  opacity: 0.7;
+}
+.sh-step {
+  margin-bottom: 16px;
+  scroll-margin-top: 16px;
+}
+.sh-step:focus {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.sh-dl,
+.sh-tool__dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 8px 0;
+}
+.sh-dl dt,
+.sh-tool__dl dt {
+  font-weight: 600;
+  color: var(--c-text-2);
+}
+.sh-dl dd,
+.sh-tool__dl dd {
+  margin: 0;
+}
+
+/* Strumenti che puoi usare */
+.sh-tools {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+.sh-tool__reco {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--grad-soft);
+}
+.sh-ask {
+  border-color: var(--c-teal);
+}
+
+/* Piede del menu: «Segnala un uso», stesso posto di «Segnala un problema» ma tono neutro */
+.report-btn--use {
+  border-color: var(--c-teal);
+  background: var(--c-surface);
+  color: var(--c-teal-strong);
+  text-decoration: none;
+}
+.report-btn--use:hover,
+.report-btn--use.active {
+  color: var(--c-teal-strong);
+  background: var(--grad-soft);
+}
+
+@media (max-width: 720px) {
+  .sh-next,
+  .sh-todo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sh-next .btn,
+  .sh-todo .btn {
+    width: 100%;
+  }
+  .sh-numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sh-case {
+    flex-wrap: wrap;
+  }
+  .sh-dl,
+  .sh-tool__dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sh-dl dd,
+  .sh-tool__dl dd {
+    margin-bottom: 6px;
+  }
+}
+
+/* blocco 4: la riga del caso dice che cosa fare, perché e che cosa succede dopo */
+.sh-case {
+  flex-wrap: wrap;
+}
+.sh-case__mine {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+.sh-case .inc-row__go {
+  margin-left: auto;
+}

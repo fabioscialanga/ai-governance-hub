@@ -1,0 +1,373 @@
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.segmented__btn {
+  min-height: var(--target-min);
+  padding: 0 14px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented__btn[aria-pressed='true'] {
+  border-color: var(--c-text);
+  background: var(--c-text);
+  color: #FFFFFF;
+}
+
+.tasks-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.tasks-list {
+  flex: 1 1 100%;
+  max-width: 880px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tasks-detail {
+  /* G1: il dettaglio è una vista a sé, non sta più accanto all'elenco; un tetto alla riga per leggere bene */
+  flex: 1 1 100%;
+  max-width: 960px;
+  min-width: 0;
+  padding: 24px;
+}
+@media (max-width: 599px) {
+  .tasks-detail {
+    padding: 18px 16px;
+  }
+}
+/* «← Tutte le attività»: serve solo quando elenco e dettaglio non stanno affiancati */
+.tasks-back {
+  display: none;
+}
+/* UX-05: impilati anche su schermi larghi quando il menu laterale toglie spazio (lo decide TasksPage misurando) */
+.tasks-layout--stacked.tasks-layout--has-detail .tasks-list,
+.page-header--filters:has(+ .tasks-layout--stacked.tasks-layout--has-detail),
+.tasks-layout--stacked:not(.tasks-layout--has-detail) .tasks-detail {
+  display: none;
+}
+.tasks-layout--stacked .tasks-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -8px 0 8px;
+  font-weight: 600;
+}
+.task-detail__title:focus { outline: none; }
+.task-detail__title:focus-visible { outline: 2px solid var(--c-focus, currentColor); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .tasks-layout--has-detail .tasks-list,
+  .page-header--filters:has(+ .tasks-layout--has-detail) {
+    display: none;
+  }
+  .tasks-layout:not(.tasks-layout--has-detail) .tasks-detail {
+    display: none;
+  }
+  .tasks-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -8px 0 8px;
+    font-weight: 600;
+  }
+}
+
+.task-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  color: var(--c-text);
+  text-decoration: none;
+}
+.task-card:hover {
+  color: var(--c-text);
+  border-color: var(--c-border-strong);
+}
+.task-card.is-current {
+  border: 2px solid var(--c-blue);
+  padding: 13px 15px;
+  box-shadow: inset 4px 0 0 var(--c-blue);
+}
+.task-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.task-card__context {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.task-card__due {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* UX-27: già scaduta = rosso, grassetto e un pallino (si distingue anche in scala di grigi) */
+.task-card__due.is-overdue.is-overdue {
+  color: var(--c-danger-text, #B42318);
+  font-weight: 700;
+}
+.task-card__due.is-overdue::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.08em;
+}
+.task-card__due.is-urgent {
+  color: var(--c-warn-text);
+}
+.task-card__title {
+  font-weight: 600;
+  font-size: 15px;
+}
+.task-card__summary {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.task-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.task-detail__title {
+  margin-top: 6px;
+  font-size: var(--fs-h2-xl);
+  font-weight: 600;
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.fact {
+  flex: 1 1 200px;
+  background: var(--c-surface-muted);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+.fact__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.fact__value {
+  margin: 4px 0 0;
+}
+
+.conds {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.conds__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.conds__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cond {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cond__icon {
+  flex: none;
+  margin-top: 1px;
+}
+.cond--missing {
+  background: var(--c-warn-bg);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--c-warn-text-strong);
+}
+.cond--missing a {
+  color: var(--c-warn-text-strong);
+}
+
+.task-actions {
+  border-top: 1px solid var(--c-border);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.task-actions__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.task-actions__announce {
+  font-weight: 600;
+  color: var(--c-teal-strong);
+}
+.task-actions__announce:empty {
+  display: none;
+}
+
+.cond__kind {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+}
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--grad-soft);
+}
+.ask__block {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.ask__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-blue-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ask__text {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.ask__list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.tasks-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fact--alert { border-left: 4px solid #b4231a; background: #fdecea; padding: 8px 12px; border-radius: 8px; }
+.fact--alert .fact__label { color: #8a1c14; font-weight: 700; }
+
+/* Blocco 3: una riga = che cosa, perché, entro quando, pulsante */
+.task-card__who {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.task-card__summary {
+  color: var(--c-text-muted);
+}
+.task-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.task-card__go {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-teal-strong);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 12px;
+  white-space: nowrap;
+}
+.task-card.is-current .task-card__go {
+  background: var(--c-teal-strong);
+  color: #fff;
+  border-color: transparent;
+}
+.page-header--filters {
+  margin-top: 4px;
+}
+
+/* 0.9.9: codice interno, solo su richiesta */
+.inline-code {
+  display: inline-block;
+  margin-left: 8px;
+}
+.inline-code summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.inline-code code {
+  margin-left: 6px;
+  user-select: all;
+}
+
+/* 0.10.0: sollecito, sotto la riga «tocca a X» e nel dettaglio */
+/* M12: «Sollecita» fa parte della scheda (anche a 390 px): la scheda continua sotto, senza stacco */
+.task-card__nudge {
+  margin: 0;
+  padding: 0 16px 12px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.task-card__nudge .nudge { margin-top: 0; }
+li:has(> .task-card__nudge) > .task-card {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.nudge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.nudge__done, .nudge__last { margin: 0.5rem 0 0; }
+
+.task-detail__full {
+  margin: 2px 0 6px;
+  color: var(--muted, #5b6b73);
+  font-size: 0.95rem;
+}
+
+.tasks-empty-back { margin: 8px 0 0; }
+
+/* G1: la storia dell'attività nel dettaglio */
+.task-detail__story {
+  margin: 8px 0 0;
+  font-size: var(--fs-md, 1.0625rem);
+  line-height: 1.5;
+  max-width: 62ch;
+  margin-bottom: 8px;
+}
+.task-detail__due.is-overdue { color: var(--c-danger-text, #8a1c14); font-weight: 600; }
+.task-ask__minutes { margin: 6px 0 0; color: var(--c-text-muted); }
+.task-ask__go { margin-top: 12px; }
+.task-detail__why { margin: 10px 0 0; color: var(--c-text-muted); }
+.task-more { margin-top: 4px; }
+.task-more > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }

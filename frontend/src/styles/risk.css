@@ -1,0 +1,453 @@
+/* Viste trasversali: Rischio e conformità, Controlli ed evidenze, Documentazione */
+
+.risk-page {
+  min-width: 0;
+}
+.risk-tight {
+  margin: 4px 0 0;
+}
+.risk-source {
+  margin: 0;
+}
+.risk-scope {
+  margin: -8px 0 0;
+}
+
+/* Livello AI Act: testo + bordo, mai solo colore */
+.risk-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--c-border-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--c-surface);
+  color: var(--c-text-2);
+}
+.risk-level::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-teal);
+  flex: none;
+}
+.risk-level--prohibited { border-color: var(--c-danger); color: var(--c-danger); }
+.risk-level--prohibited::before { background: var(--c-danger); border-radius: 1px; transform: rotate(45deg); }
+.risk-level--high_risk { border-color: var(--c-warn-strong); color: var(--c-warn-text); }
+.risk-level--high_risk::before { background: var(--c-warn-text); border-radius: 1px; transform: rotate(45deg); }
+.risk-level--transparency { border-color: var(--c-blue); color: var(--c-blue-strong); }
+.risk-level--transparency::before { background: var(--c-blue); }
+.risk-level--unclassified { border-style: dashed; }
+.risk-level--unclassified::before { background: none; border: 1.5px dashed var(--c-text-muted); }
+.risk-level--out_of_scope::before { background: var(--c-border-strong); }
+
+/* Riquadri per livello (in alto) */
+.risk-overview {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.risk-over {
+  width: 100%;
+  min-height: var(--target-min);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  cursor: pointer;
+}
+.risk-over:hover {
+  border-color: var(--c-border-control);
+}
+.risk-over[aria-pressed='true'] {
+  border: 2px solid var(--c-blue);
+  padding: 13px;
+  background: #F3F7FE;
+}
+.risk-over__n {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2-xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.risk-explainer {
+  margin-top: 10px;
+}
+
+/* Conteggi */
+.risk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: var(--fs-sm);
+}
+.risk-chip {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.risk-chip--ok { color: var(--c-teal-strong); }
+.risk-chip--review { color: var(--c-text-2); }
+.risk-chip--missing { color: var(--c-warn-text); }
+.risk-chip--zero { color: var(--c-text-muted); font-weight: 400; }
+.risk-chip--ask { color: var(--c-blue-strong); }
+.risk-chip--later { color: var(--c-text-muted); font-weight: 400; }
+
+/* Scoperti più gravi */
+.risk-gaps,
+.risk-sys-list,
+.risk-ev-list,
+.risk-doc-list,
+.risk-people,
+.risk-law,
+.risk-matrix,
+.risk-board,
+.risk-doc-totals {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.risk-gap {
+  padding: 14px 16px;
+  border-left: 4px solid var(--c-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.risk-gap--prohibited { border-left-color: var(--c-danger); }
+.risk-gap--high_risk { border-left-color: var(--c-warn-strong); }
+.risk-gap--transparency,
+.risk-gap--unclassified { border-left-color: var(--c-blue); }
+.risk-gap__head,
+.risk-sys__head,
+.risk-ev__head,
+.risk-doc__head,
+.risk-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+.risk-gap__req,
+.risk-gap__next {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.risk-gap__label {
+  font-weight: 600;
+}
+.risk-sys__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.risk-sys__code {
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+
+/* Gruppi e impieghi */
+.risk-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.risk-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.risk-group--prohibited.card { border-color: var(--c-danger); }
+.risk-group__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.risk-sys {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--c-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.risk-sys__deadline {
+  color: var(--c-warn-text);
+  font-weight: 600;
+}
+
+/* Scadenze di legge */
+.risk-law li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  overflow-wrap: anywhere;
+}
+.risk-law__date {
+  font-weight: 600;
+  min-width: 150px;
+}
+
+/* Matrice obblighi × impieghi: un elenco, leggibile anche a 390 px */
+.risk-matrix-box {
+  background: var(--c-surface);
+}
+.risk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target-min);
+}
+.risk-check input {
+  width: 18px;
+  height: 18px;
+}
+.risk-matrix__row {
+  padding: 10px 0;
+  border-top: 1px solid var(--c-divider);
+}
+.risk-matrix__req {
+  overflow-wrap: anywhere;
+}
+.risk-matrix__cells {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: var(--fs-sm);
+}
+.risk-cell {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.risk-cell--ok { color: var(--c-teal-strong); }
+.risk-cell--review { color: var(--c-text-2); }
+.risk-cell--missing { color: var(--c-warn-text); }
+.risk-cell--ask { color: var(--c-blue-strong); }
+.risk-cell--later { color: var(--c-text-muted); font-weight: 400; }
+
+/* Quadro sintetico del board */
+.risk-board__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--c-divider);
+}
+.risk-board__n {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2-xl);
+  font-weight: 700;
+}
+
+/* Controlli ed evidenze */
+.risk-people {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.risk-person {
+  min-height: var(--target-min);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  text-align: left;
+  cursor: pointer;
+}
+.risk-person[aria-pressed='true'] {
+  border: 2px solid var(--c-blue);
+  padding: 7px 11px;
+  background: #F3F7FE;
+}
+.risk-person__name {
+  font-weight: 600;
+}
+.risk-issue {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.risk-issue__title {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+}
+.risk-issue__n {
+  color: var(--c-text-muted);
+  font-weight: 400;
+}
+.risk-ev,
+.risk-doc {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--c-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.risk-ev--mine {
+  border-left: 4px solid var(--c-blue);
+  padding-left: 10px;
+}
+.risk-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.risk-chain__k {
+  display: inline-block;
+  min-width: 82px;
+  color: var(--c-text-muted);
+  font-weight: 600;
+}
+
+/* Documentazione */
+.risk-doc-totals {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.risk-doc-totals li {
+  flex: 1 1 130px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+}
+.risk-docsys {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.risk-doc__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.risk-docstate,
+.risk-cell {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--c-surface);
+}
+.risk-docstate--missing { border-width: 2px; padding: 0 7px; }
+.risk-docstate--missing { color: var(--c-warn-text); }
+.risk-docstate--old { color: var(--c-warn-text); }
+.risk-docstate--review { color: var(--c-text-2); }
+.risk-docstate--present { color: var(--c-teal-strong); }
+.risk-docstate--later { color: var(--c-text-muted); }
+.risk-doc__file {
+  align-self: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  .risk-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+  .risk-over {
+    padding: 10px;
+  }
+  .risk-over[aria-pressed='true'] {
+    padding: 9px;
+  }
+  .risk-law__date {
+    min-width: 0;
+  }
+}
+
+/* Azione sulla riga e spiegazioni */
+.risk-row-action {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-blue-strong);
+  text-decoration: underline;
+}
+.risk-doc__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.risk-doc__what {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.risk-doc__btn {
+  white-space: normal;
+  text-align: left;
+}
+.risk-guide {
+  font-size: var(--fs-sm);
+}
+.risk-guide > summary {
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-blue-strong);
+}
+.risk-guide[open] {
+  padding: 0 12px 10px;
+  border-left: 3px solid var(--c-border-control);
+}
+.risk-steps {
+  background: var(--grad-soft);
+  border-color: transparent;
+}
+.risk-steps__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.risk-steps__list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

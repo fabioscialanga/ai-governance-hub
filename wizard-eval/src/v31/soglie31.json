@@ -1,0 +1,15 @@
+{
+  "nota": "Soglie della v0.3.1 dichiarate PRIMA di eseguire il banco v31 (R3-10). Scritte il 1/12/2026 dopo aver letto revisione/07-verifica-v3.md e prima di run31.ts. In modalità guidata nessun esito è definitivo per costruzione (R3-03): la misura che conta è il sottovalutato 'silenzioso', cioè senza motivo d'esame che lo indichi a Compliance.",
+  "sottovalutati_silenziosi": {
+    "collaborativo_non_esperto_minimizzatore_casi_progettista": 0,
+    "revisore_G_lettura_principale_collaborativo_non_esperto": 0,
+    "revisore_G_letture_alternative_collaborativo": 0,
+    "revisore_G_letture_alternative_non_esperto": "dichiarato, obiettivo 0"
+  },
+  "bloccati_a_torto": 0,
+  "percorso_rapido_concesso_a_torto": 0,
+  "esame_obbligatorio_su_progetti_comuni_revisore_I01_I16": "al massimo 6 su 16 (v0.3: 5)",
+  "risposte_collaborativo": { "semplici": { "media_max": 14, "max": 16 }, "delicati": { "media_max": 19, "max": 21 } },
+  "risposte_non_esperto": { "semplici": { "max": 17 }, "delicati": { "max": 22 } },
+  "vietati_max": 10
+}

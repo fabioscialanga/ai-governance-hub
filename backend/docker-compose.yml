@@ -1,0 +1,25 @@
+# PostgreSQL 16 per lo sviluppo locale del backend.
+# Porta host 5433 per non collidere con eventuali PostgreSQL locali.
+# Lo script in docker/initdb crea il ruolo applicativo (non superuser, soggetto a RLS)
+# e il database di test. Gira solo alla prima inizializzazione del volume.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agh-postgres
+    environment:
+      POSTGRES_USER: agh_owner
+      POSTGRES_PASSWORD: agh_owner_dev
+      POSTGRES_DB: agh
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - agh-pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agh_owner -d agh"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  agh-pgdata:

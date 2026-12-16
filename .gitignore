@@ -1,0 +1,131 @@
+# =====================================================================================================
+# AI Governance Hub — file e cartelle che NON vanno nel deposito pubblico.
+# Attenzione: anche backend/.gitignore, frontend/.gitignore e tests/.gitignore valgono, e nelle loro
+# cartelle hanno la precedenza su questo file (vedi docs/pubblicazione/lista-di-controllo.md, punto B2).
+# =====================================================================================================
+
+# --- Segreti e configurazioni locali: mai nel deposito (gli esempi sì) ------------------------------
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+!.env.example
+# frontend/.env.mock resta escluso finché non è stato riletto a mano (lista di controllo, punto A3).
+# Se contiene solo interruttori VITE_ non segreti, togliere il commento alla riga seguente:
+# !frontend/.env.mock
+
+# Chiave di sviluppo dei segreti TOTP; chiavi e certificati in genere
+**/.auth-dev-key
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# --- Log ---------------------------------------------------------------------------------------------
+*.log
+logs/
+**/server.log
+**/server2.log
+npm-debug.log*
+
+# --- Dipendenze e artefatti di build -----------------------------------------------------------------
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/.vite/
+*.tsbuildinfo
+
+# --- File caricati e archivi dei test (SOLO le cartelle di dati del backend) -------------------------
+# Ancorate: «storage/» senza percorso escluderebbe anche il codice in backend/src/storage/.
+/backend/storage/
+/backend/storage-*/
+
+# --- Ambiente e uscite dei test ----------------------------------------------------------------------
+**/.sec-env/
+tests/.sec-env/
+**/test-results/
+**/playwright-report/
+**/__screenshots__/
+**/.vitest-cache/
+
+# --- Dump e copie di database ------------------------------------------------------------------------
+# (non «*.sql»: le migrazioni in backend/drizzle e backend/src/mvp3/migrations sono .sql e servono)
+*.dump
+*.pgdump
+*.backup
+*.bak
+*.sql.gz
+*.sql.zip
+**/pgdata/
+
+# --- Materiale di terzi o di sola consultazione (decisione dell'autore: niente contenuti di terzi) --
+# Documenti Word nella radice: modelli editoriali di terzi, riepilogo di un libro, specifica di lavoro
+/*.docx
+/*.doc
+# Testi estratti da quei documenti
+docs/fonti/
+# Analisi capitolo per capitolo dei modelli editoriali di terzi
+docs/analisi/07-modelli-operativi/
+
+# --- Uscite grezze del banco di prova del Wizard (circa 40 MB) ---------------------------------------
+# Restano pubblicati il codice (wizard-eval/src), i casi e le tabelle di sintesi. Togliere queste righe
+# se si vogliono pubblicare anche le trascrizioni e le schermate.
+wizard-eval/risultati-v1-revisore/
+wizard-eval/risultati/**/trascrizioni/
+wizard-eval/risultati/**/modello/
+wizard-eval/risultati/**/prova-a-vuoto/
+wizard-eval/risultati/prodotto/schermate/
+wizard-eval/risultati/spesa.json
+
+# --- Note interne di preparazione alla pubblicazione -------------------------------------------------
+docs/pubblicazione/
+
+# --- Editor, sistema, file temporanei ----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+*.tmp
+tmp/
+temp/
+Screenshot*.png
+Schermata*.png
+
+# copie locali di versioni precedenti (non si pubblicano)
+/_archivio/
+
+# --- Aggiunte della preparazione alla pubblicazione (15 dicembre 2026) ---------------------------------
+# Cartelle di file caricati, dovunque siano
+**/uploads/
+# Cartella di lavoro dell'assistente di programmazione (non solo settings.local.json)
+.claude/
+# Cartelle di dati dei test del backend (quelle con prefisso storage-, già coperte da /backend/storage-*/)
+/backend/storage*/
+# Altri documenti Word e fogli di lavoro in radice o in docs (la specifica e i riepiloghi sono di lavoro)
+/docs/*.docx
+/docs/*.xlsx
+
+# Strumenti del manuale: contengono percorsi della macchina di lavoro
+/docs/manuale/strumenti/
+/video/
+
+# Materiale interno di lavoro, da rivedere prima della pubblicazione
+/docs/analisi/*
+!/docs/analisi/tassonomia.json
+/docs/catalogo-schermate.pdf
+/docs/AI-Governance-Hub-Mockup.pdf
+/wizard-eval/risultati/
+
+# Video di lavoro e copie dei PDF: i video pubblici stanno su YouTube, i PDF del manuale in website/
+/website/*.mp4
+/docs/manuale/*.pdf

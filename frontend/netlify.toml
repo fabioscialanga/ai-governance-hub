@@ -1,0 +1,23 @@
+# Netlify: demo pubblica con dati finti (nessun database, nessun accesso, nessuna chiave).
+# Nel pannello Netlify: Base directory = frontend
+[build]
+  command = "npm ci && npm run build:mock"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Applicazione a pagina singola: ogni indirizzo torna a index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), geolocation=()"
+    X-Robots-Tag = "noindex"

@@ -1,0 +1,204 @@
+﻿1
+00:00:00,320 --> 00:00:07,250
+Come si controlla l’intelligenza artificiale
+in azienda? Seguiamo Giulia, responsabile di
+un progetto.
+
+2
+00:00:07,820 --> 00:00:14,750
+La dashboard mette in evidenza la decisione
+più urgente. Ma prima vediamo come si
+propone un progetto.
+
+3
+00:00:15,320 --> 00:00:22,250
+Seleziona Nuovo progetto. Il percorso ha
+quattro tappe. Racconto, domande, proposta e
+invio.
+
+4
+00:00:22,820 --> 00:00:29,750
+Descrivi il progetto con parole tue, oppure
+scegli un esempio. Proviamo con la selezione
+dei curriculum.
+
+5
+00:00:30,320 --> 00:00:37,250
+Il testo è già pronto. Modificalo per
+spiegare cosa farà il programma e chi lo
+fornisce.
+
+6
+00:00:37,820 --> 00:00:44,750
+Controlla il nome e premi Inizia.
+Risponderai a brevi domande prima di inviare
+la proposta a chi la verifica.
+
+7
+00:00:45,320 --> 00:00:52,250
+Ora passiamo a un sistema già operativo.
+Apri Impieghi per vedere le attività
+collegate ai progetti.
+
+8
+00:00:52,820 --> 00:00:59,750
+Nel registro puoi cercare per nome, codice o
+fornitore. I filtri aiutano a trovare il
+sistema che ti interessa.
+
+9
+00:01:00,320 --> 00:01:07,250
+Apriamo la scheda Selezione curriculum. In
+alto vedi cosa fa il sistema e quale
+decisione spetta a Giulia.
+
+10
+00:01:07,820 --> 00:01:14,750
+Apri Che cosa manca. La nota di
+classificazione attende l’approvazione e un
+altro documento è in scadenza.
+
+11
+00:01:15,320 --> 00:01:22,250
+In Prove e documenti puoi consultare gli
+obblighi e caricare i file che dimostrano
+come li hai rispettati.
+
+12
+00:01:22,820 --> 00:01:29,750
+Nella scheda Controlli umani e verifiche
+trovi un allarme. Le candidature vengono
+esaminate troppo in fretta.
+
+13
+00:01:30,320 --> 00:01:37,250
+Apri il punto per capire quale decisione è
+coinvolta. Qui si tratta di escludere
+automaticamente chi è sotto soglia.
+
+14
+00:01:37,820 --> 00:01:44,750
+A novembre mancano i dati. Per valutare il
+segnale, Giulia guarda ottobre, l’ultimo
+periodo disponibile.
+
+15
+00:01:45,320 --> 00:01:52,250
+Il minimo è di quarantacinque secondi.
+Almeno metà dei controlli è durata appena
+nove secondi o meno.
+
+16
+00:01:52,820 --> 00:01:59,750
+Su trecentodieci decisioni, una sola è
+cambiata. È un segnale da approfondire. La
+scelta spetta a Giulia.
+
+17
+00:02:00,320 --> 00:02:07,250
+Nell’attività assegnata, rileggi il segnale
+e il periodo di riferimento. Poi apri
+Registra la valutazione.
+
+18
+00:02:07,820 --> 00:02:14,750
+Scrivi la motivazione e rileggila prima di
+confermare. Così resta traccia di chi ha
+deciso, quando e perché.
+
+19
+00:02:15,320 --> 00:02:22,250
+Oltre al singolo progetto, cosa puoi
+seguire? Apri Tutti i presidi. Le voci
+dipendono dal tuo ruolo.
+
+20
+00:02:22,820 --> 00:02:29,750
+In Rischio e conformità, Giulia vede quattro
+impieghi. Uno è a rischio alto. Tre sono a
+rischio minimo.
+
+21
+00:02:30,320 --> 00:02:37,250
+Apri Controlli e prove. Per ogni misura,
+verifica quale documento serve e chi deve
+approvarlo.
+
+22
+00:02:37,820 --> 00:02:44,750
+In Documentazione manca un documento e
+quattro vanno aggiornati. Filtra per impiego
+per trovare quelli da rivedere.
+
+23
+00:02:45,320 --> 00:02:52,250
+Nella sorveglianza umana distingui due
+compiti. Valutare gli allarmi e caricare i
+dati del mese successivo.
+
+24
+00:02:52,820 --> 00:02:59,750
+Come capire se il controllo funziona
+davvero? In Verifiche indipendenti trovi la
+verifica aperta sulla selezione.
+
+25
+00:03:00,320 --> 00:03:07,250
+Se emerge un problema, apri Incidenti. Qui
+Giulia vede la segnalazione, ma spetta a
+Paolo valutarne la gravità.
+
+26
+00:03:07,820 --> 00:03:14,750
+In Azioni distingui i compiti da eseguire da
+quelli da verificare. Apri il più urgente e
+controlla la scadenza.
+
+27
+00:03:15,320 --> 00:03:22,250
+Prima di usare un nuovo strumento consulta
+il catalogo. Controlla gli usi consentiti e
+quali dati puoi inserire.
+
+28
+00:03:22,820 --> 00:03:29,750
+E se qualcuno usa uno strumento non
+autorizzato? Apri la sezione dedicata. Puoi
+segnalarlo anche senza il tuo nome.
+
+29
+00:03:30,320 --> 00:03:37,250
+Indica lo strumento, il reparto e i tipi di
+dati coinvolti. Queste informazioni aiutano
+a capire il bisogno.
+
+30
+00:03:37,820 --> 00:03:44,750
+In Fornitori controlla a quali progetti è
+collegato un servizio esterno. Qui manca un
+accordo sui dati.
+
+31
+00:03:45,320 --> 00:03:52,250
+Per rilevare le competenze serve una scheda
+firmata dalle risorse umane e dal
+responsabile della protezione dei dati.
+
+32
+00:03:52,820 --> 00:03:59,750
+In Le mie qualificazioni puoi vedere se devi
+dimostrare competenze specifiche per i ruoli
+che ricopri.
+
+33
+00:04:00,320 --> 00:04:07,250
+Quanto rende un progetto? Apri Iniziative e
+valore. Confronta il costo complessivo con i
+benefici misurati.
+
+34
+00:04:07,820 --> 00:04:14,750
+Infine, condividi come è andata. Anche le
+esperienze negative aiutano gli altri a
+scegliere meglio.
+

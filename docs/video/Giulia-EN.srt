@@ -1,0 +1,196 @@
+﻿1
+00:00:00,320 --> 00:00:07,250
+How do you oversee AI at work? Let's follow
+Giulia, who manages an AI project.
+
+2
+00:00:07,820 --> 00:00:14,750
+Her dashboard highlights the most urgent
+decision. First, let's see how to propose a
+project.
+
+3
+00:00:15,320 --> 00:00:22,250
+Select New project. There are four steps.
+Describe the idea, answer questions, review
+the proposal and submit it.
+
+4
+00:00:22,820 --> 00:00:29,750
+Write in your own words, or start with an
+example. Let's try screening job
+applications.
+
+5
+00:00:30,320 --> 00:00:37,250
+Edit the sample to explain what the software
+will do and who supplies it.
+
+6
+00:00:37,820 --> 00:00:44,750
+Check the project name and select Start.
+Answer a few questions before submitting
+your proposal for review.
+
+7
+00:00:45,320 --> 00:00:52,250
+Now let's look at a system already in use.
+Open AI uses to find the tasks for each
+project.
+
+8
+00:00:52,820 --> 00:00:59,750
+Search the register by name, code or vendor.
+Use the filters to narrow down the results.
+
+9
+00:01:00,320 --> 00:01:07,250
+Open the CV screening record. At the top,
+you can see what the system does and what
+Giulia needs to decide.
+
+10
+00:01:07,820 --> 00:01:14,750
+Open What's missing. One document needs
+approval and another is about to expire.
+
+11
+00:01:15,320 --> 00:01:22,250
+Under Evidence and documents, check the
+requirements and upload files showing how
+you meet them.
+
+12
+00:01:22,820 --> 00:01:29,750
+Human checks and audits flags a problem.
+Reviewers may be checking applications too
+quickly.
+
+13
+00:01:30,320 --> 00:01:37,250
+Open the decision point. Here the system
+automatically rejects applicants who score
+below a threshold.
+
+14
+00:01:37,820 --> 00:01:44,750
+November's data is missing. Giulia looks at
+October, the latest month with results.
+
+15
+00:01:45,320 --> 00:01:52,250
+Reviews should take at least forty-five
+seconds. At least half took just nine
+seconds or less.
+
+16
+00:01:52,820 --> 00:01:59,750
+Reviewers changed only one of three hundred
+and ten decisions. Giulia needs to
+investigate.
+
+17
+00:02:00,320 --> 00:02:07,250
+Back in the task, check the alert and the
+reporting period. Then select Record the
+assessment.
+
+18
+00:02:07,820 --> 00:02:14,750
+Explain your decision and review it before
+confirming. The record shows who decided,
+when and why.
+
+19
+00:02:15,320 --> 00:02:22,250
+What else can Giulia do? Open All
+safeguards. The options depend on your role.
+
+20
+00:02:22,820 --> 00:02:29,750
+Under Risk and compliance, Giulia sees four
+uses. One is high risk and three are minimal
+risk.
+
+21
+00:02:30,320 --> 00:02:37,250
+Open Controls and evidence. Check what proof
+each control requires and who must approve
+it.
+
+22
+00:02:37,820 --> 00:02:44,750
+One document is missing and four need
+updating. Filter by AI use to find the
+relevant files.
+
+23
+00:02:45,320 --> 00:02:52,250
+Human oversight includes two tasks. Review
+alerts and upload the next month's data.
+
+24
+00:02:52,820 --> 00:02:59,750
+Are the checks really working? Independent
+audits shows an open review of the screening
+process.
+
+25
+00:03:00,320 --> 00:03:07,250
+If something goes wrong, open Incidents.
+Giulia can see the report, but Paolo
+assesses its severity.
+
+26
+00:03:07,820 --> 00:03:14,750
+Actions separates work to do from work to
+verify. Open the most urgent item and check
+its deadline.
+
+27
+00:03:15,320 --> 00:03:22,250
+Before using a new tool, check the
+catalogue. What can you use it for? What
+data can you enter?
+
+28
+00:03:22,820 --> 00:03:29,750
+What if someone uses an unapproved tool? You
+can report it without giving your name.
+
+29
+00:03:30,320 --> 00:03:37,250
+Identify the tool, department and types of
+data involved. This helps the team
+understand the need.
+
+30
+00:03:37,820 --> 00:03:44,750
+Under Vendors, check which projects rely on
+an external service. Here a data agreement
+is missing.
+
+31
+00:03:45,320 --> 00:03:52,250
+To assess skills, the team needs a form
+signed by Human Resources and the data
+protection officer.
+
+32
+00:03:52,820 --> 00:03:59,750
+Open My qualifications to check whether your
+roles require you to demonstrate specific
+skills.
+
+33
+00:04:00,320 --> 00:04:07,250
+Is a project worth the investment? Open
+Initiatives and value to compare costs with
+measured benefits.
+
+34
+00:04:07,820 --> 00:04:14,750
+Finally, share your experience. Even a
+negative result can help colleagues make
+better choices.
+

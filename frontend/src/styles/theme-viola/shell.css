@@ -1,0 +1,444 @@
+/* Nuovo aspetto «viola» (M21): guscio — menu laterale, barra in alto, «Tutti i presidi» a schede (tavole p12, p27–p36). */
+
+[data-theme='viola'] .sidebar {
+  background: #fff;
+  border-right: 0;
+  box-shadow: 1px 0 0 var(--v-line);
+  padding: 22px 16px 16px;
+}
+@media (min-width: 800px) {
+  [data-theme='viola'] .sidebar {
+    flex-basis: 256px;
+  }
+  /* sullo schermo grande campanella e persona stanno nella barra in alto */
+  [data-theme='viola'] .sidebar__top-actions .notif-btn,
+  [data-theme='viola'] .person-menu--foot {
+    display: none;
+  }
+}
+[data-theme='viola'] .brand {
+  align-items: flex-start;
+}
+[data-theme='viola'] .brand svg {
+  width: 36px;
+  height: 36px;
+  filter: none;
+}
+[data-theme='viola'] .brand__name {
+  font-size: 17px;
+}
+[data-theme='viola'] .brand__tenant {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+}
+
+/* «+ Nuovo progetto»: pulsante pieno, una riga */
+[data-theme='viola'] .wizard-cta {
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--v-action);
+  box-shadow: none;
+}
+[data-theme='viola'] .wizard-cta::after,
+[data-theme='viola'] .wizard-cta__icon,
+[data-theme='viola'] .wizard-cta__sub {
+  display: none;
+}
+[data-theme='viola'] .wizard-cta:hover {
+  transform: none;
+  background: var(--v-action-hover);
+  box-shadow: none;
+}
+[data-theme='viola'] .wizard-cta__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+[data-theme='viola'] .wizard-cta__title::before {
+  content: '+';
+  margin-right: 10px;
+  font-weight: 700;
+}
+[data-theme='viola'] .wizard-cta[aria-current='page'] {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Voci */
+[data-theme='viola'] .sidebar__nav {
+  background: none;
+}
+[data-theme='viola'] .nav-link {
+  border-radius: var(--radius-md);
+  color: var(--v-text);
+  font-weight: 500;
+}
+[data-theme='viola'] .nav-link .nav-icon {
+  color: var(--v-action);
+}
+[data-theme='viola'] .nav-link:hover {
+  background: #F6F3FF;
+  color: var(--v-text);
+}
+[data-theme='viola'] .nav-link:hover .nav-icon {
+  color: var(--v-action);
+}
+[data-theme='viola'] .nav-link[aria-current='page'] {
+  background: var(--v-select);
+  color: var(--v-action-strong);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--v-action);
+}
+[data-theme='viola'] .nav-link[aria-current='page'] .nav-icon {
+  color: var(--v-action);
+}
+
+/* «Tutti i presidi +» */
+.nav-all-v {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--v-line, #E9E6F3);
+}
+.nav-all-v__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--target-min);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--v-text, #191831);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nav-all-v__btn:hover,
+.nav-all-v__btn[aria-expanded='true'] {
+  background: var(--v-select, #EFE9FF);
+}
+.nav-all-v__plus {
+  color: var(--v-action, #6229CF);
+  font-size: 20px;
+  line-height: 1;
+}
+.nav-here {
+  align-self: stretch;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--v-select, #EFE9FF);
+  color: var(--v-action-strong, #4A1CA6);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Fondo: «Segnala» con le pillole, poi lingua e «⋯» */
+[data-theme='viola'] .sidebar__foot {
+  border-top: 0;
+  gap: 14px;
+}
+[data-theme='viola'] .sidebar__foot .foot-report {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-theme='viola'] .sidebar__foot .foot-report__title {
+  flex-basis: 100%;
+  padding: 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+[data-theme='viola'] .sidebar__foot .report-btn {
+  flex: 0 1 auto;
+  min-height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--v-attention);
+  color: var(--v-attention-text);
+}
+[data-theme='viola'] .sidebar__foot .report-btn .nav-icon {
+  display: none;
+}
+[data-theme='viola'] .sidebar__foot .report-btn--use {
+  background: var(--v-confirm);
+  color: var(--v-confirm-text);
+}
+[data-theme='viola'] .sidebar__foot .report-btn:hover {
+  filter: brightness(0.97);
+}
+.foot-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+[data-theme='viola'] .lang-switch__btn {
+  border: 0;
+  background: transparent;
+  color: var(--v-action);
+  font-weight: 700;
+}
+[data-theme='viola'] .lang-switch__btn[aria-pressed='true'] {
+  background: var(--v-select);
+}
+
+/* Voci di scelta nel menu «⋯» (anche nell'aspetto classico) */
+.foot-menu__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--c-divider);
+  margin-bottom: 4px;
+}
+.foot-menu__label {
+  flex-basis: 100%;
+  padding: 2px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-text-muted);
+}
+.foot-menu__choice {
+  flex: 1;
+}
+.foot-menu__choice[aria-pressed='true'] {
+  background: var(--c-surface-sunken);
+  font-weight: 700;
+}
+.foot-menu__choice[aria-pressed='true']::before {
+  content: '✓ ';
+}
+
+/* Persona (barra in alto; sul telefono in fondo al menu) */
+.person-menu .foot-menu__trigger {
+  gap: 10px;
+  min-height: var(--target-min);
+}
+.person-menu__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--v-select, #EFE9FF);
+  color: var(--v-action-strong, #4A1CA6);
+  font-weight: 700;
+  font-size: 13px;
+}
+.person-menu__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+  text-align: left;
+}
+.person-menu__name {
+  font-weight: 700;
+  color: var(--v-text, #191831);
+  white-space: nowrap;
+}
+.person-menu__role {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.person-menu--top .foot-menu__panel {
+  top: calc(100% + 6px);
+  bottom: auto;
+  right: 0;
+  left: auto;
+}
+.person-menu--foot .foot-menu__panel {
+  left: 0;
+  right: auto;
+}
+.person-menu__picker {
+  padding: 6px 6px 8px;
+}
+/* M22: il selettore della persona demo non si schiaccia: il nome e il ruolo si leggono interi */
+.person-menu--top .foot-menu__panel {
+  width: max-content;
+  min-width: 300px;
+  max-width: min(380px, calc(100vw - 24px));
+}
+.person-menu__picker .select {
+  width: 100%;
+}
+.person-menu__picker .field__hint {
+  display: block;
+}
+
+/* Barra in alto nel contenuto */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  margin: -28px -32px 4px;
+  padding: 8px 40px;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--v-line, #E9E6F3);
+}
+.topbar__path {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--c-text-2);
+  font-weight: 600;
+}
+.topbar__path > span {
+  white-space: nowrap;
+}
+/* UX-20: il terzo livello (l'oggetto aperto) si accorcia per primo, con i puntini */
+.topbar__page {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--c-text);
+}
+.topbar__sep {
+  color: var(--c-text-muted);
+}
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.topbar__demo {
+  padding: 6px 18px;
+}
+@media (max-width: 799px) {
+  .topbar {
+    display: none;
+  }
+  [data-theme='viola'] .sidebar {
+    padding: 12px 16px;
+    box-shadow: 0 1px 0 var(--v-line);
+  }
+  [data-theme='viola'] .sidebar__toggle {
+    border: 0;
+    border-radius: 999px;
+    background: var(--v-select);
+    color: var(--v-action-strong);
+  }
+  [data-theme='viola'] .brand__tenant {
+    display: none;
+  }
+}
+
+/* «Tutti i presidi» a schede */
+.all-presidi {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.all-presidi__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.all-presidi__head h1 {
+  font-size: var(--fs-h1);
+}
+.all-presidi__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.all-presidi__card {
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-2xl);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.all-presidi__title {
+  margin-bottom: 8px;
+  color: var(--v-action, #6229CF);
+  font-size: 18px;
+  font-weight: 700;
+}
+.all-presidi__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.all-presidi__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+  color: var(--v-text, #191831);
+  text-decoration: none;
+}
+.all-presidi__link:hover {
+  background: var(--v-select, #EFE9FF);
+  color: var(--v-action-strong, #4A1CA6);
+}
+@media (min-width: 800px) {
+  .all-presidi__link {
+    min-height: 36px;
+  }
+}
+
+/* la pagina aperta tra «Tutti i presidi» */
+a.nav-here {
+  text-decoration: none;
+}
+a.nav-here:hover {
+  background: var(--v-select-strong, #E2D8FF);
+}
+@media (max-width: 799px) {
+  [data-theme='viola'] .brand__name {
+    font-size: 16px;
+  }
+  [data-theme='viola'] .sidebar__top {
+    gap: 4px;
+  }
+}
+/* telefono: bersagli al tocco di almeno 44 px anche per le pillole e la lingua */
+@media (max-width: 799px) {
+  [data-theme='viola'] .sidebar__foot .report-btn {
+    min-height: var(--target-min, 44px);
+  }
+  [data-theme='viola'] .lang-switch__btn {
+    min-width: var(--target-min, 44px);
+    min-height: var(--target-min, 44px);
+  }
+}
+
+/* «Avvisi» accanto alla campanella (tavola p12) */
+.topbar__bell {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.topbar__bell-label {
+  color: var(--v-action, #6229CF);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 1199px) {
+  .topbar__bell-label {
+    display: none;
+  }
+}
+
+.all-presidi__why { margin: 0 0 16px; max-width: 70ch; }
+.all-presidi__why p { margin: 4px 0; }
+.all-presidi__why-title { font-size: var(--fs-lg); margin: 0 0 4px; }
+.all-presidi__why .btn { margin-top: 8px; }

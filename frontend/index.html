@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      T-164: nessuna origine esterna (i caratteri sono serviti dall'applicazione, src/styles/fonts.css).
+      Gli script vengono solo da questa origine, mai inline. Gli stili inline sono ammessi solo come elementi <style>:
+      servono al server di sviluppo di Vite; nei build il CSS è tutto in file e l'intestazione HTTP di produzione
+      (frontend/README.md) li esclude del tutto. frame-ancestors non vale nel <meta>: va nell'intestazione HTTP.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'none'; font-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#6229CF" />
+    <title>AI Governance Hub</title>
+    <!-- M21: icona del nuovo aspetto; src/theme.ts la cambia quando si sceglie l'aspetto classico -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+/*
+ * Token di design ricavati dai mockup approvati (docs/design/*.html).
+ * Definiti una sola volta: il resto dei fogli di stile usa solo queste variabili.
+ */
+:root {
+  /* Tipografia */
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-h3: 16px;
+  --fs-h2: 18px;
+  --fs-h2-lg: 20px;
+  --fs-h2-xl: 22px;
+  --fs-h1: 30px;
+  --fs-hero: clamp(34px, 5.2vw, 50px);
+  --fs-score: clamp(60px, 8vw, 84px);
+  --lh-body: 1.45;
+
+  /* Superfici e testo */
+  --c-bg: #F6F7F9;
+  --c-surface: #FFFFFF;
+  --c-surface-muted: #F6F7F9;
+  --c-surface-sunken: #EDEFF3;
+  --c-border: #E3E6EC;
+  --c-border-strong: #C9CFDA;
+  --c-border-control: #A9C2D6;
+  --c-divider: #E3ECF2;
+  --c-text: #101828;
+  --c-text-2: #3A4252;
+  --c-text-muted: #5B6474;
+
+  /* Marchio: verde-blu */
+  --c-blue: #1D5FD0;
+  --c-blue-strong: #174EA6;
+  --c-teal: #0A7A6E;
+  --c-teal-strong: #0A6F64;
+  --c-teal-bright: #0FA896;
+  --grad-brand: linear-gradient(135deg, #0A7A6E, #1D5FD0);
+  --grad-bar: linear-gradient(90deg, #0FA896, #1D5FD0);
+  --grad-soft: linear-gradient(90deg, #DDF3EE, #E1ECFC);
+  --grad-hero: linear-gradient(135deg, #DFF5EF 0%, #E4F0FA 55%, #DCE8FD 100%);
+  --grad-navigator: linear-gradient(160deg, #EAF8F4, #EAF1FD);
+  --c-navigator-border: #4E93B8;
+  --c-navigator-label: #174EA6;
+
+  /* Stati */
+  --c-warn: #D97706;          /* solo grafica (bordi, barre) */
+  --c-warn-strong: #C2570C;   /* bordi tratteggiati delle catene interrotte */
+  --c-warn-text: #9A3D06;     /* testo su bianco, 7:1 */
+  --c-warn-text-strong: #6B2A04;
+  --c-warn-bg: #FFF1E0;
+  --c-danger: #A1201A;
+  --c-progress-idle: #7FA6C4;
+  --c-track: #E3ECF2;
+  --c-success-text: #0A6F64;
+
+  /* Mappa ad anelli */
+  --ring-outer-a: #FFFFFF;
+  --ring-outer-b: #F1F8FC;
+  --ring-mid-a: #D3F0E9;
+  --ring-mid-b: #D2E4FA;
+  --ring-inner-a: #A5E2D6;
+  --ring-inner-b: #A9C9F5;
+  --ring-stroke: #C5D8E6;
+  --ring-label: #12384F;
+  --ring-label-muted: #3D5466;
+
+  /* Forma */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-hero: 20px;
+  --shadow-card: 0 6px 20px rgba(15, 60, 100, 0.08);
+  --shadow-cta: 0 8px 22px rgba(29, 95, 208, 0.28);
+  --shadow-dialog: 0 24px 60px rgba(15, 40, 70, 0.28);
+
+  /* Interazione */
+  --focus-ring: 3px solid #174EA6;
+  --target-min: 44px;
+}

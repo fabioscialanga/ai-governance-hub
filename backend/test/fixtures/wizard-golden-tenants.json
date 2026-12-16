@@ -1,0 +1,581 @@
+{
+ "_nota": "Fatti del tenant per ciascun caso di wizard-eval/risultati/v31/golden.json, estratti con buildCases3() di wizard-eval/src/v31/cases31.ts (null = nessun fatto del tenant nel caso). Servono al replay CA-01: golden.json non li contiene.",
+ "casi": {
+  "C01": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C02": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10",
+   "providesIntellectualServices": true
+  },
+  "C03": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C04": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C05": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C06": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C07": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "10_49"
+  },
+  "C08": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C09": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "50_249"
+  },
+  "C10": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C11": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C12-I1": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C12-I2": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C13": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C14": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "10_49"
+  },
+  "C15": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "10_49"
+  },
+  "C16": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10"
+  },
+  "C17": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10"
+  },
+  "C18": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C19": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "gte_250"
+  },
+  "C20": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C21-I1": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C21-I2": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C22": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C23": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "10_49"
+  },
+  "C24": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "C25": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C26": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "C27": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10"
+  },
+  "C28": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10"
+  },
+  "C29": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "10_49"
+  },
+  "A01": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A02": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A03": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A04": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A05": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A06": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A07": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A08": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A09": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "A10": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A11": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A12": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A13": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A14": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A15": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "lt_10"
+  },
+  "A16": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "50_249"
+  },
+  "A17": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "50_249"
+  },
+  "A18": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "50_249"
+  },
+  "A19": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A20": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A21": {
+   "isPublicBody": false,
+   "providesPublicServices": true,
+   "employeeCountBand": "gte_250"
+  },
+  "A22": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A23": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A24": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A25": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A26": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A27": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "A28": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "F01": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "F02": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "F03": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "F04": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "F05": {
+   "isPublicBody": true,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "K01": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "K02": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "gte_250"
+  },
+  "H01": null,
+  "H02": null,
+  "H03": null,
+  "H04": null,
+  "H05": null,
+  "H06": null,
+  "H07": null,
+  "H08": null,
+  "H09": null,
+  "H10": null,
+  "H11": null,
+  "H12": null,
+  "H13": null,
+  "H14": null,
+  "H15": null,
+  "G01": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G01-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G02": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G02-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G03": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G03-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G04": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G04-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G05": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G05-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G06": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G06-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G07": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G08": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G09": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G09-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G10": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G11": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G12": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G12-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G13": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G13-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G14": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G14-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G15": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G16": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G16-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G17": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G18": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "G18-alt": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I01": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I02": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I03": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I04": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I05": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I06": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I07": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I08": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I09": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I10": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I11": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I12": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I13": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I14": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I15": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  },
+  "I16": {
+   "isPublicBody": false,
+   "providesPublicServices": false,
+   "employeeCountBand": "50_249"
+  }
+ }
+}

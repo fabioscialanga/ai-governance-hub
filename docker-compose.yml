@@ -1,0 +1,186 @@
+# AI Governance Hub — installazione con un solo comando (guida: docs/installazione.md).
+#
+#   node scripts/setup-env.mjs          una volta: crea .env con chiavi casuali (non sovrascrive mai)
+#   docker compose up -d --build        database + migrazioni (solo su database vuoto) + backend + frontend
+#   docker compose run --rm admin npm run setup      primo avvio: organizzazione e primo amministratore
+#
+# Aggiornamenti (giro 30): le migrazioni NON partono da sole su un database già in uso. Il servizio `admin` si ferma
+# con un messaggio e il backend non parte finché non si fa la copia di sicurezza e si lancia
+#   docker compose run --rm admin npm run db:migrate
+#
+# Irrigidimenti: nessun privilegio nuovo (no-new-privileges), capacità Linux tolte (al database e alle pagine web
+# restano solo quelle che le loro immagini usano all'avvio), file system di sola lettura per backend, admin e web
+# (scrivono solo nei volumi e in /tmp in memoria), limiti di memoria.
+#
+# Nomi, volumi e porte sono diversi da quelli dell'ambiente di sviluppo (backend/docker-compose.yml, agh-postgres,
+# porta 5433): le due installazioni possono stare sulla stessa macchina. Solo il frontend ha una porta sull'host,
+# legata a 127.0.0.1 (AGH_WEB_BIND per cambiarlo). Database e backend parlano solo nella rete interna; il database
+# risponde al backend su un socket locale condiviso (volume aigh-dbsocket), così la connessione non passa dalla rete
+# e non serve TLS tra i contenitori. Le chiavi segrete NON hanno valori predefiniti: senza .env il compose si ferma.
+name: aigh
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aigh-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agh_owner
+      POSTGRES_PASSWORD: ${AGH_DB_OWNER_PASSWORD:?manca AGH_DB_OWNER_PASSWORD - esegui node scripts/setup-env.mjs}
+      POSTGRES_DB: agh
+      # password anche per le connessioni dal socket locale (il predefinito dell'immagine è «trust»)
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+      AGH_DB_APP_PASSWORD: ${AGH_DB_APP_PASSWORD:?manca AGH_DB_APP_PASSWORD - esegui node scripts/setup-env.mjs}
+    volumes:
+      - aigh-dbdata:/var/lib/postgresql/data
+      - aigh-dbsocket:/var/run/postgresql
+      - ./docker/db-init:/docker-entrypoint-initdb.d:ro
+    # l'avvio dell'immagine sistema i permessi dei volumi e poi passa all'utente postgres: servono solo queste
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    mem_limit: 1g
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h /var/run/postgresql -U agh_owner -d agh"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [aigh-net]
+
+  # Comandi di amministrazione con le credenziali del PROPRIETARIO dello schema. All'avvio controlla le migrazioni:
+  # database vuoto → le applica; database in uso con migrazioni nuove → si ferma (uscita 1) e dice di fare la copia
+  # di sicurezza e lanciare `npm run db:migrate`; il backend parte solo se questo controllo finisce bene.
+  # Si usa anche per il primo avvio, le migrazioni esplicite, il recupero dell'amministratore e la verifica del registro:
+  #   docker compose run --rm admin npm run setup
+  #   docker compose run --rm admin npm run db:migrate
+  #   docker compose run --rm admin npm run auth:create-admin -- --tenant <uuid> --email <e-mail> [--reset-mfa]
+  #   docker compose run --rm admin npm run audit:verify -- --tenant all
+  admin:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: aigh-backend:local
+    command: ["node_modules/.bin/tsx", "src/db/migrate-on-start.ts"]
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      DATABASE_ADMIN_URL: postgres://agh_owner:${AGH_DB_OWNER_PASSWORD}@/agh?host=/var/run/postgresql
+      # per la verifica del registro (audit:verify): bastano le credenziali dell'applicazione, con la sicurezza per riga
+      DATABASE_URL: postgres://agh_app:${AGH_DB_APP_PASSWORD}@/agh?host=/var/run/postgresql
+      # file system di sola lettura: la cache di npm e i file temporanei vanno in /tmp (in memoria)
+      npm_config_cache: /tmp/.npm
+      npm_config_update_notifier: "false"
+      # indirizzo stampato nei collegamenti d'invito
+      AUTH_PUBLIC_BASE_URL: ${AGH_PUBLIC_URL:?manca AGH_PUBLIC_URL - esegui node scripts/setup-env.mjs}
+      STORAGE_DIR: /data/storage
+    volumes:
+      - aigh-dbsocket:/var/run/postgresql
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 768m
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [aigh-net]
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: aigh-backend:local
+    container_name: aigh-backend
+    command: ["node_modules/.bin/tsx", "src/server.ts"]
+    init: true
+    restart: unless-stopped
+    environment:
+      # produzione: modalità dimostrativa spenta, cookie sicuri, controllo di tutti i parametri all'avvio
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4000"
+      # utente applicativo, soggetto alla sicurezza per riga; nessuna credenziale del proprietario qui
+      DATABASE_URL: postgres://agh_app:${AGH_DB_APP_PASSWORD}@/agh?host=/var/run/postgresql
+      AUTH_MFA_ENCRYPTION_KEY: ${AUTH_MFA_ENCRYPTION_KEY:?manca AUTH_MFA_ENCRYPTION_KEY - esegui node scripts/setup-env.mjs}
+      AUTH_PUBLIC_BASE_URL: ${AGH_PUBLIC_URL}
+      CORS_ORIGINS: ${AGH_PUBLIC_URL}
+      # solo l'X-Forwarded-For del frontend (nginx, indirizzo fisso nella rete interna) è creduto: chi si collega
+      # direttamente alla porta pubblicata non può scegliersi l'indirizzo e aggirare i limiti per indirizzo
+      TRUST_PROXY: ${AGH_WEB_IP:-10.213.77.10}
+      STORAGE_DIR: /data/storage
+      LOG_LEVEL: info
+      # facoltativa: senza chiave il Wizard funziona in forma guidata, senza assistente. Dal giro 33 la chiave si inserisce
+      # di preferenza dall'area amministrativa (Amministrazione › Assistente del Wizard); questa resta come riserva
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # giro 33: chiave di cifratura dei segreti salvati dall'area amministrativa (chiave dell'assistente, password della
+      # posta). La genera scripts/setup-env.mjs; senza, quelle due impostazioni non si possono salvare dalla piattaforma
+      OUTBOUND_ENCRYPTION_KEY: ${OUTBOUND_ENCRYPTION_KEY:-}
+      # gli avvisi verso la chat restano spenti in questa installazione anche con la chiave presente
+      OUTBOUND_TRANSPORT: ${OUTBOUND_TRANSPORT:-off}
+    volumes:
+      - aigh-dbsocket:/var/run/postgresql
+      - aigh-uploads:/data/storage
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 768m
+    depends_on:
+      db:
+        condition: service_healthy
+      admin:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+    networks: [aigh-net]
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: aigh-web:local
+    container_name: aigh-web
+    restart: unless-stopped
+    ports:
+      - "${AGH_WEB_BIND:-127.0.0.1}:${AGH_WEB_PORT:-8480}:80"
+    # nginx: il processo principale apre la porta 80 e passa all'utente nginx; scrive solo cache, pid e temporanei
+    read_only: true
+    tmpfs: ["/var/cache/nginx:size=32m", "/var/run:size=1m", "/tmp:size=16m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, NET_BIND_SERVICE]
+    mem_limit: 128m
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks:
+      aigh-net:
+        ipv4_address: ${AGH_WEB_IP:-10.213.77.10}
+
+networks:
+  aigh-net:
+    name: aigh-net
+    ipam:
+      config:
+        - subnet: ${AGH_SUBNET:-10.213.77.0/24}
+
+volumes:
+  # dati del database: la copia di sicurezza si fa da qui (docs/installazione.md)
+  aigh-dbdata:
+    name: aigh-dbdata
+  # socket locale del database, condiviso tra database, backend e comandi di amministrazione
+  aigh-dbsocket:
+    name: aigh-dbsocket
+  # file caricati (prove, documenti)
+  aigh-uploads:
+    name: aigh-uploads

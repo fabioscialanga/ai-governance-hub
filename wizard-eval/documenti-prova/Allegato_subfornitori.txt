@@ -1,0 +1,6 @@
+=== pagina 1 ===
+Allegato 2 al contratto Acme — Elenco dei sub-responsabili (documento di prova inventato)
+1. Hosting: DataCenter Francoforte GmbH, Germania.
+2. Posta elettronica transazionale: MailEu SAS, Francia.
+3. Supporto tecnico: XYZ Inc., Stati Uniti.
+Ultimo aggiornamento: 1 ottobre 2026.

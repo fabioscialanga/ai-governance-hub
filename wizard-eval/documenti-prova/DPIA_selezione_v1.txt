@@ -1,0 +1,12 @@
+=== pagina 1 ===
+Valutazione d'impatto sulla protezione dei dati — Selezione dei candidati (versione 1, documento di prova inventato)
+1. Descrizione sistematica del trattamento
+Il trattamento riguarda i CV ricevuti dal sito. Un software del fornitore estrae le informazioni e propone un ordinamento dei candidati. Interessati: candidati alle posizioni di magazzino. Circa 3.000 candidature all'anno.
+Flussi: sito -> piattaforma del fornitore -> ufficio del personale.
+=== pagina 2 ===
+2. Misure previste
+- Accesso alla piattaforma solo per tre selezionatori, con autenticazione a due fattori.
+- Conservazione dei CV per 12 mesi, poi cancellazione automatica.
+- Contratto con il fornitore con accordo sul trattamento dei dati.
+3. Conclusioni
+Le misure sono ritenute adeguate. Data: 20 novembre 2026. Redatta da: ufficio del personale.

@@ -1,0 +1,2 @@
+ALTER TABLE "ai_systems" ADD COLUMN "replaces_system_id" uuid;--> statement-breakpoint
+CREATE UNIQUE INDEX "profile_declarations_one_pending_uq" ON "profile_declarations" USING btree ("tenant_id","system_id") WHERE status = 'pending';
