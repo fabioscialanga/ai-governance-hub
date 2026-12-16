@@ -4,7 +4,7 @@
   Configurazione in UN solo punto: SITE_CONFIG in cima a js/site.js (APP_URL, REPO_URL, CONTACT_URL).
   Senza configurazione, o senza JavaScript, il sito non mostra collegamenti che non portano da nessuna parte:
   - l'invito principale «Guarda il Wizard» (data-watch-link) porta alla dimostrazione qui in pagina;
-    con APP_URL diventa «Prova il Wizard» (data-app-wizard-link) e porta all'app;
+    con APP_URL diventa «Prova la demo live» (data-app-wizard-link) e porta all'app;
   - niente raccolta di e-mail (non c'è un server né un'informativa);
   - il collegamento al codice (data-repo-link) e il contatto (data-contact-link) sono nascosti.
   Lingue: l'inglese è una pagina a parte, en/index.html (stessi CSS e JS); i pochi testi scritti in js/site.js stanno
@@ -33,14 +33,14 @@
   <meta property="og:site_name" content="AI Governance Hub">
   <meta property="og:title" content="AI Governance Hub · Chi decide come si usa l’AI in azienda?">
   <meta property="og:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale in un’organizzazione: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
-  <meta property="og:image" content="img/og-it.jpg">
+  <meta property="og:image" content="https://aigovernancehub.it/img/og-it.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Governance Hub: chi decide come si usa l’AI in azienda? Accanto, Leo e Sofi attorno alla mappa del rischio.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Governance Hub · Chi decide come si usa l’AI in azienda?">
   <meta name="twitter:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
-  <meta name="twitter:image" content="img/og-it.jpg">
+  <meta name="twitter:image" content="https://aigovernancehub.it/img/og-it.jpg">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -101,9 +101,10 @@
           <p class="hero__lead">Mappa gli usi dell’AI, valuta i rischi e assegna a ogni progetto un responsabile. Si comincia raccontando un’idea al Wizard AI Act.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#wizard" data-watch-link>Guarda il Wizard</a>
-            <a class="btn btn--primary" href="#wizard" data-app-wizard-link hidden>Prova il Wizard <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--primary" href="#wizard" data-app-wizard-link hidden>Prova la demo live <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--light" href="#mappa">Esplora la mappa</a>
           </div>
+          <p class="hero__note" data-app-wizard-link hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Demo live con dati fittizi: entri con un utente di prova, niente di reale.</p>
           <p class="hero__note"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Proposte, non verdetti: decidono le persone, conferma Compliance.</p>
         </div>
 
@@ -551,7 +552,7 @@
           <div class="final__actions">
             <a class="btn btn--white" href="#prova" data-repo-link hidden>Apri le istruzioni <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--white" href="#wizard" data-watch-link>Guarda la demo</a>
-            <a class="btn btn--outline" href="#wizard" data-app-wizard-link hidden>Prova il Wizard</a>
+            <a class="btn btn--outline" href="#wizard" data-app-wizard-link hidden>Prova la demo live</a>
             <a class="btn btn--outline" href="#prova" data-contact-link hidden>Scrivici</a>
             <!-- Manuale illustrato: PDF da scaricare e versione da leggere online -->
             <a class="btn btn--white" href="manuale/AI-Governance-Hub-Manuale.pdf" download>Scarica il manuale (PDF)</a>
@@ -580,7 +581,7 @@
           <li><a href="manuale/index.html">Il manuale</a></li>
           <li data-repo-link hidden><a href="#prova">Il codice</a></li>
           <li data-contact-link hidden><a href="#prova">Scrivici</a></li>
-          <li data-app-wizard-link hidden><a href="#wizard">Prova il Wizard</a></li>
+          <li data-app-wizard-link hidden><a href="#wizard">Prova la demo live</a></li>
           <li><a href="en/index.html" lang="en" hreflang="en" data-lang="en">English</a></li>
         </ul>
       </nav>

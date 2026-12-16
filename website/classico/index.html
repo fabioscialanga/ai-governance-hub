@@ -4,7 +4,7 @@
   Configurazione in UN solo punto: SITE_CONFIG in cima a js/site.js (APP_URL, REPO_URL, CONTACT_URL).
   Senza configurazione, o senza JavaScript, il sito non mostra collegamenti che non portano da nessuna parte:
   - un solo invito principale: «Guarda il Wizard in 60 secondi» (data-watch-link), la dimostrazione qui in pagina;
-    con APP_URL diventa «Prova il Wizard» (data-app-wizard-link) e porta all'app; «Provala sul tuo computer» è secondario;
+    con APP_URL diventa «Prova la demo live» (data-app-wizard-link) e porta all'app; «Provala sul tuo computer» è secondario;
   - niente raccolta di e-mail (non c'è un server né un'informativa);
   - il collegamento al codice (data-repo-link) e il contatto (data-contact-link) sono nascosti.
   Lingue: l'inglese è una pagina a parte, en/index.html (stessi CSS e JS); i pochi testi scritti in js/site.js stanno
@@ -34,14 +34,14 @@
   <meta property="og:site_name" content="AI Governance Hub">
   <meta property="og:title" content="AI Governance Hub · Ogni impiego di AI, chiaro a chi ne risponde">
   <meta property="og:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale in un’organizzazione: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
-  <meta property="og:image" content="img/anteprima.png">
+  <meta property="og:image" content="https://aigovernancehub.it/classico/img/anteprima.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Governance Hub: ogni impiego di AI, chiaro a chi ne risponde. Accanto, una mappa ad anelli del rischio.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Governance Hub · Ogni impiego di AI, chiaro a chi ne risponde">
   <meta name="twitter:description" content="Un progetto aperto per governare l’uso dell’intelligenza artificiale: racconti un’idea al Wizard AI Act e ricevi una proposta; decidono le persone.">
-  <meta name="twitter:image" content="img/anteprima.png">
+  <meta name="twitter:image" content="https://aigovernancehub.it/classico/img/anteprima.png">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -95,7 +95,7 @@
           <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
         </a>
         <a class="btn btn--primary btn--login" href="#demo" data-app-wizard-link hidden>
-          <span>Prova<span class="btn__more"> il Wizard</span></span>
+          <span>Demo<span class="btn__more"> live</span></span>
           <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <button type="button" class="btn btn--ghost topnav__toggle" aria-expanded="false" aria-controls="topnav-list" id="nav-toggle">Menu</button>
@@ -124,11 +124,12 @@
               <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
             </a>
             <a class="btn btn--primary btn--lg" href="#demo" data-app-wizard-link hidden>
-              Prova il Wizard
+              Prova la demo live
               <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a class="btn btn--ghost btn--lg" href="#prova">Provala sul tuo computer</a>
           </div>
+          <p class="hero__note reveal" data-app-wizard-link hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Demo live con dati fittizi: entri con un utente di prova, niente di reale.</p>
           <p class="hero__note reveal">
             <svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>
             Proposte, non verdetti: decidono le persone, conferma Compliance.
@@ -665,7 +666,7 @@
               Apri le istruzioni
               <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn--outline-light btn--lg" href="#demo" data-app-wizard-link hidden>Prova il Wizard</a>
+            <a class="btn btn--outline-light btn--lg" href="#demo" data-app-wizard-link hidden>Prova la demo live</a>
             <a class="btn btn--outline-light btn--lg" href="#prova" data-contact-link hidden>Scrivici</a>
           </div>
           <p class="final__honest" id="onesta">
@@ -692,7 +693,7 @@
           <li><a href="#prova">Provala</a></li>
           <li data-repo-link hidden><a href="#prova">Il codice</a></li>
           <li data-contact-link hidden><a href="#prova">Scrivici</a></li>
-          <li data-app-wizard-link hidden><a href="#demo">Prova il Wizard</a></li>
+          <li data-app-wizard-link hidden><a href="#demo">Prova la demo live</a></li>
           <li><a href="en/index.html" lang="en" hreflang="en" data-lang="en">English</a></li>
         </ul>
       </nav>

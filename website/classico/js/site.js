@@ -19,7 +19,7 @@
  * qui sotto stanno nel dizionario TEXT, scelto da <html lang>. Il selettore IT/EN salva la scelta in 'agh.site.lang'.
  */
 const SITE_CONFIG = {
-  APP_URL: 'https://ai-governance-hub-demo-it.netlify.app/',
+  APP_URL: 'https://demo.aigovernancehub.it/',
   REPO_URL: 'https://github.com/fabioscialanga/ai-governance-hub',
   CONTACT_URL: '',
 };
