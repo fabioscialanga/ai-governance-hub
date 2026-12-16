@@ -517,4 +517,5 @@ export const wizard: Record<string, string> = {
   "manca il racconto": "the description is missing",
   "proposta pronta da mandare a Compliance": "proposal ready to send to Compliance",
   "Da chiarire": "To clarify",
+  "In questa demo le risposte sono di esempio: non analizzano davvero il tuo testo. L’assistente vero si accende installando la piattaforma con la propria chiave.": "In this demo the answers are samples: they do not really analyse your text. The real assistant turns on when you install the platform with your own key.",
 };

@@ -98,6 +98,9 @@ export function StoryForm({
 
   return (
     <form className="wz-story" onSubmit={submit} noValidate>
+      {import.meta.env.VITE_API_MOCK === 'true' && (
+        <p className="notice" role="note">{t('In questa demo le risposte sono di esempio: non analizzano davvero il tuo testo. L’assistente vero si accende installando la piattaforma con la propria chiave.')}</p>
+      )}
       <div className="field">
         <label htmlFor={ids.text} className="field__label">
           {t('Raccontaci il progetto con parole tue')}
