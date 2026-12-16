@@ -208,13 +208,6 @@ export function DashboardTopViola({
           <section className="card v-map" aria-labelledby="v-map-title">
             <h2 id="v-map-title" className="v-card-title">{t('Mappa dei rischi')}</h2>
             <PortfolioMap items={portfolio} decisions={decisions} compact />
-            {active?.has('navigator') && (
-              <p className="v-map__more">
-                <Link className="btn" to="/navigator">
-                  {t('Chiedi all’assistente')}
-                </Link>
-              </p>
-            )}
           </section>
         ) : (
           <section className="card v-prio-list" aria-labelledby="v-prio-title">

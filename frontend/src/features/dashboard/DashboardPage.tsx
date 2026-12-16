@@ -2,7 +2,7 @@ import { OnboardingNudge } from '../onboarding/OnboardingPage';
 import { Link } from 'react-router';
 import { RoleProposalsTodo } from '../auth/RoleProposalsTodo';
 import { StatusHeader } from '../../components/StatusHeader';
-import { useActiveModules, useDashboard, useMe } from '../../api/hooks';
+import { useDashboard, useMe } from '../../api/hooks';
 import { DashboardIncidents } from '../incidents/DashboardIncidents';
 import { DashboardVendors } from '../vendors/VendorLinks';
 import { DashboardOversight } from '../oversight/SystemOversight';
@@ -177,7 +177,6 @@ function WorkflowRow({ w, taskId }: { w: DashboardWorkflow; taskId?: string }) {
 export function DashboardPage() {
   const { data, isPending, isError, error, refetch } = useDashboard();
   const me = useMe();
-  const active = useActiveModules();
   const viola = useTheme() === 'viola';
 
   if (isPending) {
@@ -261,13 +260,6 @@ export function DashboardPage() {
         <section className="card card--lg dash-map" aria-labelledby="map-title">
           <h2 id="map-title" className="card__title">{t('Mappa del portafoglio')}</h2>
           <PortfolioMap items={portfolio} decisions={decisions} />
-          {active?.has('navigator') && (
-            <div className="hero__actions">
-              <Link className="btn" to="/navigator">
-                {t('Chiedi all’assistente')}
-              </Link>
-            </div>
-          )}
         </section>
         )}
 
