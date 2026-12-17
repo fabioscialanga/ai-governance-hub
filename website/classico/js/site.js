@@ -453,3 +453,37 @@ const SITE_CONFIG = {
   });
   selectRole(0);
 })();
+
+/* ---------- Avviso sui cookie: il sito non ne usa. Si mostra una volta, finché non si preme «Ho capito». ---------- */
+(function () {
+  'use strict';
+  const KEY = 'agh.site.cookie-notice';
+  try { if (localStorage.getItem(KEY) === 'ok') return; } catch (e) { /* archivio non disponibile: l'avviso si mostra */ }
+  const en = (document.documentElement.lang || 'it').toLowerCase().startsWith('en');
+  const bar = document.createElement('div');
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', en ? 'Cookie notice' : 'Avviso sui cookie');
+  bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;' +
+    'align-items:center;gap:12px 16px;padding:14px 18px;border-radius:14px;background:#1a1630;color:#fff;font-size:15px;line-height:1.45;' +
+    'box-shadow:0 12px 32px rgba(20,16,48,.28)';
+  const text = document.createElement('p');
+  text.style.cssText = 'margin:0;flex:1 1 320px';
+  text.textContent = en
+    ? 'This site uses no tracking cookies, analytics or advertising. Nothing to accept. '
+    : 'Questo sito non usa cookie di tracciamento, statistiche né pubblicità. Non c’è niente da accettare. ';
+  const link = document.createElement('a');
+  link.href = en ? '/en/privacy.html' : '/privacy.html';
+  link.textContent = en ? 'Privacy and cookies' : 'Privacy e cookie';
+  link.style.cssText = 'color:#fff;text-decoration:underline';
+  text.appendChild(link);
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.textContent = en ? 'Got it' : 'Ho capito';
+  ok.style.cssText = 'flex:0 0 auto;border:0;border-radius:10px;padding:10px 18px;background:#fff;color:#1a1630;font:inherit;font-weight:700;cursor:pointer';
+  ok.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, 'ok'); } catch (e) { /* si chiude lo stesso */ }
+    bar.remove();
+  });
+  bar.append(text, ok);
+  document.body.appendChild(bar);
+})();
